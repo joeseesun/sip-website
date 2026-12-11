@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders public/og.png (1200x630) in Swiss International Typographic Style via headless Chrome.
+// Renders public/og.png (1200x630) in Paloma Index editorial style via headless Chrome.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -14,155 +14,127 @@ mkdirSync(TMP, { recursive: true });
 const html = `<!doctype html>
 <meta charset="utf-8">
 <style>
+  @font-face {
+    font-family: "Noto Serif SC";
+    src: url("file:///Users/joe/Documents/ChatGPT/qiaomu-allinone-reader/assets/fonts/notoserif.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: "LXGW WenKai";
+    src: url("file:///Users/joe/Documents/ChatGPT/qiaomu-allinone-reader/assets/fonts/wenkai.woff2") format("woff2");
+    font-weight: 100 900;
+  }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     width: 1200px;
     height: 630px;
     overflow: hidden;
-    background: #FFFFFF;
-    color: #111110;
-    font-family: "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f5f4f0;
+    color: #11110f;
+    font-family: "Noto Serif SC", Georgia, serif;
     position: relative;
   }
-  .top-bar {
+  .nav {
     position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 10px;
-    background: #C93326;
-  }
-  .grid-bg {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(17,17,16,0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(17,17,16,0.05) 1px, transparent 1px);
-    background-size: 100px 90px;
-  }
-  .left {
-    position: absolute;
+    top: 38px;
     left: 64px;
-    top: 66px;
-    width: 520px;
+    right: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 16px;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
+    font-weight: 700;
   }
   .brand img {
-    width: 54px;
-    height: 54px;
-    border-radius: 10px;
-  }
-  .brand-name {
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .brand-name span {
-    color: #C93326;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
   }
   .brand-zh {
-    font-size: 20px;
-    color: #716C64;
-    margin-left: 8px;
-    font-weight: 500;
+    font-weight: 400;
+    color: #75736b;
   }
-  .eyebrow {
-    margin-top: 34px;
-    font-family: "SF Mono", Menlo, monospace;
+  .nav-right {
     font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #C93326;
+    color: #4c4b46;
+    letter-spacing: 0.04em;
   }
   h1 {
-    margin: 16px 0 0;
-    font-size: 48px;
-    line-height: 1.18;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-  }
-  .sub {
-    margin-top: 24px;
-    font-size: 19px;
-    line-height: 1.6;
-    color: #4A4742;
-  }
-  .tags {
-    margin-top: 28px;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .tag {
-    padding: 6px 12px;
-    border: 1px solid #111110;
-    font-size: 14px;
-    font-weight: 600;
-    background: #F7F6F2;
-  }
-  .right {
     position: absolute;
-    left: 616px;
-    top: 76px;
-    width: 540px;
-    border: 2px solid #111110;
-    background: #F7F6F2;
-    padding: 14px;
+    left: 64px;
+    top: 104px;
+    margin: 0;
+    font-size: 112px;
+    line-height: 0.96;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    z-index: 2;
   }
-  .right img {
-    width: 100%;
-    display: block;
-    border: 1px solid #E2DFD7;
-  }
-  .cap {
-    margin-top: 10px;
+  .ice {
+    position: absolute;
+    right: 64px;
+    top: 186px;
+    width: 640px;
+    height: 368px;
+    background: #d6dce2;
+    padding: 22px;
+    z-index: 1;
     display: flex;
-    justify-content: space-between;
-    font-family: "SF Mono", Menlo, monospace;
-    font-size: 12px;
-    color: #716C64;
+    align-items: center;
+    justify-content: center;
+  }
+  .ice img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    border: 1px solid rgba(17,17,15,0.12);
+  }
+  .meta {
+    position: absolute;
+    left: 64px;
+    bottom: 84px;
+    width: 400px;
+    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #4c4b46;
   }
   .foot {
     position: absolute;
     left: 64px;
-    bottom: 40px;
     right: 64px;
-    padding-top: 16px;
-    border-top: 2px solid #111110;
+    bottom: 28px;
+    padding-top: 14px;
+    border-top: 1px solid #cecdc7;
     display: flex;
     justify-content: space-between;
     font-family: "SF Mono", Menlo, monospace;
-    font-size: 15px;
-    font-weight: 600;
-    color: #4A4742;
+    font-size: 13px;
+    color: #75736b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 </style>
-<div class="top-bar"></div>
-<div class="grid-bg"></div>
-<div class="left">
-  <div class="brand">
-    <img src="file://${PUB}/icons/icon-512.png">
-    <div><span class="brand-name">Sip<span>.</span></span><span class="brand-zh">细品</span></div>
-  </div>
-  <div class="eyebrow">MACOS APPLE SILICON · V0.1.0</div>
-  <h1>少刷信息流，<br>把好内容细品成知识。</h1>
-  <div class="sub">RSS 精选 · 播客双语精读 · 离线电子书<br>本机 AI Agent · 小红书知识卡片</div>
-  <div class="tags">
-    <span class="tag">1,342+ 信源</span>
-    <span class="tag">7 款本机 Agent</span>
-    <span class="tag">纯本地 SQLite</span>
-  </div>
+<div class="nav">
+  <div class="brand"><img src="file://${PUB}/icons/icon-512.png"><span>Sip</span><span class="brand-zh">细品</span></div>
+  <div class="nav-right">RSS — 视频播客 — 电子书 — AI 伴读</div>
 </div>
-<div class="right">
+<h1>少刷信息流<br>细品知识—</h1>
+<div class="ice">
   <img src="file://${PUB}/img/workspace.webp">
-  <div class="cap"><span>NATIVE MACOS WORKSPACE</span><span>01 / 06</span></div>
 </div>
+<div class="meta">macOS Apple Silicon 原生 AI 信息学习工作台 · 1,342+ 信源 · 7 款本机免 Key Agent</div>
 <div class="foot">
   <span>sip.qiaomu.ai</span>
-  <span>FREE · OPEN SOURCE WEBSITE · SWISS EDITION</span>
+  <span>v0.1.0 · macOS 14+ · Local SQLite</span>
 </div>`;
 
 const file = join(TMP, 'og.html');

@@ -1,35 +1,37 @@
-# DESIGN.md — Sip (细品) Website Design System
+# DESIGN.md — Sip (细品) Website Design System (Paloma Index Edition)
 
 ## Visual Direction
-Selected from Qiaomu UI Learn (`qiaomu-ui-learn`): **Swiss International Typographic Style (`swiss-style` / 瑞士国际主义风格)**.
+Modeled faithfully after **Paloma Index** (Portfolio Website #36, curated from Qiaomu UI Learn): an editorial gallery monograph aesthetic built around colossal serif typography, warm paper ground, overlapping exhibition color plates, and quiet asymmetric margins.
 
-Why Swiss Style fits Sip:
-- Sip is a quiet, disciplined information-learning workstation for RSS, video/podcast transcripts, ebooks, and AI reading notes.
-- Swiss International Typographic Style brings editorial clarity, mathematical structure, and high information density without visual noise — mirroring Josef Müller-Brockmann's poster discipline fused with warm Chinese literary typography.
-
-## Grid & Spacing
-- **12-column mathematical grid** (`max-width: 1240px`, `24px` gutter on desktop, `8px` base vertical rhythm).
-- **Asymmetrical balance**: flush-left, ragged-right typography anchored by monospaced typographic indices (`01`–`06`) and crisp `1px` structural hairline rules.
-- **Architectural geometry**: `2px` sharp radii (`--radius: 2px`), zero decorative drop-shadows, zero background glow blobs, zero left vertical accent bars.
-
-## Color Tokens
-- Ground (Primary Paper): `#FFFFFF`
-- Surface (Warm Editorial Stone): `#F7F6F2`
-- Hairline Rule: `#E4E1DA`
-- Strong Rule / Structural Divider: `#111110`
-- Primary Ink: `#111110`
-- Secondary Ink: `#57534E`
-- Muted Ink: `#78716C`
-- Sole Accent (Swiss Vermilion Red — matched to Sip's origami S mark): `#C93326` (hover `#A6261B`, tint `#FDF2F0`)
-- Verified / Ready Accent (restrained editorial pine): `#1F6E4A`
-
-## Typography
-- **Structural Display & UI Sans**: `Noto Sans SC` (思源黑体) + `-apple-system`, `Helvetica Neue`, sans-serif
-- **Literary Pull Quotes & Editorial Accent**: `LXGW WenKai` (霞鹜文楷, via ZeoSeven CDN)
-- **Indices, Checksums, Shortcuts & Commands**: `JetBrains Mono`, `SF Mono`, `ui-monospace`, monospace
-
-## Interaction Discipline
-- **Zero Hover Jitter**: No `translateY`, `scale`, or padding shifts on hover. Hover/Active states transition strictly through color, surface fill, and border contrast.
-- **Immediate Feedback**: Every clickable element uses `cursor: pointer`, active press dimming, and in-place state confirmation (`已复制` / `Copied`).
-- **Restrained Iconography**: Pure Lucide stroke icons (`stroke-width: 1.75`). No AI sparkle / wand icons.
-- **Custom Overlays**: Reward and Follow modals are native accessible dialogs with Esc, backdrop click, and close-button dismissal.
+## Design Tokens
+- **Container & Grid**:
+  - Main wrapper: `width: min(1160px, 84vw)` (`92vw` on mobile `<= 720px`)
+  - Editorial asymmetric grid: `grid-template-columns: 0.35fr 1fr; gap: 84px` (stacks to `1fr; gap: 28px` on mobile)
+  - Section rhythm: `padding: 112px 0` (`72px 0` mobile), separated by `border-top: 1px solid #cecdc7`
+- **Palette**:
+  - Ground (`--paper`): `#f5f4f0`
+  - Tonal paper (`--paper-soft`): `#eceae3`
+  - Primary ink (`--ink`): `#11110f`
+  - Secondary ink (`--ink-soft`): `#4c4b46`
+  - Metadata ink (`--ink-muted`): `#75736b`
+  - Hairline rule (`--rule`): `#cecdc7`
+  - Exhibition plates:
+    - Hero ice plate (`--ice`): `#d6dce2`
+    - Plate 01 (ochre): `linear-gradient(145deg, #c8984a, #efe2ca)`
+    - Plate 02 (dusty rose → deep plum): `linear-gradient(145deg, #d7a0a1, #442b31)`
+    - Plate 03 (deep pine → pale sage): `linear-gradient(145deg, #344a47, #acc1b3)`
+    - Plate 04 (mist slate): `linear-gradient(145deg, #c4ced6, #eae8e2)`
+- **Typography**:
+  - Display Serif (`--font-serif`): `"Noto Serif SC", Georgia, "Times New Roman", serif`
+  - Literary Manifesto (`--font-editorial`): `"LXGW WenKai", "Noto Serif SC", Georgia, serif`
+  - UI & Uppercase Meta (`--font-sans`): `"Noto Sans SC", "Helvetica Neue", Arial, sans-serif`
+  - Code / SHA-256 / Keys (`--font-mono`): `"JetBrains Mono", ui-monospace, Menlo, monospace`
+  - Hero `h1`: `clamp(58px, 10.5vw, 152px)` (`en`: up to `184px`), ultra-tight line-height (`0.94` zh / `0.80` en) and negative tracking, overlapping the `--ice` exhibition plate (`z-index: 2`, plate `margin-top: -52px`).
+  - Chapter `h2`: `clamp(38px, 5.4vw, 80px)`, line-height `1.04`, tight negative tracking.
+  - Manifesto `p`: `clamp(24px, 3vw, 42px)`, line-height `1.34`.
+  - Metadata: `12px / 1.6` uppercase sans (`letter-spacing: 0.06em`).
+- **Geometry & Motion Discipline**:
+  - `0px` sharp museum-plate edges, zero ambient box-shadows on cards.
+  - Zero left vertical accent bars (`border-left` decorative accents forbidden).
+  - Zero hover jitter (no `translateY` / `scale` jump; clean ink/surface/underline transitions only).
+  - Zero AI sparkles icons.
