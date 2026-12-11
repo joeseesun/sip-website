@@ -218,8 +218,8 @@ export const COPY = {
           ],
           img: '/img/workspace.webp',
           alt: 'Sip 三栏 RSS 与精选文章阅读界面',
-          w: 952,
-          h: 592,
+          w: 1600,
+          h: 997,
         },
         {
           index: '02',
@@ -610,8 +610,8 @@ export const COPY = {
           ],
           img: '/img/workspace.webp',
           alt: 'Sip three-pane RSS and article workspace',
-          w: 952,
-          h: 592,
+          w: 1600,
+          h: 997,
         },
         {
           index: '02',

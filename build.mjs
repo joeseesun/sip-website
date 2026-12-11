@@ -126,7 +126,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   };
 
   const umamiTag = UMAMI_ID
-    ? `\n  <script defer src="${UMAMI_SRC}" data-website-id="${esc(UMAMI_ID)}"></script>`
+    ? `\n  <script defer src="${UMAMI_SRC}" data-website-id="${esc(UMAMI_ID)}" data-domains="sip.qiaomu.ai"></script>`
     : '';
 
   const ldTag = jsonLd
@@ -285,7 +285,7 @@ function renderHome(lang) {
       </div>
 
       <figure class="shot-frame" style="margin:0">
-        <img src="/img/workspace.webp" alt="${esc(h.heroCaption)}" width="952" height="592" fetchpriority="high">
+        <img src="/img/workspace.webp" alt="${esc(h.heroCaption)}" width="1600" height="997" fetchpriority="high">
         <figcaption class="shot-caption">
           <span>${esc(h.heroCaption)}</span>
           <span class="shot-caption-code">FIG 01 · SIP WORKSPACE</span>

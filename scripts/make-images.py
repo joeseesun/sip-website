@@ -42,7 +42,26 @@ def save_webp(src: str, name: str, crop=None, max_width: int = 1600) -> None:
     print(f"{name:24s} {im.size}")
 
 
-save_webp("workspace.png", "workspace.webp", crop=(36, 32, 988, 624))
+def save_window_webp(src: str, name: str, max_width: int = 1600) -> None:
+    """Cleanly composites a transparent-shadow macOS Retina window capture onto crisp white and trims outer shadow."""
+    raw = Image.open(ROOT / "assets/shots" / src).convert("RGBA")
+    # Trim semi-transparent macOS window shadow (alpha >= 245 marks the crisp window body)
+    alpha = raw.getchannel("A")
+    mask_bin = alpha.point(lambda p: 255 if p >= 245 else 0)
+    bbox = mask_bin.getbbox()
+    if bbox:
+        raw = raw.crop(bbox)
+    canvas = Image.new("RGB", raw.size, (255, 255, 255))
+    canvas.paste(raw, (0, 0), raw)
+    if canvas.width > max_width:
+        canvas = canvas.resize((max_width, round(canvas.height * max_width / canvas.width)), Image.LANCZOS)
+    out = PUB / "img" / name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out, "WEBP", quality=92, method=6)
+    print(f"{name:24s} {canvas.size}")
+
+
+save_window_webp("live-current.png", "workspace.webp", max_width=1600)
 save_webp("ai-companion.png", "ai-companion.webp", crop=(24, 24, 980, 998))
 save_webp("cards-progress.png", "cards-progress.webp", crop=(108, 106, 790, 880))
 save_webp("card-themes.png", "card-themes.webp", crop=(46, 52, 922, 314))
