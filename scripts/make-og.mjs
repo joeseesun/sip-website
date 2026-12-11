@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Renders public/og.png (1200x630) in Paloma Index editorial style via headless Chrome.
+// Renders public/og.png (1200x630) in clean, non-overlapping Paloma Index editorial style.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -38,8 +38,8 @@ const html = `<!doctype html>
   .nav {
     position: absolute;
     top: 38px;
-    left: 64px;
-    right: 64px;
+    left: 60px;
+    right: 60px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -58,34 +58,50 @@ const html = `<!doctype html>
     border-radius: 6px;
   }
   .brand-zh {
+    font-family: "LXGW WenKai", serif;
     font-weight: 400;
     color: #75736b;
   }
   .nav-right {
-    font-size: 14px;
+    font-size: 13.5px;
     color: #4c4b46;
     letter-spacing: 0.04em;
   }
-  h1 {
+  .left {
     position: absolute;
-    left: 64px;
-    top: 104px;
+    left: 60px;
+    top: 126px;
+    width: 460px;
+  }
+  .eyebrow {
+    font-family: "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: #75736b;
+    margin-bottom: 18px;
+  }
+  h1 {
     margin: 0;
-    font-size: 112px;
-    line-height: 0.96;
+    font-size: 56px;
+    line-height: 1.18;
     font-weight: 600;
-    letter-spacing: -0.045em;
-    z-index: 2;
+    letter-spacing: -0.025em;
+  }
+  .meta {
+    margin-top: 24px;
+    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #4c4b46;
   }
   .ice {
     position: absolute;
-    right: 64px;
-    top: 186px;
-    width: 640px;
-    height: 368px;
+    right: 60px;
+    top: 112px;
+    width: 580px;
+    height: 410px;
     background: #d6dce2;
-    padding: 22px;
-    z-index: 1;
+    padding: 26px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -95,22 +111,14 @@ const html = `<!doctype html>
     height: 100%;
     object-fit: cover;
     object-position: top left;
-    border: 1px solid rgba(17,17,15,0.12);
-  }
-  .meta {
-    position: absolute;
-    left: 64px;
-    bottom: 84px;
-    width: 400px;
-    font-family: "PingFang SC", "Helvetica Neue", sans-serif;
-    font-size: 17px;
-    line-height: 1.65;
-    color: #4c4b46;
+    border-radius: 6px;
+    border: 1px solid rgba(17,17,15,0.1);
+    box-shadow: 0 20px 44px -18px rgba(17,17,15,0.24);
   }
   .foot {
     position: absolute;
-    left: 64px;
-    right: 64px;
+    left: 60px;
+    right: 60px;
     bottom: 28px;
     padding-top: 14px;
     border-top: 1px solid #cecdc7;
@@ -127,11 +135,14 @@ const html = `<!doctype html>
   <div class="brand"><img src="file://${PUB}/icons/icon-512.png"><span>Sip</span><span class="brand-zh">细品</span></div>
   <div class="nav-right">RSS — 视频播客 — 电子书 — AI 伴读</div>
 </div>
-<h1>少刷信息流<br>细品知识—</h1>
+<div class="left">
+  <div class="eyebrow">MACOS APPLE SILICON · V0.1.0</div>
+  <h1>少刷信息流，<br>把好内容<br>细品成知识。</h1>
+  <div class="meta">1,342+ 精选信源 · 7 款本机免 Key Agent · 纯本地 SQLite 隐私工作台</div>
+</div>
 <div class="ice">
   <img src="file://${PUB}/img/workspace.webp">
 </div>
-<div class="meta">macOS Apple Silicon 原生 AI 信息学习工作台 · 1,342+ 信源 · 7 款本机免 Key Agent</div>
 <div class="foot">
   <span>sip.qiaomu.ai</span>
   <span>v0.1.0 · macOS 14+ · Local SQLite</span>

@@ -277,58 +277,46 @@ function renderHome(lang) {
 
   const heroTitleHtml =
     lang === 'zh'
-      ? '少刷信息流<br>细品知识—'
-      : 'Read Less.<br>Sip More—';
+      ? '少刷信息流，<br>把好内容细品成知识。'
+      : 'Scroll less.<br>Sip every good idea.';
 
   const plateOrder = [
     {
       num: '01',
       plate: 'plate-ochre',
       meta: lang === 'zh' ? '01 / 流式 AI 伴读<br>RSS · 深度对话 · 2026' : '01 / Streaming AI Companion<br>RSS · Deep Study · 2026',
-      heading: lang === 'zh' ? '划线即问<br>流式深读' : 'Streaming<br>Companion',
+      heading: lang === 'zh' ? '划线即问，流式深读' : 'Streaming Companion',
       data: h.showcases[0],
     },
     {
       num: '02',
       plate: 'plate-rose',
       meta: lang === 'zh' ? '02 / 本机 AI Agent<br>7 款 CLI · 免 API Key' : '02 / Local AI Agents<br>7 CLIs · Zero API Keys',
-      heading: lang === 'zh' ? '复用本机<br>七款代理' : 'Local CLI<br>Agents',
+      heading: lang === 'zh' ? '复用本机七款代理' : 'Local CLI Agents',
       data: h.showcases[1],
     },
     {
       num: '03',
       plate: 'plate-pine',
       meta: lang === 'zh' ? '03 / 小红书知识卡片<br>8 套模板 · 4 款开源字体' : '03 / Visual Card Studio<br>8 Themes · 4 CJK Fonts',
-      heading: lang === 'zh' ? '知识卡片<br>出版工坊' : 'Knowledge<br>Card Studio',
+      heading: lang === 'zh' ? '知识卡片出版工坊' : 'Knowledge Card Studio',
       data: h.showcases[2],
     },
     {
       num: '04',
       plate: 'plate-ice',
       meta: lang === 'zh' ? '04 / 纯本地隐私推荐<br>三池轮换 · 零云端上报' : '04 / Private For You<br>On-Device Rust · Zero Cloud',
-      heading: lang === 'zh' ? '纯本地<br>为你推荐' : 'Private<br>For You',
+      heading: lang === 'zh' ? '纯本地为你推荐' : 'Private For You',
       data: h.showcases[3],
     },
   ];
 
   const body = `
   <section class="hero wrap">
-    <h1 class="hero-title">${heroTitleHtml}</h1>
-    <div class="hero-stage">
-      <img src="${assetUrl('/img/workspace.webp')}" alt="${esc(h.heroCaption)}" width="1600" height="997" fetchpriority="high">
-      <div class="hero-stage-cap">
-        <span>FIG 00 — SIP NATIVE MACOS WORKSPACE</span>
-        <span>V${RELEASE.version} · ${RELEASE.dmgSize}</span>
-      </div>
-    </div>
-
-    <div class="hero-below">
-      <div class="hero-specs">
-        ${h.metaRow
-          .map(
-            ([k, v]) => `<div class="meta"><strong>${esc(k)}</strong>${esc(v)}</div>`
-          )
-          .join('')}
+    <div class="hero-head">
+      <div>
+        <p class="hero-eyebrow">${esc(h.eyebrow)}</p>
+        <h1 class="hero-title">${heroTitleHtml}</h1>
       </div>
       <div>
         <p class="hero-lead">${esc(h.lead)}</p>
@@ -337,8 +325,27 @@ function renderHome(lang) {
             ${icon('download')}<span>${esc(h.primaryCta)}</span>
           </a>
           <a class="btn btn-outline" href="${routePath(lang, 'features')}">${esc(h.secondaryCta)}</a>
-          <a class="btn btn-hairline" href="${routePath(lang, 'download')}">${lang === 'zh' ? 'SHA-256 与安装说明' : 'SHA-256 & Install'}</a>
         </div>
+      </div>
+    </div>
+
+    <div class="hero-specbar">
+      ${h.metaRow
+        .map(
+          ([k, v]) => `
+      <div class="hero-spec-cell">
+        <div class="hero-spec-label">${esc(k)}</div>
+        <div class="hero-spec-val">${esc(v)}</div>
+      </div>`
+        )
+        .join('')}
+    </div>
+
+    <div class="hero-stage">
+      <img src="${assetUrl('/img/workspace.webp')}" alt="${esc(h.heroCaption)}" width="1600" height="997" fetchpriority="high">
+      <div class="hero-stage-cap">
+        <span>FIG 00 — SIP NATIVE MACOS WORKSPACE</span>
+        <span>V${RELEASE.version} · ${RELEASE.dmgSize}</span>
       </div>
     </div>
   </section>
