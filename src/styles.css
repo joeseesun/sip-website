@@ -311,8 +311,8 @@ html[lang="en"] .hero-title {
 .hero-stage {
   background: var(--ice);
   width: 78%;
-  margin: -48px 0 0 auto;
-  padding: 36px;
+  margin: -44px 0 0 auto;
+  padding: 56px 36px 32px;
   position: relative;
   z-index: 1;
 }
