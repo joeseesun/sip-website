@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Zero-dependency static site builder for Sip (细品) — sip.qiaomu.ai
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +10,11 @@ import { ICONS } from './src/icons.mjs';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
 const PUB = join(ROOT, 'public');
+
+const CSS_SRC = readFileSync(join(ROOT, 'src/styles.css'), 'utf8');
+const JS_SRC = readFileSync(join(ROOT, 'src/site.js'), 'utf8');
+const CSS_HASH = createHash('sha256').update(CSS_SRC).digest('hex').slice(0, 8);
+const JS_HASH = createHash('sha256').update(JS_SRC).digest('hex').slice(0, 8);
 
 const UMAMI_SRC = 'https://umami.qiaomu.ai/script.js';
 const UMAMI_ID = (
@@ -47,7 +53,7 @@ function renderAgentBlock(lang, suffix = '') {
   <div class="agent-box">
     <div class="agent-box-head">
       <span class="agent-box-label">${icon('terminal')} ${lang === 'zh' ? '交给 Agent · 一键复制给 AI 代理执行' : 'HAND OFF TO AGENT · COPY FOR YOUR AI CLI'}</span>
-      <button type="button" class="btn btn-dark btn-sm" data-copy-target="${preId}" data-copied-label="${esc(h.agentCopied)}" data-track="copy-agent-prompt">
+      <button type="button" class="btn btn-dark btn-sm" data-copy="${preId}" data-copy-target="${preId}" data-copied-label="${esc(h.agentCopied)}" data-track="copy-agent-prompt">
         ${icon('copy')} <span data-copy-label>${esc(h.agentCopy)}</span>
       </button>
     </div>
@@ -159,7 +165,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://fontsapi.zeoseven.com/292/main/result.css">
-  <link rel="stylesheet" href="/styles.css">${umamiTag}${ldTag}
+  <link rel="stylesheet" href="/styles.css?v=${CSS_HASH}">${umamiTag}${ldTag}
 </head>
 <body>
   <header class="site-header">
@@ -238,7 +244,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
     </div>
   </footer>
   ${renderModals(c)}
-  <script defer src="/site.js"></script>
+  <script defer src="/site.js?v=${JS_HASH}"></script>
 </body>
 </html>`;
 }
@@ -564,7 +570,7 @@ function renderDownload(lang) {
               <div class="spec-label">${esc(d.shaLabel)}</div>
               <div class="sha-row">
                 <code class="sha-code" id="dmg-sha256">${esc(RELEASE.dmgSha256)}</code>
-                <button type="button" class="btn btn-subtle btn-sm" data-copy-target="dmg-sha256" data-copied-label="${esc(d.copied)}" data-track="copy-sha256">
+                <button type="button" class="btn btn-subtle btn-sm" data-copy="dmg-sha256" data-copy-target="dmg-sha256" data-copied-label="${esc(d.copied)}" data-track="copy-sha256">
                   ${icon('copy')} <span data-copy-label>${esc(d.copySha)}</span>
                 </button>
               </div>
@@ -738,8 +744,8 @@ rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 if (existsSync(PUB)) cpSync(PUB, DIST, { recursive: true });
 
-writeOut('styles.css', readFileSync(join(ROOT, 'src/styles.css'), 'utf8'));
-writeOut('site.js', readFileSync(join(ROOT, 'src/site.js'), 'utf8'));
+writeOut('styles.css', CSS_SRC);
+writeOut('site.js', JS_SRC);
 
 for (const lang of ['zh', 'en']) {
   const pre = lang === 'en' ? 'en/' : '';

@@ -841,7 +841,7 @@ export function buildLlmsTxt() {
 
 ## Verified macOS Installation Steps (For Humans & AI Agents)
 1. Download the official disk image:
-   curl -fL "${RELEASE.dmgLatestUrl}" -o "$HOME/Downloads/Sip-macos-arm64.dmg"
+   curl -fL ${RELEASE.dmgLatestUrl} -o "$HOME/Downloads/Sip-macos-arm64.dmg"
 2. Verify SHA-256 integrity before mounting (expected ${RELEASE.dmgSha256}):
    shasum -a 256 "$HOME/Downloads/Sip-macos-arm64.dmg"
 3. Mount read-only, copy Sip.app to /Applications, and detach (never use sudo, never run xattr -cr, never disable Gatekeeper):
