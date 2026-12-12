@@ -1,17 +1,23 @@
+/**
+ * [INPUT]: 官网双语文案与当前发布包的校验值。
+ * [OUTPUT]: RELEASE、COPY、LINKS、ORIGIN 与 buildLlmsTxt。
+ * [POS]: 构建器和分享图共用发布信息。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
 // Bilingual content & release facts for Sip (细品) — sip.qiaomu.ai
 export const ORIGIN = 'https://sip.qiaomu.ai';
 
 export const RELEASE = {
-  version: '0.1.0',
-  build: 2,
-  date: '2026-12-11',
-  dmgFilename: 'Sip-0.1.0-macos-arm64.dmg',
+  version: '0.2.0',
+  build: 6,
+  date: '2026-12-12',
+  get dmgFilename() { return `Sip-${this.version}-macos-arm64.dmg`; },
   dmgLatestUrl: 'https://github.com/joeseesun/sip/releases/latest/download/Sip-macos-arm64.dmg',
-  dmgVersionedUrl: 'https://github.com/joeseesun/sip/releases/download/v0.1.0/Sip-0.1.0-macos-arm64.dmg',
-  dmgSha256: '09490132c5416d27095416f371b94f91830bcab2cfd8b748cbf5ebd0f5e50cb2',
-  dmgSize: '50.2 MB',
-  tarSha256: '660d4d1a2c4fb027c2550339b83d4dd43e338b93ba03c6f0ebd28d99aca71d2e',
-  releaseUrl: 'https://github.com/joeseesun/sip/releases/tag/v0.1.0',
+  get dmgVersionedUrl() { return `https://github.com/joeseesun/sip/releases/download/v${this.version}/${this.dmgFilename}`; },
+  dmgSha256: '1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18',
+  dmgSize: '98.8 MB',
+  tarSha256: '5cbc630a57e0ec001f2e9bb8c6adf8abb33e416b4e0a41591425a8db41cfbd45',
+  get releaseUrl() { return `${this.releasesUrl}/tag/v${this.version}`; },
   releasesUrl: 'https://github.com/joeseesun/sip/releases',
   minMacOS: 'macOS 14+ (Apple Silicon)',
 };
@@ -67,16 +73,16 @@ export const COPY = {
     home: {
       title: 'Sip 细品 — 原生 macOS AI 信息学习客户端（RSS · 视频播客 · 电子书 · AI 伴读）',
       description: 'Sip（细品）是专为 macOS Apple Silicon 打造的原生 AI 信息学习工作台：整合 1,342+ RSS 精选、YouTube 与播客双语精读、离线 EPUB/PDF 书架、本机 AI Agent 流式伴读与小红书知识卡片。',
-      eyebrow: 'MACOS APPLE SILICON · V0.1.0 · NATIVE WORKSPACE',
+      eyebrow: `MACOS APPLE SILICON · V${RELEASE.version} · NATIVE WORKSPACE`,
       h1Line1: '少刷信息流，',
       h1Line2: '把好内容细品成知识。',
-      lead: '将 RSS 订阅、视频与播客双语精读、离线电子书架、流式 AI 伴读与小红书图文卡片收进同一个原生 macOS 桌面应用。安静、快速、数据留在你自己的电脑里。',
+      lead: '在 Mac 上读文章、看视频、听播客，也能翻阅本地电子书和微信读书划线。打开「随机漫步」，一次重遇一条值得细品的内容。',
       primaryCta: `下载 Sip v${RELEASE.version}`,
       secondaryCta: '查看全部功能',
       metaRow: [
         ['平台', 'macOS 14+ (Apple Silicon)'],
         ['版本', `v${RELEASE.version} · ${RELEASE.dmgSize}`],
-        ['签名状态', 'Ad-hoc 签名预览版'],
+        ['签名状态', '已通过 Apple 公证'],
         ['数据归属', '纯本地 SQLite · 零云端追踪'],
       ],
       heroCaption: '三栏极简桌面阅读工作台：左侧自由折叠与文件夹分组，中间即时双语列表，右侧无干扰全文与流式 AI 助手。',
@@ -94,19 +100,19 @@ export const COPY = {
           index: '01',
           icon: 'rss',
           title: 'RSS 与全网精选',
-          text: '内置乔木精选、微信公众号、SubStack、36氪、Product Hunt 等 1,342+ 高质信源。支持 OPML 导入导出、自定义文件夹与拖拽分组、全文净化与英文标题自动双语翻译。',
+          text: '从「探索发现」订阅新作者，导入自己的 RSS 或订阅本地 Markdown 文件夹。分组可以调整顺序，英文标题可显示中文翻译。',
         },
         {
           index: '02',
           icon: 'headphones',
           title: '视频与播客双语精读',
-          text: '订阅 YouTube、Apple Podcasts 与小宇宙，无缝互通 SubCast 双语字幕与社区共享。点字幕秒跳进度，边看边生成流式精读与导读笔记。',
+          text: '在「全部音视频」查看各频道更新。双击视频全屏，点字幕跳到原声，离开屏幕也能听精读。',
         },
         {
           index: '03',
           icon: 'book_open',
-          title: '离线原生电子书架',
-          text: '离线内置 Foliate.js 与 PDF.js 双引擎，支持 EPUB、PDF、Markdown、TXT、AZW3。划线即生成摘录与问 AI 浮条，支持词典查询、Anki 制卡与书库搜索。',
+          title: '本地书架与微信读书',
+          text: '在本地阅读 EPUB、PDF、Markdown 等文件。在「电子书架」连接微信读书后，拖动分栏查看自己的笔记和热门划线，点一句即可复制。',
         },
         {
           index: '04',
@@ -117,14 +123,14 @@ export const COPY = {
         {
           index: '05',
           icon: 'layers',
-          title: '小红书知识卡片工坊',
-          text: '将长文、播客或书籍提炼为多张 1080×1440 图文卡片。8 套编辑级主题搭配霞鹜文楷、思源宋体、思源黑体、得意黑 4 款开源中文字体，支持全屏 Lightbox 浏览与批量导出。',
+          title: '金句海报与图文卡片',
+          text: '选一句喜欢的话，用 48 款海报样式排版，复制图片或手动保存。长文和播客也可以做成一组 3:4 图文卡片。',
         },
         {
           index: '06',
           icon: 'compass',
-          title: '纯本地隐私推荐',
-          text: '基于本地 SQLite 阅读信号与三池轮换机制的「为你推荐」，所有偏好计算都在你的 Mac 上完成。点击「换一批」持续探索订阅内、全网精选与好书。',
+          title: '随机漫步',
+          text: '抽一条书摘、一篇文章、一期播客或一个生词。英文内容可对照原文和译文，刚才错过的内容也能回看。',
         },
       ],
       showcaseEyebrow: '02 — 真实桌面界面',
@@ -190,10 +196,10 @@ export const COPY = {
       agentLlmsLabel: '查看机器可读说明 /llms.txt',
       agentPrompt: `请帮我安装并配置 macOS 桌面应用 Sip（细品）：
 1. 先阅读 ${LINKS.llms} 获取官方最新版本、安装步骤与说明。
-2. 从 ${RELEASE.dmgLatestUrl} 下载 macOS Apple Silicon 安装镜像到 ~/Downloads/Sip-macos-arm64.dmg。
+2. 从 ${RELEASE.dmgVersionedUrl} 下载 macOS Apple Silicon 安装镜像到 ~/Downloads/Sip-macos-arm64.dmg。
 3. 使用 shasum -a 256 校验镜像哈希，确认与官方发布页一致（v${RELEASE.version} 期望值：${RELEASE.dmgSha256}），不一致请立刻停止并告诉我。
 4. 使用 hdiutil attach -nobrowse -readonly 挂载镜像，将 Sip.app 复制到 /Applications/Sip.app，再卸载镜像（全程不要使用 sudo，不要执行 xattr -cr 或关闭 Gatekeeper）。
-5. 完成后告诉我安装位置，并提醒我：首次打开若出现 Ad-hoc 签名提示需右键 Sip.app 选择「打开」；启动后按 ⌘, 进入设置选择本机 AI Agent（免 API Key）或填入 DeepSeek / OpenRouter API Key。`,
+5. 告诉我安装位置。提醒我从「应用程序」打开 Sip，按 ⌘, 选择 AI 服务。`,
       closingTitle: '现在就开始细品你的第一篇内容。',
       closingText: '原生 macOS Apple Silicon 应用，支持应用内双轨增量热更新。免费下载，立即体验。',
     },
@@ -212,7 +218,7 @@ export const COPY = {
           subtitle: '从每日信息噪音中挑出真正值得细读的长文',
           points: [
             '开箱内置乔木精选（含中文翻译与乔木改写版）、微信公众号、SubStack、36氪、Product Hunt 等 1,342+ 优质源。',
-            '支持自由添加任意 RSS/Atom 订阅、OPML 导入导出、自定义文件夹分组与拖拽调整归属。',
+            '导入 RSS、Atom 或 OPML，也可以直接选择本地 Markdown 文件夹。点击订阅旁的文件夹按钮即可整理分组和调整顺序。',
             '英文列表标题支持自动双语翻译；正文内置阅读净化、可调字体/字号/行高/栏宽与快捷键翻阅。',
             '侧边栏可一键收起至极简图标态，把最大视野留给正文与批注。',
           ],
@@ -230,20 +236,20 @@ export const COPY = {
           points: [
             '直接搜索与预览 YouTube 频道、Apple Podcasts 与小宇宙单集，无需离开客户端。',
             '打通 SubCast 社区双语字幕共享：热门英文技术访谈与播客秒级加载精准双语字幕，也支持将新转写回馈社区。',
-            '原生视频与音频播放支持点击任意字幕跳转、稳定无抖动的歌词式跟读、AI 精读结构拆解与导读总结。',
-            '支持自定义是否自动生成导读、精读与卡片，避免不必要的 Token 消耗。',
+            '从「频道与播客」打开「全部音视频」。双击原生视频全屏，按频道记住播放倍速，精读可以逐句朗读。',
+            '更换引擎或语言重新识别，随时切回上一版字幕和译文。本机 Cohere Nano 支持暂停和继续。',
           ],
         },
         {
           index: '03',
           id: 'ebooks',
           icon: 'book_open',
-          title: '离线原生电子书架',
+          title: '本地书架与微信读书',
           subtitle: 'EPUB · PDF · Markdown · TXT · AZW3 一站精读',
           points: [
             '内置离线编译的 Foliate.js 与 PDF.js（含 44 份 CMap 与 WASM），断网也能流畅翻阅中英文排印书籍与论文。',
             '选中文字即在划线位置弹出轻量浮条：一键高亮摘录、查词典、发送到右侧 AI 深入解读或同步至 Anki。',
-            '内置 Hacker Books、Project Gutenberg、乔木电子书与 Calibre/Kindle 转换管线，拓展书房毫无门槛。',
+            '同步微信读书的书架、阅读进度、划线与想法。按章浏览热门划线，复制金句，或从 48 种海报样式里选择喜欢的一款。',
           ],
         },
         {
@@ -282,11 +288,11 @@ export const COPY = {
           index: '06',
           id: 'foryou',
           icon: 'compass',
-          title: '纯本地隐私推荐与快捷控制',
-          subtitle: '三池无限换一批 · 全局键盘驱动',
+          title: '为你推荐与随机漫步',
+          subtitle: '从订阅里发现新内容，或随手翻回读过的好句。',
           points: [
-            '「为你推荐」全部计算在本地 Rust 引擎毫秒级完成，融合个人订阅、1,360+ 全网精选与精选好书，支持「更多类似」「不感兴趣」与无限「换一批」。',
-            '内置全局命令面板（⌘K）、快捷设置（⌘,）、阅读快捷键（J/K 切换、S 收藏、L 稍后再读、E 归档、R 朗读、Esc 关闭弹层）。',
+            '随机漫步一次展示一条书摘、文章、播客或生词。英文文章和播客可切换原文与译文。',
+            '内置全局命令面板（⌘K）、快捷设置（⌘,）、阅读快捷键（J/K 切换、S 收藏、E 归档、R 朗读、Esc 关闭弹层）。',
             '后台「自动化偏好」提供 6 项独立开关，完全掌控字幕、卡片、导读与自动缓存行为。',
           ],
           img: '/img/for-you.webp',
@@ -301,7 +307,7 @@ export const COPY = {
         ['⌘K', '打开全局命令与搜索面板'],
         ['⌘,', '打开设置（模型、外观、自动化）'],
         ['J / K', '下一篇 / 上一篇内容'],
-        ['L', '加入或移出「稍后再读」'],
+        ['F / Esc', '视频全屏 / 退出全屏'],
         ['S', '收藏当前文章'],
         ['E', '归档并跳转下一篇'],
         ['R', '开启 / 停止自然语音朗读'],
@@ -310,13 +316,13 @@ export const COPY = {
       ],
     },
     download: {
-      title: '下载 Sip 细品 — macOS Apple Silicon v0.1.0',
+      title: `下载 Sip 细品 — macOS Apple Silicon v${RELEASE.version}`,
       description: `下载 Sip（细品）v${RELEASE.version} macOS Apple Silicon DMG 镜像，附官方 SHA-256 校验值、首次打开指引与 AI Agent 自动安装提示词。`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: '下载 Sip 细品',
-      lead: '当前首版支持 macOS 14+ Apple Silicon（M1 / M2 / M3 / M4）。原生 Rust + NSH 架构，装好即可享受双轨增量热更新。',
+      lead: '适用于搭载 Apple 芯片、运行 macOS 14 或更新版本的 Mac。已安装 Sip 的用户也可以在「设置 → 关于」检查更新。',
       cardTitle: 'macOS Apple Silicon 正式镜像 (.dmg)',
-      cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', 'Ad-hoc 签名预览版', RELEASE.dmgSize],
+      cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', '已通过 Apple 公证', RELEASE.dmgSize],
       primaryAction: `下载 ${RELEASE.dmgFilename}`,
       allReleases: '查看 GitHub 全部版本与更新说明',
       shaLabel: 'SHA-256 校验值',
@@ -324,25 +330,25 @@ export const COPY = {
       copied: '已复制',
       verifyCmdLabel: '终端校验命令',
       verifyCmd: `shasum -a 256 ~/Downloads/${RELEASE.dmgFilename}`,
-      honestNoticeTitle: '关于 v0.1.0 签名状态与首次打开（诚实说明）',
-      honestNoticeText: 'Sip v0.1.0 当前采用本地 Ad-hoc 签名打包（尚未接入 Apple Developer ID 公证）。把 Sip.app 拖入「应用程序」后，首次启动若 macOS 提示「无法验证开发者」，请用右键点击 Sip.app → 选择「打开」，或在「系统设置 → 隐私与安全性」底部点击「仍要打开」即可正常使用。',
+      honestNoticeTitle: '安装与更新',
+      honestNoticeText: '应用和安装镜像均已通过 Apple 公证。新版图标为橙色折带 S。手动更新时先退出 Sip，再将新版本拖入「应用程序」并选择替换。',
       stepsTitle: '安装与上手步骤',
       steps: [
         `下载 ${RELEASE.dmgFilename}（${RELEASE.dmgSize}），可选在终端运行 shasum -a 256 核对上方官方校验值。`,
         '双击打开镜像，将 Sip.app 拖入右侧「Applications（应用程序）」文件夹并推出镜像。',
-        '在「应用程序」中右键点击 Sip.app 选择「打开」完成首次系统确认。',
+            '从「应用程序」打开 Sip。首次启动时，如果系统询问是否打开，请确认应用名称和来源。',
         '启动后按 ⌘, 打开设置：若本机已安装 Claude Code / Codex / Gemini CLI 等代理，可直接「设为默认」免 API Key 使用；或填入 DeepSeek / OpenRouter Key。',
       ],
-      otaTitle: '双轨增量热更新',
+      otaTitle: '在应用内更新',
       otaPoints: [
-        '界面与前端交互迭代通过签名 .nshpkg 增量热更新秒级送达，无需重新下载完整安装包。',
-        '底层 Rust 内核升级自动走完整归档包（.tar.gz），在「设置 → 关于」随时一键检查更新。',
+            '进入「设置 → 关于」，点击「检查增量更新」。',
+            '可用时下载差分包。若当前版本不匹配，应用会下载完整更新包。',
         '所有阅读记录、划线笔记、AI 对话与本地推荐偏好保存在独立 SQLite 数据库中，升级不丢数据。',
       ],
     },
     faq: {
       title: '常见问题 — Sip 细品',
-      description: '关于 Sip（细品）的常见问题：是否免费、支持哪些芯片、为什么首次打开需要右键确认、AI 如何配置、隐私如何保障以及与 SubCast 的关系。',
+      description: '关于 Sip（细品）的常见问题：是否免费、支持哪些芯片、如何验证下载、AI 如何配置、隐私如何保障以及与 SubCast 的关系。',
       eyebrow: 'FREQUENTLY ASKED QUESTIONS',
       h1: '常见问题',
       lead: '没有找到你想问的问题？欢迎直接去 GitHub 提 Issue 交流。',
@@ -356,12 +362,12 @@ export const COPY = {
         {
           id: 'platform',
           q: '目前支持哪些系统与芯片？',
-          a: 'v0.1.0 首个公开版本面向 macOS 14 及以上版本的 Apple Silicon（M1 / M2 / M3 / M4）机型。后续将视用户反馈评估 Intel Mac 与跨平台支持。',
+          a: '支持搭载 Apple 芯片并运行 macOS 14 或更高版本的 Mac。',
         },
         {
           id: 'gatekeeper',
-          q: '首次打开提示「无法验证开发者」怎么办？',
-          a: 'v0.1.0 当前使用 Ad-hoc 签名，尚未申请 Apple Developer ID 公证。请将 Sip.app 拖入「应用程序」后，在访达中右键点击 Sip.app 并选择「打开」；或打开「系统设置 → 隐私与安全性」，在底部点击「仍要打开」。请勿为了任何应用全局关闭系统 Gatekeeper。',
+          q: '如何确认下载的是官方版本？',
+          a: '从官网下载后，可在下载页核对 SHA-256。应用已用 Developer ID 签名并通过 Apple 公证。如果签名校验失败，请停止安装并重新下载。',
         },
         {
           id: 'ai-setup',
@@ -386,7 +392,7 @@ export const COPY = {
         {
           id: 'update',
           q: '发布新版本后如何更新？',
-          a: 'Sip 内置双轨签名更新引擎：日常 UI 与交互更新以轻量化 .nshpkg 增量热更新下发；底层原生能力更新通过应用内检查一键升级。也可以随时前往 GitHub Releases 手动下载最新 DMG。',
+          a: '打开「设置 → 关于 → 检查增量更新」。也可以从官网下载新版，退出 Sip 后替换应用。',
         },
       ],
     },
@@ -459,16 +465,16 @@ export const COPY = {
     home: {
       title: 'Sip — Native macOS AI Learning Client (RSS · Video/Podcast · Ebooks · AI Companion)',
       description: 'Sip is a native macOS Apple Silicon learning workstation uniting 1,342+ RSS feeds, bilingual video/podcast transcripts, an offline EPUB/PDF library, local AI Agents, and visual knowledge cards.',
-      eyebrow: 'MACOS APPLE SILICON · V0.1.0 · NATIVE WORKSPACE',
+      eyebrow: `MACOS APPLE SILICON · V${RELEASE.version} · NATIVE WORKSPACE`,
       h1Line1: 'Scroll less.',
       h1Line2: 'Sip every good idea.',
-      lead: 'RSS curation, bilingual video & podcast study, an offline ebook library, streaming AI companion, and shareable knowledge cards — unified inside one calm, native macOS workspace with local SQLite ownership.',
+      lead: 'Read articles, watch videos, listen to podcasts and explore your books and WeRead highlights on Mac. Random Walk brings back one idea at a time.',
       primaryCta: `Download Sip v${RELEASE.version}`,
       secondaryCta: 'Explore all features',
       metaRow: [
         ['Platform', 'macOS 14+ (Apple Silicon)'],
         ['Release', `v${RELEASE.version} · ${RELEASE.dmgSize}`],
-        ['Signing', 'Ad-hoc signed preview'],
+        ['Signing', 'Notarized by Apple'],
         ['Storage', 'Local SQLite · Zero cloud profiling'],
       ],
       heroCaption: 'Three-pane native desktop reading studio: collapsible folder sidebar, bilingual feed list, and distraction-free reading with streaming AI companion.',
@@ -486,19 +492,19 @@ export const COPY = {
           index: '01',
           icon: 'rss',
           title: 'RSS & Curated Feeds',
-          text: 'Ships with 1,342+ high-signal blogs, newsletters, and Qiaomu featured streams. Folder drag-and-drop, OPML import/export, clean full-text extraction, and automatic bilingual headlines.',
+          text: 'Import RSS and OPML, follow a local Markdown folder or explore curated feeds. Reorder subscription groups and translate headlines.',
         },
         {
           index: '02',
           icon: 'headphones',
           title: 'Video & Podcast Study',
-          text: 'Subscribe to YouTube, Apple Podcasts, and Xiaoyuzhou. Shares bilingual transcripts seamlessly with SubCast — click any cue to seek, and stream structured study guides.',
+          text: 'Browse episodes from all your channels in one list. Double-click a video for full screen, jump to a caption or listen to a deep read.',
         },
         {
           index: '03',
           icon: 'book_open',
-          title: 'Offline Ebook Library',
-          text: 'Bundled Foliate.js and PDF.js engines (with full CMaps & WASM) for EPUB, PDF, Markdown, TXT, and AZW3. Highlight inline for notes, AI explanations, dictionary lookup, and Anki export.',
+          title: 'Local books & WeRead',
+          text: 'Read EPUB, PDF and Markdown files offline. Connect WeRead to browse your notes and popular highlights side by side with the shelf.',
         },
         {
           index: '04',
@@ -509,14 +515,14 @@ export const COPY = {
         {
           index: '05',
           icon: 'layers',
-          title: 'Visual Knowledge Cards',
-          text: 'Turn long articles or episodes into crisp 1080×1440 card decks across 8 editorial templates and 4 open-source CJK fonts, with full-screen Lightbox review and batch export.',
+          title: 'Quote posters & card decks',
+          text: 'Pick from 48 layouts for a single quote, then copy or save the image. Turn longer reads and episodes into a deck of 3:4 cards.',
         },
         {
           index: '06',
           icon: 'compass',
-          title: 'Local-First Recommendations',
-          text: 'An on-device recommender ranked across your subscriptions, 1,360+ curated sources, and classic books. Infinite refresh in milliseconds while keeping your taste strictly local.',
+          title: 'Random Walk',
+          text: 'Rediscover one passage, article, podcast or saved word at a time. Compare English previews with translations and go back to a previous pick.',
         },
       ],
       showcaseEyebrow: '02 — REAL INTERFACE',
@@ -582,10 +588,10 @@ export const COPY = {
       agentLlmsLabel: 'Read machine-readable /llms.txt',
       agentPrompt: `Please install and set up the macOS desktop app Sip:
 1. Read ${LINKS.llms} first for the latest release metadata and verified install steps.
-2. Download the macOS Apple Silicon DMG from ${RELEASE.dmgLatestUrl} to ~/Downloads/Sip-macos-arm64.dmg.
+2. Download the macOS Apple Silicon DMG from ${RELEASE.dmgVersionedUrl} to ~/Downloads/Sip-macos-arm64.dmg.
 3. Verify the file with shasum -a 256 against the official checksum (v${RELEASE.version} expected: ${RELEASE.dmgSha256}). Stop immediately and report if it does not match.
 4. Mount the DMG with hdiutil attach -nobrowse -readonly, copy Sip.app to /Applications/Sip.app, and detach the volume (do NOT use sudo, do NOT run xattr -cr or disable Gatekeeper).
-5. Tell me when Sip.app is installed and remind me: because v${RELEASE.version} is ad-hoc signed, right-click Sip.app and click Open on first launch, then press ⌘, inside Sip to pick a local AI Agent or enter a DeepSeek / OpenRouter API key.`,
+5. Confirm where Sip is installed. Remind me to open it from Applications and press ⌘, to choose an AI service.`,
       closingTitle: 'Start sipping your first deep read today.',
       closingText: 'Native macOS Apple Silicon build with signed dual-track OTA updates. Free to download.',
     },
@@ -604,7 +610,7 @@ export const COPY = {
           subtitle: 'Filter the noise down to writing worth keeping',
           points: [
             '1,342+ built-in blogs, newsletters, and Qiaomu curated streams ready on first launch.',
-            'Full RSS/Atom subscriptions, OPML import/export, custom folders, and drag-and-drop organization.',
+            'Import RSS, Atom or OPML, subscribe to a local Markdown folder and reorder your subscription groups.',
             'Automatic bilingual headline translation, reader-mode extraction, and customizable typography & line height.',
             'Collapsible icon-only sidebar gives full horizontal breathing room to reading and notes.',
           ],
@@ -622,20 +628,20 @@ export const COPY = {
           points: [
             'Search and preview YouTube channels, Apple Podcasts, and Xiaoyuzhou shows directly inside Sip.',
             'Bidirectional compatibility with SubCast shared bilingual subtitles for instant study on popular shows.',
-            'Click any transcript cue to jump playback, paired with jitter-free captions and streaming study guides.',
-            'Granular automation toggles decide when guides, summaries, or cards generate automatically.',
+            'Browse all episodes, double-click native video for full screen, save playback speed per show and listen to deep reads.',
+            'Change the engine or language and switch back to the previous transcript and translation. Local Cohere Nano supports pause and resume.',
           ],
         },
         {
           index: '03',
           id: 'ebooks',
           icon: 'book_open',
-          title: 'Offline Ebook Library',
+          title: 'Local books & WeRead',
           subtitle: 'EPUB · PDF · Markdown · TXT · AZW3',
           points: [
             'Bundled offline Foliate.js and PDF.js (including 44 CMaps and WASM) for fast rendering without network access.',
             'Select any passage for an inline toolbar: highlight notes, dictionary lookup, ask AI, or send to AnkiConnect.',
-            'Built-in discovery for Hacker Books, Project Gutenberg, and Calibre/Kindle pipelines.',
+            'Sync your WeRead shelf, progress, highlights and notes. Browse popular highlights by chapter and choose from 48 quote poster styles.',
           ],
         },
         {
@@ -674,11 +680,11 @@ export const COPY = {
           index: '06',
           id: 'foryou',
           icon: 'compass',
-          title: 'Local Recommendations & Keyboard Flow',
-          subtitle: 'Three-pool infinite refresh · ⌘K command palette',
+          title: 'For You & Random Walk',
+          subtitle: 'Find a new read or rediscover a favorite passage.',
           points: [
-            'On-device Rust ranking blends your subscriptions, 1,360+ curated feeds, and classic books in milliseconds.',
-            'Global command palette (⌘K), settings shortcut (⌘,), and vim-friendly reading navigation (J/K, L, S, E, R, Esc).',
+            'Random Walk surfaces one quote, article, episode or saved word at a time. Switch between English previews and translations.',
+            'Global command palette (⌘K), settings shortcut (⌘,), and vim-friendly reading navigation (J/K, S, E, R, Esc).',
             'Six independent automation switches in Settings keep every AI action transparent and under your control.',
           ],
           img: '/img/for-you.webp',
@@ -693,7 +699,7 @@ export const COPY = {
         ['⌘K', 'Open global command & search palette'],
         ['⌘,', 'Open Settings (AI models, appearance, automation)'],
         ['J / K', 'Next / previous article'],
-        ['L', 'Toggle Read Later queue'],
+        ['F / Esc', 'Enter / exit video full screen'],
         ['S', 'Bookmark current item'],
         ['E', 'Archive and advance to next item'],
         ['R', 'Start / stop spoken narration'],
@@ -702,13 +708,13 @@ export const COPY = {
       ],
     },
     download: {
-      title: 'Download Sip — macOS Apple Silicon v0.1.0',
+      title: `Download Sip — macOS Apple Silicon v${RELEASE.version}`,
       description: `Download Sip v${RELEASE.version} for macOS Apple Silicon (.dmg) with verified SHA-256 checksum, first-launch notes, and AI agent handoff prompt.`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: 'Download Sip',
-      lead: 'First public release for macOS 14+ on Apple Silicon (M1 / M2 / M3 / M4). Native Rust + NSH runtime with signed dual-track OTA updates.',
+      lead: 'For Apple silicon Macs running macOS 14 or later. Already have Sip? Check for updates in Settings → About.',
       cardTitle: 'macOS Apple Silicon Disk Image (.dmg)',
-      cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', 'Ad-hoc signed preview', RELEASE.dmgSize],
+      cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', 'Notarized by Apple', RELEASE.dmgSize],
       primaryAction: `Download ${RELEASE.dmgFilename}`,
       allReleases: 'All releases & release notes on GitHub',
       shaLabel: 'SHA-256 Checksum',
@@ -716,25 +722,25 @@ export const COPY = {
       copied: 'Copied',
       verifyCmdLabel: 'Terminal Verification',
       verifyCmd: `shasum -a 256 ~/Downloads/${RELEASE.dmgFilename}`,
-      honestNoticeTitle: 'Signing status & first launch (transparent note)',
-      honestNoticeText: 'Sip v0.1.0 is currently ad-hoc signed and not yet notarized with an Apple Developer ID. After dragging Sip.app into Applications, right-click Sip.app and select Open on first launch — or click Open Anyway under System Settings › Privacy & Security.',
+      honestNoticeTitle: 'Installing and updating Sip',
+      honestNoticeText: 'Apple has notarized both the app and disk image. Look for the orange ribbon S. To update manually, quit Sip and replace the existing app in Applications.',
       stepsTitle: 'Installation Steps',
       steps: [
         `Download ${RELEASE.dmgFilename} (${RELEASE.dmgSize}) and optionally verify its SHA-256 hash above.`,
         'Open the disk image, drag Sip.app into Applications, and eject the volume.',
-        'Right-click Sip.app in Applications and choose Open to confirm first launch.',
+            'Open Sip from Applications. Confirm the app name and source if macOS asks on first launch.',
         'Press ⌘, inside Sip to pick an installed local AI Agent (zero API keys) or configure DeepSeek / OpenRouter.',
       ],
-      otaTitle: 'Dual-Track OTA Updates',
+      otaTitle: 'In-app updates',
       otaPoints: [
-        'UI and workflow updates arrive in seconds via signed .nshpkg differential bundles.',
-        'Native Rust engine upgrades ship cleanly as verified .tar.gz archives inside Settings › About.',
+            'Check for updates in Settings → About.',
+            'Sip downloads a smaller patch when available and falls back to the full archive if the installed version does not match.',
         'All subscriptions, highlights, AI conversations, and local preferences persist safely across updates.',
       ],
     },
     faq: {
       title: 'FAQ — Sip',
-      description: 'Frequently asked questions about Sip: pricing, supported Macs, ad-hoc first launch, zero-key local AI agents, privacy, and SubCast integration.',
+      description: 'Frequently asked questions about Sip: pricing, supported Macs, download verification, zero-key local AI agents, privacy, and SubCast integration.',
       eyebrow: 'FREQUENTLY ASKED QUESTIONS',
       h1: 'Frequently Asked Questions',
       lead: 'Need something else? Open an issue on GitHub anytime.',
@@ -748,12 +754,12 @@ export const COPY = {
         {
           id: 'platform',
           q: 'Which systems are supported?',
-          a: 'v0.1.0 targets macOS 14+ on Apple Silicon (M1 / M2 / M3 / M4). Additional platforms will be evaluated based on community feedback.',
+          a: 'Sip runs on Apple silicon Macs with macOS 14 or later.',
         },
         {
           id: 'gatekeeper',
-          q: 'Why does macOS ask for confirmation on first launch?',
-          a: 'v0.1.0 is currently ad-hoc signed rather than Apple Developer ID notarized. Drag Sip.app to Applications, then right-click Sip.app and click Open — or allow it once in System Settings › Privacy & Security. Never disable macOS Gatekeeper globally.',
+          q: 'How can I verify my download?',
+          a: 'Compare the SHA-256 checksum with the download page. Sip is Developer ID signed and notarized by Apple. Stop and download again if signature verification fails.',
         },
         {
           id: 'ai-setup',
@@ -778,7 +784,7 @@ export const COPY = {
         {
           id: 'update',
           q: 'How do updates work?',
-          a: 'Sip uses a signed dual-track updater: lightweight .nshpkg patches update UI changes in seconds, while native core upgrades install cleanly from Settings › About or GitHub Releases.',
+          a: 'Check for updates in Settings → About, or quit Sip and replace the app using the latest disk image.',
         },
       ],
     },
@@ -832,7 +838,7 @@ export function buildLlmsTxt() {
 ## Latest Release
 - Version: v${RELEASE.version} (build ${RELEASE.build}, released ${RELEASE.date})
 - Supported OS: ${RELEASE.minMacOS}
-- Signing Status: Ad-hoc signed preview (not yet Apple Developer ID notarized)
+- Signing Status: Developer ID signed and notarized by Apple (app and DMG)
 - Direct Latest DMG: ${RELEASE.dmgLatestUrl}
 - Versioned DMG: ${RELEASE.dmgVersionedUrl}
 - File Size: ${RELEASE.dmgSize}
@@ -841,24 +847,24 @@ export function buildLlmsTxt() {
 
 ## Verified macOS Installation Steps (For Humans & AI Agents)
 1. Download the official disk image:
-   curl -fL ${RELEASE.dmgLatestUrl} -o "$HOME/Downloads/Sip-macos-arm64.dmg"
+   curl -fL ${RELEASE.dmgVersionedUrl} -o "$HOME/Downloads/Sip-macos-arm64.dmg"
 2. Verify SHA-256 integrity before mounting (expected ${RELEASE.dmgSha256}):
    shasum -a 256 "$HOME/Downloads/Sip-macos-arm64.dmg"
 3. Mount read-only, copy Sip.app to /Applications, and detach (never use sudo, never run xattr -cr, never disable Gatekeeper):
    MOUNT_POINT=$(hdiutil attach -nobrowse -readonly "$HOME/Downloads/Sip-macos-arm64.dmg" | awk '/\\/Volumes\\//{print substr($0, index($0, "/Volumes/"))}')
-   cp -R "$MOUNT_POINT/Sip.app" /Applications/Sip.app
+   If Sip already exists, quit it and confirm replacement in Finder. For a new install, run ditto "$MOUNT_POINT/Sip.app" /Applications/Sip.app
    hdiutil detach "$MOUNT_POINT" -quiet
 4. Human step — first launch & AI setup:
-   - Because v${RELEASE.version} is ad-hoc signed, right-click /Applications/Sip.app and choose Open (or allow once in System Settings -> Privacy & Security).
+   - Open Sip from Applications. Stop if macOS cannot verify the signature.
    - Press Cmd+, inside Sip to select an already-authenticated local AI CLI agent (Claude Code, Codex, Antigravity CLI, Gemini CLI, Qwen Code, Kimi Code, or OpenCode — no API key needed) or configure DeepSeek / OpenRouter / OpenAI-compatible API keys.
 
 ## Core Capabilities
-- RSS & Curated Feeds: 1,342+ built-in sources, OPML import/export, drag-and-drop folders, reader extraction, bilingual headlines.
-- Video & Podcast Study: YouTube, Apple Podcasts, Xiaoyuzhou, SubCast shared bilingual subtitles, click-to-seek transcripts, streaming guides.
-- Offline Ebooks: Bundled Foliate.js + PDF.js (EPUB, PDF, Markdown, TXT, AZW3), inline highlights, dictionary, AnkiConnect, Hacker Books & Gutenberg.
+- RSS & Curated Feeds: 1,342+ built-in sources, OPML import/export, sortable groups, reader extraction, bilingual headlines.
+- Video & Podcast Study: combined episode list, full-screen video, per-show speed, read-aloud and optional Cohere Nano local transcription with timestamps.
+- Books & Quotes: local books, WeRead highlights, chapter browsing and 48 quote poster styles.
 - Local AI & Multi-Model: 7 local CLI agents (tools disabled, text-only), DeepSeek, OpenRouter remote model catalog search/pinning, SQLite chat persistence.
 - Visual Knowledge Cards: 8 editorial 1080x1440 templates, 4 open-source CJK fonts (LXGW WenKai, Noto Serif SC, Noto Sans SC, Smiley Sans), Lightbox review, batch export.
-- Local-First Recommendations: On-device Rust recommender across subscriptions, curated feeds, and books; zero cloud profiling.
+- Random Walk: revisit one quote, article, episode or word at a time with original and translated previews.
 
 ## Author & Links
 - Creator: Joe (向阳乔木 / joeseesun)

@@ -1,4 +1,10 @@
 #!/usr/bin/env node
+/**
+ * [INPUT]: src/content.mjs 与 public 品牌资源。
+ * [OUTPUT]: 生成双语页面与图标清单。图标按内容更新缓存。
+ * [POS]: 官网静态资源构建。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
 // Zero-dependency static site builder for Sip (细品) — Paloma Index Editorial Edition
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, cpSync, existsSync, rmSync } from 'node:fs';
@@ -163,9 +169,9 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   <link rel="alternate" hreflang="zh-Hans" href="${esc(zhUrl)}">
   <link rel="alternate" hreflang="en" href="${esc(enUrl)}">
   <link rel="alternate" hreflang="x-default" href="${esc(zhUrl)}">
-  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="${assetUrl('/icons/icon-32.png')}">
+  <link rel="apple-touch-icon" sizes="180x180" href="${assetUrl('/icons/apple-touch-icon.png')}">
+  <link rel="manifest" href="/manifest.webmanifest?v=${hashBuf(buildManifest())}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sip (细品)">
   <meta property="og:title" content="${esc(title)}">
@@ -321,7 +327,7 @@ function renderHome(lang) {
       <div>
         <p class="hero-lead">${esc(h.lead)}</p>
         <div class="hero-actions">
-          <a class="btn btn-ink" href="${esc(RELEASE.dmgLatestUrl)}" data-track-click="download-dmg-hero">
+          <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-hero">
             ${icon('download')}<span>${esc(h.primaryCta)}</span>
           </a>
           <a class="btn btn-outline" href="${routePath(lang, 'features')}">${esc(h.secondaryCta)}</a>
@@ -415,7 +421,7 @@ function renderHome(lang) {
       <p class="about-statement">${esc(h.quoteText)}</p>
       <p class="about-sub">${esc(h.closingText)}</p>
       <div class="hero-actions" style="margin-top:32px">
-        <a class="btn btn-ink" href="${esc(RELEASE.dmgLatestUrl)}" data-track-click="download-dmg-about">
+        <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-about">
           ${icon('download')}<span>${esc(h.primaryCta)}</span>
         </a>
         <a class="btn btn-outline" href="${routePath(lang, 'faq')}">${lang === 'zh' ? '阅读常见问题' : 'Read FAQ'}</a>
@@ -554,7 +560,7 @@ function renderDownload(lang) {
           ${d.cardBadges.map((b) => `<span class="dl-tag">${esc(b)}</span>`).join('')}
         </div>
         <div class="hero-actions">
-          <a class="btn btn-ink" href="${esc(RELEASE.dmgLatestUrl)}" data-track-click="download-dmg-page">
+          <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-page">
             ${icon('download')}<span>${esc(d.primaryAction)}</span>
           </a>
           <a class="btn btn-outline" href="${esc(RELEASE.releaseUrl)}" target="_blank" rel="noopener noreferrer">
@@ -704,9 +710,9 @@ function buildManifest() {
       background_color: '#f5f4f0',
       theme_color: '#f5f4f0',
       icons: [
-        { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-        { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-        { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        { src: assetUrl('/icons/icon-192.png'), sizes: '192x192', type: 'image/png' },
+        { src: assetUrl('/icons/icon-512.png'), sizes: '512x512', type: 'image/png' },
+        { src: assetUrl('/icons/maskable-512.png'), sizes: '512x512', type: 'image/png', purpose: 'maskable' },
       ],
     },
     null,

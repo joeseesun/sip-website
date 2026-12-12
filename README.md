@@ -7,7 +7,7 @@ Official bilingual static website for **Sip (细品)**, a native macOS AI inform
 - Machine-readable guide: https://sip.qiaomu.ai/llms.txt
 
 ## Design & Architecture
-- **Style**: Swiss International Typographic Style (`swiss-style`, curated from Qiaomu UI Learn) with 12-column mathematical grid, 8px vertical rhythm, Swiss Vermilion `#C93326` accent, `Noto Sans SC` + `LXGW WenKai` CJK typography, zero hover jitter, and zero decorative shadows.
+- **Style**: Paloma Index editorial layout, using the orange Sip ribbon logo from the app. See [DESIGN.md](DESIGN.md).
 - **Stack**: Zero-dependency Node.js 20+ static generator (`build.mjs`) emitting 8 bilingual HTML routes (`zh` + `en`), `/404.html`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, and `/manifest.webmanifest`.
 
 ## Local Development

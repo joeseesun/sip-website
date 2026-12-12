@@ -1,5 +1,12 @@
 #!/usr/bin/env node
+/**
+ * [INPUT]: src/content.mjs 与 public 品牌资源。
+ * [OUTPUT]: 用当前版本与橙色图标生成分享图。
+ * [POS]: 官网静态资源构建。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
 // Renders public/og.png (1200x630) in clean, non-overlapping Paloma Index editorial style.
+import { RELEASE } from '../src/content.mjs';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -136,7 +143,7 @@ const html = `<!doctype html>
   <div class="nav-right">RSS — 视频播客 — 电子书 — AI 伴读</div>
 </div>
 <div class="left">
-  <div class="eyebrow">MACOS APPLE SILICON · V0.1.0</div>
+  <div class="eyebrow">MACOS APPLE SILICON · V${RELEASE.version}</div>
   <h1>少刷信息流，<br>把好内容<br>细品成知识。</h1>
   <div class="meta">1,342+ 精选信源 · 7 款本机免 Key Agent · 纯本地 SQLite 隐私工作台</div>
 </div>
@@ -145,7 +152,7 @@ const html = `<!doctype html>
 </div>
 <div class="foot">
   <span>sip.qiaomu.ai</span>
-  <span>v0.1.0 · macOS 14+ · Local SQLite</span>
+  <span>v${RELEASE.version} · macOS 14+ · Local SQLite</span>
 </div>`;
 
 const file = join(TMP, 'og.html');
