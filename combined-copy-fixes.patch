@@ -1,0 +1,233 @@
+diff --git a/build.mjs b/build.mjs
+index 314712b..cddb019 100755
+--- a/build.mjs
++++ b/build.mjs
+@@ -644,7 +644,15 @@ function renderFaq(lang) {
+             </span>
+             <span class="faq-plus" aria-hidden="true">+</span>
+           </summary>
+-          <div class="faq-answer">${esc(item.a)}</div>
++          <div class="faq-answer">
++            <p>${esc(item.a)}</p>
++            <div class="faq-copy-row">
++              <button type="button" class="btn btn-hairline btn-sm faq-copy" data-faq-copy="${esc(item.id)}" data-copied-label="${esc(q.copiedLink)}" data-failed-label="${esc(q.copyFailed)}" data-failed-hint="${esc(q.copyFailedHint)}">
++                ${icon('copy')}<span data-faq-copy-label>${esc(q.copyLink)}</span>
++              </button>
++              <span class="faq-copy-status visually-hidden" role="status" aria-live="polite"></span>
++            </div>
++          </div>
+         </details>`
+           )
+           .join('')}
+diff --git a/src/AGENTS.md b/src/AGENTS.md
+index 247d303..f960f8d 100644
+--- a/src/AGENTS.md
++++ b/src/AGENTS.md
+@@ -3,7 +3,7 @@
+ 
+ content.mjs: 提供双语文案和发布元数据。下载链接和安装指引共用版本及校验值。
+ icons.mjs: 提供内联 SVG 操作图标。
+-site.js: 控制弹窗、复制（含失败回退提示）、截图切换和移动导航。
++site.js: 控制弹窗、复制（含失败回退与 FAQ 锚点深链）、截图切换和移动导航。
+ styles.css: 定义页面排版、色板和响应式布局。
+ 
+ [PROTOCOL]: Update this header on change, then check AGENTS.md
+diff --git a/src/content.mjs b/src/content.mjs
+index f6ba65d..a2198f2 100644
+--- a/src/content.mjs
++++ b/src/content.mjs
+@@ -354,6 +354,10 @@ export const COPY = {
+       h1: '常见问题',
+       lead: '没有找到你想问的问题？欢迎直接去 GitHub 提 Issue 交流。',
+       askBtn: '去 GitHub 提问',
++      copyLink: '复制该条链接',
++      copiedLink: '已复制链接',
++      copyFailed: '复制失败，请手动复制',
++      copyFailedHint: '自动复制失败，请手动复制地址栏中的链接。',
+       items: [
+         {
+           id: 'free',
+@@ -747,6 +751,10 @@ export const COPY = {
+       h1: 'Frequently Asked Questions',
+       lead: 'Need something else? Open an issue on GitHub anytime.',
+       askBtn: 'Ask on GitHub',
++      copyLink: 'Copy link to this answer',
++      copiedLink: 'Link copied',
++      copyFailed: 'Copy failed — copy manually',
++      copyFailedHint: 'Automatic copying failed. Please copy the URL from your address bar manually.',
+       items: [
+         {
+           id: 'free',
+diff --git a/src/site.js b/src/site.js
+index a6b0704..e7f7357 100644
+--- a/src/site.js
++++ b/src/site.js
+@@ -153,4 +153,104 @@
+       track(el.getAttribute('data-track-click'));
+     });
+   });
++
++  // 6. FAQ deep links: expand the target on load or hash change, and copy a clean path + hash URL
++  var faqItems = document.querySelectorAll('.faq-item[id]');
++  if (faqItems.length) {
++    var faqIndex = {};
++    faqItems.forEach(function (item) {
++      faqIndex[item.id] = item;
++    });
++
++    var openFaqTarget = function () {
++      var rawHash = window.location.hash.slice(1);
++      if (!rawHash) return;
++      var id;
++      try {
++        id = decodeURIComponent(rawHash);
++      } catch (_) {
++        return;
++      }
++      var item = faqIndex[id];
++      if (!item) return;
++      if (!item.open) item.open = true;
++      window.requestAnimationFrame(function () {
++        item.scrollIntoView({ block: 'start' });
++      });
++    };
++
++    var legacyFaqCopy = function (text) {
++      var active = document.activeElement;
++      var field = document.createElement('textarea');
++      field.value = text;
++      field.setAttribute('readonly', '');
++      field.style.position = 'fixed';
++      field.style.top = '0';
++      field.style.left = '-9999px';
++      document.body.appendChild(field);
++      var ok = false;
++      try {
++        field.select();
++        field.setSelectionRange(0, text.length);
++        ok = document.execCommand('copy') === true;
++      } catch (_) {
++        ok = false;
++      }
++      document.body.removeChild(field);
++      if (active && typeof active.focus === 'function') active.focus({ preventScroll: true });
++      return ok;
++    };
++
++    var copyFaqLink = function (text) {
++      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
++        try {
++          return Promise.resolve(navigator.clipboard.writeText(text)).then(
++            function () { return true; },
++            function () { return legacyFaqCopy(text); }
++          );
++        } catch (_) {
++          return Promise.resolve(legacyFaqCopy(text));
++        }
++      }
++      return Promise.resolve(legacyFaqCopy(text));
++    };
++
++    document.querySelectorAll('[data-faq-copy]').forEach(function (btn) {
++      btn.addEventListener('click', function () {
++        var id = btn.getAttribute('data-faq-copy');
++        if (!faqIndex[id]) return;
++        var labelEl = btn.querySelector('[data-faq-copy-label]') || btn;
++        var statusEl = btn.parentNode.querySelector('.faq-copy-status');
++        var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
++        var failedLabel = btn.getAttribute('data-failed-label') || 'Copy failed';
++        var failedHint = btn.getAttribute('data-failed-hint') || failedLabel;
++        var orig = btn.getAttribute('data-orig-label') || labelEl.textContent;
++        var url = window.location.origin + window.location.pathname + '#' + encodeURIComponent(id);
++
++        btn.setAttribute('data-orig-label', orig);
++        clearTimeout(btn._faqCopyTimer);
++        btn.classList.remove('is-copied', 'is-copy-failed');
++
++        copyFaqLink(url).then(function (ok) {
++          labelEl.textContent = ok ? copiedLabel : failedLabel;
++          btn.classList.add(ok ? 'is-copied' : 'is-copy-failed');
++          if (statusEl) {
++            statusEl.textContent = ok ? copiedLabel : failedHint;
++            statusEl.classList.toggle('visually-hidden', ok);
++          }
++          track(ok ? 'copy-faq-link' : 'copy-faq-link-failed', { id: id });
++          if (ok) {
++            btn._faqCopyTimer = setTimeout(function () {
++              labelEl.textContent = orig;
++              btn.classList.remove('is-copied');
++              if (statusEl) statusEl.textContent = '';
++            }, 2000);
++          }
++        });
++      });
++    });
++
++    window.addEventListener('hashchange', openFaqTarget);
++    openFaqTarget();
++  }
+ })();
+diff --git a/src/styles.css b/src/styles.css
+index f1d348d..7572e58 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -876,6 +876,45 @@ kbd {
+   color: var(--ink-soft);
+ }
+ 
++.faq-answer p {
++  margin: 0;
++}
++
++.faq-copy-row {
++  display: flex;
++  flex-wrap: wrap;
++  align-items: center;
++  gap: 10px 14px;
++  margin-top: 18px;
++}
++
++.faq-copy {
++  font-family: var(--font-sans);
++}
++
++.faq-copy.is-copy-failed {
++  background: var(--paper-soft);
++  border-color: var(--ink);
++  color: var(--ink);
++}
++
++.faq-copy-status {
++  font: 12.5px/1.5 var(--font-sans);
++  color: var(--ink-soft);
++}
++
++.visually-hidden {
++  position: absolute;
++  width: 1px;
++  height: 1px;
++  padding: 0;
++  margin: -1px;
++  overflow: hidden;
++  clip: rect(0 0 0 0);
++  white-space: nowrap;
++  border: 0;
++}
++
+ /* Footer — Paloma Index Quiet Editorial Colophon */
+ .site-footer {
+   border-top: 1px solid var(--rule);
+@@ -1175,4 +1214,13 @@ dialog.sip-modal::backdrop {
+   .faq-answer {
+     padding-left: 0;
+   }
++  .faq-copy {
++    width: 100%;
++    height: auto;
++    min-height: 44px;
++    padding: 10px 14px;
++    line-height: 1.45;
++    white-space: normal;
++    text-align: center;
++  }
+ }

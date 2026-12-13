@@ -644,7 +644,15 @@ function renderFaq(lang) {
             </span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
-          <div class="faq-answer">${esc(item.a)}</div>
+          <div class="faq-answer">
+            <p>${esc(item.a)}</p>
+            <div class="faq-copy-row">
+              <button type="button" class="btn btn-hairline btn-sm faq-copy" data-faq-copy="${esc(item.id)}" data-copied-label="${esc(q.copiedLink)}" data-failed-label="${esc(q.copyFailed)}" data-failed-hint="${esc(q.copyFailedHint)}">
+                ${icon('copy')}<span data-faq-copy-label>${esc(q.copyLink)}</span>
+              </button>
+              <span class="faq-copy-status visually-hidden" role="status" aria-live="polite"></span>
+            </div>
+          </div>
         </details>`
           )
           .join('')}

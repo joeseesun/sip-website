@@ -354,6 +354,10 @@ export const COPY = {
       h1: '常见问题',
       lead: '没有找到你想问的问题？欢迎直接去 GitHub 提 Issue 交流。',
       askBtn: '去 GitHub 提问',
+      copyLink: '复制该条链接',
+      copiedLink: '已复制链接',
+      copyFailed: '复制失败，请手动复制',
+      copyFailedHint: '自动复制失败，请手动复制地址栏中的链接。',
       items: [
         {
           id: 'free',
@@ -747,6 +751,10 @@ export const COPY = {
       h1: 'Frequently Asked Questions',
       lead: 'Need something else? Open an issue on GitHub anytime.',
       askBtn: 'Ask on GitHub',
+      copyLink: 'Copy link to this answer',
+      copiedLink: 'Link copied',
+      copyFailed: 'Copy failed — copy manually',
+      copyFailedHint: 'Automatic copying failed. Please copy the URL from your address bar manually.',
       items: [
         {
           id: 'free',
