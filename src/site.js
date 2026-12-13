@@ -1,4 +1,5 @@
-// Progressive enhancement for Sip (细品) website: modals, copy buttons, showcase tabs, mobile menu.
+// Progressive enhancement for Sip (细品) — Paper Edition:
+// modals, honest copy feedback, mobile drawer, deep-linked FAQ items.
 (function () {
   function track(eventName, payload) {
     try {
@@ -8,26 +9,23 @@
     } catch (_) {}
   }
 
-  // 1. Custom accessible modals (<dialog>) — Esc, backdrop click, X button
+  // 1. Accessible modals (<dialog>) — Esc, backdrop click, close button
   document.querySelectorAll('[data-modal-open]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var id = btn.getAttribute('data-modal-open');
-      var dialog = document.getElementById(id);
+      var dialog = document.getElementById(btn.getAttribute('data-modal-open'));
       if (!dialog) return;
       if (typeof dialog.showModal === 'function') {
         dialog.showModal();
       } else {
         dialog.setAttribute('open', 'open');
       }
-      track('open-' + id);
+      track('open-' + dialog.id);
     });
   });
 
   document.querySelectorAll('dialog.sip-modal').forEach(function (dialog) {
     dialog.addEventListener('click', function (ev) {
-      if (ev.target === dialog) {
-        dialog.close();
-      }
+      if (ev.target === dialog) dialog.close();
     });
     dialog.querySelectorAll('[data-modal-close]').forEach(function (closeBtn) {
       closeBtn.addEventListener('click', function () {
@@ -36,84 +34,140 @@
     });
   });
 
-  // 2. Copy to clipboard buttons with immediate inline confirmation
-  document.querySelectorAll('[data-copy-target], [data-copy-text]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy-text');
-      var targetId = btn.getAttribute('data-copy-target');
-      if (!text && targetId) {
-        var el = document.getElementById(targetId);
-        if (el) text = el.textContent || '';
-      }
-      if (!text) return;
-
-      var done = function () {
-        var labelEl = btn.querySelector('[data-copy-label]') || btn;
-        var orig = btn.getAttribute('data-orig-label') || labelEl.textContent;
-        btn.setAttribute('data-orig-label', orig);
-        labelEl.textContent = btn.getAttribute('data-copied-label') || 'Copied';
-        btn.classList.add('is-copied');
-        var evName = btn.getAttribute('data-track') || 'copy-snippet';
-        track(evName);
-        clearTimeout(btn._copyTimer);
-        btn._copyTimer = setTimeout(function () {
-          labelEl.textContent = orig;
-          btn.classList.remove('is-copied');
-        }, 2000);
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(function () {
-          fallbackCopy(text);
-          done();
-        });
-      } else {
-        fallbackCopy(text);
-        done();
-      }
-    });
-  });
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
-    document.body.removeChild(ta);
+  // 2. Copy buttons — success is reported only when the write actually happened
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, area.value.length);
+    var ok = false;
+    try {
+      ok = document.execCommand('copy') === true;
+    } catch (_) {
+      ok = false;
+    }
+    area.remove();
+    return ok;
   }
 
-  // 3. Interactive Swiss showcase tabs
-  var tabButtons = document.querySelectorAll('[data-showcase-tab]');
-  var panels = document.querySelectorAll('[data-showcase-panel]');
-  tabButtons.forEach(function (btn) {
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        function () {
+          return true;
+        },
+        function () {
+          return legacyCopy(text);
+        }
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function selectContents(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var selection = window.getSelection();
+    if (!selection) return;
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+
+  document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+    var scope = btn.closest('.copy-scope') || document;
+    var status = scope.querySelector('[data-copy-status]');
+    var labelEl = btn.querySelector('[data-copy-label]');
+    var idleLabel = btn.getAttribute('data-copy-idle') || (labelEl ? labelEl.textContent : '');
+    var copiedLabel = btn.getAttribute('data-copied-label') || 'Copied';
+    var busyLabel = btn.getAttribute('data-copy-busy') || idleLabel;
+    var okText = btn.getAttribute('data-copy-ok') || '';
+    var failText = btn.getAttribute('data-copy-fail') || '';
+
     btn.addEventListener('click', function () {
-      var id = btn.getAttribute('data-showcase-tab');
-      tabButtons.forEach(function (b) {
-        var active = b.getAttribute('data-showcase-tab') === id;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      var target = document.getElementById(btn.getAttribute('data-copy-target'));
+      if (!target) return;
+
+      clearTimeout(btn._copyTimer);
+      btn.disabled = true;
+      if (labelEl) labelEl.textContent = busyLabel;
+      if (status) status.hidden = true;
+
+      copyText(target.textContent.trim()).then(function (ok) {
+        btn.disabled = false;
+
+        if (status) {
+          status.hidden = false;
+          status.className = 'notice ' + (ok ? 'notice-ok' : 'notice-danger');
+          status.textContent = ok ? okText : failText;
+        }
+
+        if (ok) {
+          if (labelEl) labelEl.textContent = copiedLabel;
+          track(btn.getAttribute('data-track') || 'copy-snippet');
+          btn._copyTimer = setTimeout(function () {
+            if (labelEl) labelEl.textContent = idleLabel;
+            if (status) status.hidden = true;
+          }, 2600);
+        } else {
+          if (labelEl) labelEl.textContent = idleLabel;
+          if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+          selectContents(target);
+          target.focus({ preventScroll: false });
+        }
       });
-      panels.forEach(function (p) {
-        p.classList.toggle('is-active', p.getAttribute('data-showcase-panel') === id);
-      });
-      track('showcase-tab', { tab: id });
     });
   });
 
-  // 4. Mobile drawer toggle
+  // 3. Mobile drawer — aria state, Esc, link close, resize close, scroll lock
   var menuBtn = document.querySelector('[data-menu-toggle]');
   var drawer = document.getElementById('mobile-drawer');
   if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', function () {
-      var open = drawer.classList.toggle('is-open');
+    var setOpen = function (open, focusBack) {
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var label = menuBtn.getAttribute(open ? 'data-label-close' : 'data-label-open');
+      if (label) menuBtn.setAttribute('aria-label', label);
+      drawer.classList.toggle('is-open', open);
+      document.body.classList.toggle('nav-open', open);
+      if (!open && focusBack) menuBtn.focus();
+    };
+
+    menuBtn.addEventListener('click', function () {
+      setOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+
+    drawer.addEventListener('click', function (event) {
+      if (event.target.closest('a, button')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false, true);
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) setOpen(false);
     });
   }
 
-  // 5. Track primary DMG download clicks
+  // 4. Deep-linked FAQ items open before the browser scrolls to them
+  function openHashTarget() {
+    if (!location.hash) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!el || el.tagName !== 'DETAILS') return;
+    if (!el.open) el.open = true;
+    el.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', openHashTarget);
+  window.addEventListener('load', openHashTarget);
+  openHashTarget();
+
+  // 5. Primary DMG download clicks
   document.querySelectorAll('[data-track-click]').forEach(function (el) {
     el.addEventListener('click', function () {
       track(el.getAttribute('data-track-click'));
