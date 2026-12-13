@@ -1,0 +1,145 @@
+name: Deploy sip.qiaomu.ai
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-sip-website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, Sync to myvps & Verify Live
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Verify local routes & Umami tracker
+        run: npm run check:analytics
+
+      - name: Configure SSH for myvps
+        env:
+          MYVPS_HOST: ${{ secrets.MYVPS_HOST }}
+          MYVPS_USER: ${{ secrets.MYVPS_USER }}
+          MYVPS_SSH_KEY: ${{ secrets.MYVPS_SSH_KEY }}
+          MYVPS_KNOWN_HOSTS: ${{ secrets.MYVPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          for var in MYVPS_HOST MYVPS_USER MYVPS_SSH_KEY MYVPS_KNOWN_HOSTS; do
+            if [ -z "${!var}" ]; then
+              echo "FAIL: Missing required secret $var"
+              exit 1
+            fi
+          done
+
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+
+          printf '%s\n' "$MYVPS_SSH_KEY" > "$HOME/.ssh/deploy_key"
+          chmod 600 "$HOME/.ssh/deploy_key"
+
+          printf '%s\n' "$MYVPS_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+          cat > "$HOME/.ssh/config" <<EOF
+          Host myvps
+            HostName ${MYVPS_HOST}
+            User ${MYVPS_USER}
+            Port 22
+            IdentityFile ${HOME}/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ${HOME}/.ssh/known_hosts
+            BatchMode yes
+            ConnectTimeout 15
+            ServerAliveInterval 15
+            ServerAliveCountMax 3
+          EOF
+          chmod 600 "$HOME/.ssh/config"
+
+          ssh myvps 'command -v rsync >/dev/null && echo "SSH_AND_RSYNC_OK"'
+
+      - name: Back up current live site on myvps (keep latest 5)
+        run: |
+          set -euo pipefail
+          TS=$(date -u +%Y%m%d%H%M%S)
+          BACKUP_DIR="/www/wwwroot/sip.qiaomu.ai.bak-${TS}"
+          echo "BACKUP_DIR=${BACKUP_DIR}" >> "$GITHUB_ENV"
+          ssh myvps "set -e
+            cp -a /www/wwwroot/sip.qiaomu.ai '${BACKUP_DIR}'
+            ls -1dt /www/wwwroot/sip.qiaomu.ai.bak-* 2>/dev/null | tail -n +6 | xargs -r rm -rf
+            echo 'Backup created: ${BACKUP_DIR}'
+          "
+
+      - name: Sync dist/ to myvps
+        run: |
+          set -euo pipefail
+          rsync -rlptDz --delete \
+            --exclude='.well-known/' \
+            --chown=www:www \
+            dist/ myvps:/www/wwwroot/sip.qiaomu.ai/
+          echo "DEPLOY_SYNCED=true" >> "$GITHUB_ENV"
+          echo "Deployed dist/ -> myvps:/www/wwwroot/sip.qiaomu.ai/"
+
+      - name: Verify live routes, assets & Umami
+        run: |
+          set -euo pipefail
+          node scripts/check-analytics.mjs --live
+
+          for p in / /features/ /download/ /faq/ /en/ /en/features/ /en/download/ /en/faq/ /sitemap.xml /robots.txt /llms.txt; do
+            code=$(curl --retry 2 --retry-delay 2 -sS -o /dev/null -w "%{http_code}" "https://sip.qiaomu.ai${p}")
+            echo "${code}  ${p}"
+            if [ "$code" != "200" ]; then
+              echo "FAIL: ${p} returned HTTP ${code}"
+              exit 1
+            fi
+          done
+
+          HOME_HTML=$(curl --retry 2 --retry-delay 2 -fsS "https://sip.qiaomu.ai/")
+          CSS_PATH=$(printf '%s' "$HOME_HTML" | grep -oE 'styles\.css\?v=[a-z0-9]+' | head -n 1)
+          JS_PATH=$(printf '%s' "$HOME_HTML" | grep -oE 'site\.js\?v=[a-z0-9]+' | head -n 1)
+          if [ -z "$CSS_PATH" ] || [ -z "$JS_PATH" ]; then
+            echo "FAIL: Could not find versioned styles.css or site.js in live /"
+            exit 1
+          fi
+          for asset in "$CSS_PATH" "$JS_PATH"; do
+            code=$(curl --retry 2 --retry-delay 2 -sS -o /dev/null -w "%{http_code}" "https://sip.qiaomu.ai/${asset}")
+            echo "${code}  /${asset}"
+            if [ "$code" != "200" ]; then
+              echo "FAIL: /${asset} returned HTTP ${code}"
+              exit 1
+            fi
+          done
+
+          echo "LIVE_VERIFICATION_PASS"
+
+      - name: Automatic rollback on verification failure
+        if: failure() && env.DEPLOY_SYNCED == 'true' && env.BACKUP_DIR != ''
+        run: |
+          set -euo pipefail
+          echo "::warning::Live verification failed; rolling back from ${BACKUP_DIR}"
+          ssh myvps "set -e
+            rsync -a --delete --exclude='.well-known/' '${BACKUP_DIR}/' /www/wwwroot/sip.qiaomu.ai/
+          "
+          node scripts/check-analytics.mjs --live
+
+      - name: Cleanup SSH credentials
+        if: always()
+        run: rm -rf "$HOME/.ssh/deploy_key" "$HOME/.ssh/config" "$HOME/.ssh/known_hosts"

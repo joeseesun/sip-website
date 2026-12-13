@@ -20,7 +20,7 @@ npm run check:analytics
 ```
 
 ## Deployment
-Static assets in `dist/` are synced to Nginx over SSH (`scripts/deploy.sh`) with ECDSA TLS certificates from Let's Encrypt (`deploy/`).
+Pushing or merging to `main` automatically triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds `dist/`, checks local Umami injection, creates a rolling backup on `myvps` (retaining the latest 5), syncs via `rsync` (preserving `.well-known/`), verifies all 8 live routes and assets, and rolls back automatically on failure. Manual local deployment remains available via `npm run deploy` (`scripts/deploy.sh`) with ECDSA TLS certificates from Let's Encrypt (`deploy/`).
 
 ## License
 MIT © 2026 Joe (向阳乔木 / joeseesun)
