@@ -876,6 +876,45 @@ kbd {
   color: var(--ink-soft);
 }
 
+.faq-answer p {
+  margin: 0;
+}
+
+.faq-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 18px;
+}
+
+.faq-copy {
+  font-family: var(--font-sans);
+}
+
+.faq-copy.is-copy-failed {
+  background: var(--paper-soft);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.faq-copy-status {
+  font: 12.5px/1.5 var(--font-sans);
+  color: var(--ink-soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Footer — Paloma Index Quiet Editorial Colophon */
 .site-footer {
   border-top: 1px solid var(--rule);
@@ -1168,5 +1207,14 @@ dialog.sip-modal::backdrop {
   }
   .faq-answer {
     padding-left: 0;
+  }
+  .faq-copy {
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    padding: 10px 14px;
+    line-height: 1.45;
+    white-space: normal;
+    text-align: center;
   }
 }
