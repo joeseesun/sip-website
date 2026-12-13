@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sip 官网首页重设计 · 第一轮风格对比</title>
+<meta name="description" content="Sip（细品）官网首页重设计第一轮：纸本、书桌、夜校三套视觉方向的对比说明、截图与推荐。">
+<link rel="icon" href="a-paper/assets/mark.png">
+<link rel="stylesheet" href="compare.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <p class="eyebrow">SIP WEBSITE · HOMEPAGE REDESIGN / ROUND 01</p>
+      <p class="mast-meta">2026-12-13 · 基准 v0.2.0 · 本地原型，未提交 / 未部署</p>
+    </div>
+    <h1>三种首页气质，<br>一次看清楚。</h1>
+    <p class="mast-lead">同一份真实产品信息（v0.2.0、1,342+ 信息源、7 款本机 Agent、8 套卡片模板、真实界面截图），三种排版与叙事策略。三套原型都是独立静态页，零依赖、无外部字体、无 CDN，可直接打开逐套对比。</p>
+    <div class="mast-links">
+      <a class="jump" href="#dirs">看三个方向</a>
+      <span class="jump-sep">/</span>
+      <a class="jump" href="#matrix">横向对比</a>
+      <span class="jump-sep">/</span>
+      <a class="jump" href="#verdict">推荐与待决</a>
+      <span class="jump-sep">/</span>
+      <a class="jump" href="#limits">未验证项</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="brief shell">
+    <div class="brief-item">
+      <p class="b-k">本轮目标</p>
+      <p>官网更精美好看、内容信息更全：在不编造功能与数据的前提下，把真实界面、真实规格与真实场景补进首页。</p>
+    </div>
+    <div class="brief-item">
+      <p class="b-k">约束</p>
+      <p>零新增依赖，不引外部字体 / CDN / 框架；不改 src/、build.mjs 与正式构建；复用现有 logo 与截图，中文为主，关键区块验证英文排版。</p>
+    </div>
+    <div class="brief-item">
+      <p class="b-k">共同的内容骨架</p>
+      <p>首屏主张与下载 CTA → 硬数据 → 六项核心能力 → 真实界面证据 → 使用场景 → 发布 / 隐私信息 → 常见问题入口 → 页脚。三套的差别在气质、叙事与密度，而不在信息是否齐全。</p>
+    </div>
+  </section>
+
+  <section class="dirs" id="dirs">
+    <div class="shell">
+
+      <!-- A -->
+      <article class="dir dir-a">
+        <div class="dir-head">
+          <p class="dir-letter">A</p>
+          <p class="dir-type">精修进化 · REFINED EVOLUTION</p>
+          <h2>纸本 <span>The Paper Edition</span></h2>
+          <p class="dir-pos">把现有 Paloma Index 的编辑气质做深：暖纸、巨型衬线、发丝线与不对称栅格全部保留，用真实界面与硬数据替换原本偏抒情的留白。</p>
+          <div class="swatches" aria-label="主色板">
+            <span style="background:#f6f4ee"></span><span style="background:#14130f"></span><span style="background:#b8451f"></span><span style="background:#dfe4e7"></span><span style="background:#d6d2c6"></span>
+          </div>
+          <a class="open" href="a-paper/">打开方向 A <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="dir-shot">
+          <a href="a-paper/" aria-label="打开方向 A 原型">
+            <img src="shots/a-1440.jpg" alt="方向 A 纸本：1440px 桌面首页截图" loading="lazy">
+          </a>
+          <p class="shot-note"><a href="shots/a-1440.jpg" target="_blank" rel="noopener">整页 1440</a> · <a href="shots/a-390.jpg" target="_blank" rel="noopener">整页 390</a></p>
+        </div>
+
+        <div class="dir-detail">
+          <dl>
+            <div><dt>设计理由</dt><dd>品牌连续性是三套里最强的：现有站的字体、色温、栅格与按钮语法都能直接延用，改造成本最低。问题从来不是气质不对，而是「证明不够」——所以新增数据条、FIG 编号图注、发布信息表，把编辑感从氛围变成证据。</dd></div>
+            <div><dt>字体</dt><dd>标题：Noto Serif CJK / Georgia 衬线，紧字距；正文与元信息：Noto Sans CJK；编号、哈希、快捷键：等宽。英文以小型全大写 kicker 与斜体副题嵌入中文标题下方。</dd></div>
+            <div><dt>色彩</dt><dd>暖纸 #f6f4ee / 墨 #14130f / 发丝线 #d6d2c6；新增 App 图标的砖橙 #b8451f 作为唯一强调色（英文副题、栏目标号、链接下划线），冰蓝保留给首图展台。</dd></div>
+            <div><dt>布局</dt><dd>1200px 主栅格 + 220px 左侧栏目标尺；章节以 1px 发丝线分隔，界面图带 FIG 编号与尺寸图注；数据 4 列、能力 6 行索引表、场景 3 列。</dd></div>
+            <div><dt>信息结构变化</dt><dd>现有首页 5 段（Hero / 4 展板 / 模块索引 / 理念 / Agent）→ 8 段：新增硬数据、使用场景、发布规格表；FAQ 从「跳转页」变为首页可见的 5 条入口。</dd></div>
+          </dl>
+          <div class="proscons">
+            <div class="pros">
+              <p>优点</p>
+              <ul>
+                <li>与现有设计语言零断裂，可逐段替换上线</li>
+                <li>信息最全，却仍然安静、耐看</li>
+                <li>中文长标题与英文 kicker 混排最稳</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <p>风险</p>
+              <ul>
+                <li>「精修」幅度有限，首屏记忆点不强</li>
+                <li>信息密度上升后，手机端页面会偏长</li>
+                <li>衬线大标题在小屏需压低字号，气势减弱</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- B -->
+      <article class="dir dir-b">
+        <div class="dir-head">
+          <p class="dir-letter">B</p>
+          <p class="dir-type">产品叙事 · PRODUCT NARRATIVE</p>
+          <h2>书桌 <span>A Day at the Desk</span></h2>
+          <p class="dir-pos">不先讲功能，先讲一天：07:40 通勤、12:30 午休、18:10 下班、22:40 睡前。每个时刻对应一个真实界面，让「安静书桌」从口号变成可复述的生活片段。</p>
+          <div class="swatches" aria-label="主色板">
+            <span style="background:#f2ebdc"></span><span style="background:#23261f"></span><span style="background:#b4552c"></span><span style="background:#2b3a30"></span><span style="background:#d8cfba"></span>
+          </div>
+          <a class="open" href="b-desk/">打开方向 B <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="dir-shot">
+          <a href="b-desk/" aria-label="打开方向 B 原型">
+            <img src="shots/b-1440.jpg" alt="方向 B 书桌：1440px 桌面首页截图" loading="lazy">
+          </a>
+          <p class="shot-note"><a href="shots/b-1440.jpg" target="_blank" rel="noopener">整页 1440</a> · <a href="shots/b-390.jpg" target="_blank" rel="noopener">整页 390</a></p>
+        </div>
+
+        <div class="dir-detail">
+          <dl>
+            <div><dt>设计理由</dt><dd>现有站的文案已经很有文学性（「少刷信息流」「一张安静书桌」），但结构仍按功能陈列。B 把这些句子变成时间线：用户先代入场景，再理解模块。适合转化路径更长、需要解释「我为什么要用」的受众。</dd></div>
+            <div><dt>字体</dt><dd>叙事正文也用衬线（Noto Serif CJK），形成读文章的体感；界面标签、时间与英文日用等宽；模块名用衬线，避免后台感。英文以 MORNING / NOON / EVENING / NIGHT 与斜体句子出现。</dd></div>
+            <div><dt>色彩</dt><dd>沙纸 #f2ebdc / 奶油 #faf6ea / 墨绿 #23261f；陶土橙 #b4552c 只做时间与强调；「本地优先」整段用深松绿 #2b3a30 反白，作为全页唯一重色块。</dd></div>
+            <div><dt>布局</dt><dd>1080px 居中单栏叙事，左侧 148px 时间标尺（不使用竖线装饰）；配图带奶油相框、偶数段向右偏移 48px，形成翻书节奏；能力改为双列「六个抽屉」。</dd></div>
+            <div><dt>信息结构变化</dt><dd>把六项能力拆成「四个时刻 + 六个抽屉」两条互补路径；新增首次安装 4 步、本地优先数据面板；FAQ 收 5 条并保留跳转入口。</dd></div>
+          </dl>
+          <div class="proscons">
+            <div class="pros">
+              <p>优点</p>
+              <ul>
+                <li>最容易讲清「什么时候用」，转化叙事完整</li>
+                <li>衬线正文 + 大图，阅读体验最舒服</li>
+                <li>移动端单栏天然成立，节奏最好</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <p>风险</p>
+              <ul>
+                <li>页面最长，首屏之后要滚动很久才看到完整能力</li>
+                <li>「一天」叙事是设计假设，需要作者确认是否符合真实使用</li>
+                <li>重色块只有一处，品牌记忆点仍偏弱</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- C -->
+      <article class="dir dir-c">
+        <div class="dir-head">
+          <p class="dir-letter">C</p>
+          <p class="dir-type">大胆视觉 · BOLD POSTER</p>
+          <h2>夜校 <span>After Hours</span></h2>
+          <p class="dir-pos">把「夜读」做成海报：近黑底、百米级标题、App 图标的橙色满幅色块与滚动字带。界面截图成为唯一亮面，适合社交分享首图与更强的品牌记忆。</p>
+          <div class="swatches" aria-label="主色板">
+            <span style="background:#0f0f0e"></span><span style="background:#f1ece1"></span><span style="background:#e4552e"></span><span style="background:#171613"></span><span style="background:#a49e90"></span>
+          </div>
+          <a class="open" href="c-afterhours/">打开方向 C <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="dir-shot">
+          <a href="c-afterhours/" aria-label="打开方向 C 原型">
+            <img src="shots/c-1440.jpg" alt="方向 C 夜校：1440px 桌面首页截图" loading="lazy">
+          </a>
+          <p class="shot-note"><a href="shots/c-1440.jpg" target="_blank" rel="noopener">整页 1440</a> · <a href="shots/c-390.jpg" target="_blank" rel="noopener">整页 390</a></p>
+        </div>
+
+        <div class="dir-detail">
+          <dl>
+            <div><dt>设计理由</dt><dd>现有站偏「画廊图录」，气质对，但缺少一个能在信息流里被记住的视觉锤。C 用暗底 + 橙色满幅 + 超大字号制造对比；同时把真实截图镶进橙色画框，保证「好看」不靠抽象图形，而靠产品本身。</dd></div>
+            <div><dt>字体</dt><dd>标题改用无衬线粗体（Noto Sans CJK 700），紧字距、行高 1.02；正文 12.5–14px 灰米色；英文用大字距等宽全大写，作为海报式副线（SCROLL LESS / SIX MODULES）。</dd></div>
+            <div><dt>色彩</dt><dd>夜黑 #0f0f0e / 骨白 #f1ece1 / 信号橙 #e4552e；橙色同时承担 CTA、边框、数据强调与满幅色块，直接取自 App 图标，品牌一致性反而比 A 更直接。</dd></div>
+            <div><dt>布局</dt><dd>1320px 宽栅格、硬边零圆角；12px 橙色画框包住首图；横向滚动字带；数据 4 列、能力 6 条通栏（hover 反白）、界面证据 1 大 2 小 + 1 宽幅、场景 4 条通栏。</dd></div>
+            <div><dt>信息结构变化</dt><dd>信息量与 A 接近，但排序更「海报」：数据前置、隐私用橙色满幅强化、FAQ 压缩为 5 条；去掉发布规格表，只保留版本 / 体积 / 公证 / SHA 摘要。</dd></div>
+          </dl>
+          <div class="proscons">
+            <div class="pros">
+              <p>优点</p>
+              <ul>
+                <li>首屏记忆点与分享图冲击力最强</li>
+                <li>橙色与 App 图标强绑定，品牌更锐利</li>
+                <li>截图是唯一亮面，产品质感被放大</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <p>风险</p>
+              <ul>
+                <li>与现有 DESIGN.md 的暖纸纪律冲突最大，等于换一套设计系统</li>
+                <li>暗底长文可读性与对比度需逐项复核</li>
+                <li>中文无衬线大字在部分 Windows 字体下会更硬</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="matrix" id="matrix">
+    <div class="shell">
+      <p class="eyebrow">SIDE BY SIDE</p>
+      <h2>横向对比。</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">维度</th><th scope="col">A 纸本</th><th scope="col">B 书桌</th><th scope="col">C 夜校</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">视觉气质</th><td>暖纸编辑、安静克制</td><td>沙纸文学、松弛叙事</td><td>暗色海报、强硬高对比</td></tr>
+            <tr><th scope="row">首屏记忆点</th><td>巨型衬线标题 + 冰蓝展台</td><td>超大标题 + 「一天四刻」索引卡</td><td>近黑底 + 橙色画框 + 滚动字带</td></tr>
+            <tr><th scope="row">信息密度</th><td>高（数据 / 发布表 / 场景 / FAQ）</td><td>中高（叙事优先，能力后置）</td><td>高（数据前置，规格精简）</td></tr>
+            <tr><th scope="row">叙事方式</th><td>图录式：编号 + 图注 + 索引</td><td>时间线：07:40 → 22:40</td><td>海报式：口号 + 数字 + 通栏</td></tr>
+            <tr><th scope="row">品牌连续性</th><td>最高，可直接演进</td><td>中高，换色不换骨</td><td>最低，需重写 DESIGN.md</td></tr>
+            <tr><th scope="row">移动端风险</th><td>中：长页 + 小字需压测</td><td>低：单栏天然成立</td><td>中：暗底长文与大字需复核</td></tr>
+            <tr><th scope="row">实现成本</th><td>低：改样式与增段落</td><td>中：新增叙事与场景内容</td><td>高：全站令牌与组件重做</td></tr>
+            <tr><th scope="row">最适合</th><td>近期上线、稳步提升质感</td><td>把「为什么用」讲透</td><td>品牌重塑 / 传播 campaign</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="verdict" id="verdict">
+    <div class="shell verdict-grid">
+      <div>
+        <p class="eyebrow">RECOMMENDATION</p>
+        <h2>我推荐以 A 为基底，<br>吸收 B 的场景段。</h2>
+        <p>理由很实际：A 的字体、色温、按钮与栅格都能从现有 src/styles.css 直接演进，改动集中在「补信息」而不是「换系统」，风险最低，也最符合 DESIGN.md 仍然成立的纪律。它解决的是当前真正的短板——信息不足、证据不足，而不是气质不对。</p>
+        <p>具体做法：用 A 的首页骨架（数据条 → 六模块 → FIG 界面证据 → 发布规格 → FAQ），把 B 的「一天四个时刻」作为第二屏的场景段嵌入；C 的数据大字与橙色满幅块，建议只用到下载页与社交分享图，不进入首页主体。</p>
+        <p>如果你更看重传播与首图冲击，选 C 也成立，但要接受一次全站设计系统重写，并额外做暗色对比度与长文可读性验收。B 更适合作为内容策略，而不是单独一套视觉。</p>
+      </div>
+      <aside class="decisions">
+        <p class="d-cap">需要你拍板的三件事</p>
+        <ol>
+          <li><b>首屏语气</b>保留 A / B 的衬线大标题，还是换成 C 的海报式无衬线？</li>
+          <li><b>是否写「一天」</b>把 B 的时间线场景放进首页第二屏，需要作者确认真实使用习惯。</li>
+          <li><b>橙色权重</b>只做点缀（A），还是升级为网页主色（C）？</li>
+        </ol>
+        <p class="d-foot">确认方向后，下一轮只做选定方向的 desktop / mobile 细化与组件化，不再并行三套。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="limits" id="limits">
+    <div class="shell">
+      <p class="eyebrow">HONEST SCOPE</p>
+      <h2>没做到 / 没验证的。</h2>
+      <div class="limits-grid">
+        <div>
+          <h3>未实现的交互</h3>
+          <p>三套原型只做了锚点导航与原生 details 手风琴；复制 SHA / 复制 Agent 提示词的按钮、打赏与关注弹窗、移动端抽屉菜单均未实现。正式开发复制功能时，必须按站点既有规则验证：主接口被拒且备用复制失败时，不得提示成功，需允许手动复制。</p>
+        </div>
+        <div>
+          <h3>英文只验证混排</h3>
+          <p>按要求中文为主，只在 kicker、栏目标题、时间标签、页脚等处验证英文排版兼容性，没有产出完整 /en 页面，也没有验证英文长文案换行。</p>
+        </div>
+        <div>
+          <h3>字体与设备差异</h3>
+          <p>原型不引外部字体，截图使用本机 Noto Sans / Serif CJK SC。正式站使用的 Noto Serif SC、霞鹜文楷经 Google Fonts / ZeoSeven 加载，实际观感（尤其中文标题的字重与字形）会与本机截图略有差异。未在真机 Safari、iOS 或 Windows 上验证。</p>
+        </div>
+        <div>
+          <h3>发布与合规</h3>
+          <p>未点击真实下载、未校验 DMG、未提交、未推送、未部署、未对外共享。所有版本、体积、SHA-256 与公证信息均来自 src/content.mjs 的 v0.2.0 事实，未新增任何编造数据。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell foot-inner">
+    <div>
+      <p class="foot-brand">Sip · 细品</p>
+      <p class="foot-note">第一轮风格对比 · 三套原型与截图均在本地工作区，未进入正式构建。</p>
+    </div>
+    <div class="foot-links">
+      <a href="a-paper/">A 纸本</a>
+      <a href="b-desk/">B 书桌</a>
+      <a href="c-afterhours/">C 夜校</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

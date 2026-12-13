@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>方向 C · 夜校 — Sip 细品首页重设计原型</title>
+<meta name="description" content="Sip（细品）首页重设计方向 C「夜校」：暗色海报式视觉，超大字号、橙色色块与满幅界面证据。">
+<link rel="icon" href="assets/mark.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-head">
+  <div class="shell head-inner">
+    <a class="brand" href="./" aria-label="Sip 细品 首页">
+      <img src="assets/mark.png" alt="" width="26" height="26">
+      <span class="brand-name">Sip</span>
+      <span class="brand-zh">细品</span>
+    </a>
+    <nav class="main-nav" aria-label="页面导航">
+      <a href="#modules">六个模块</a>
+      <a href="#proof">界面</a>
+      <a href="#scenes">场景</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-flare btn-sm" href="https://github.com/joeseesun/sip/releases/download/v0.2.0/Sip-0.2.0-macos-arm64.dmg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+      下载 v0.2.0
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero shell">
+    <div class="hero-top">
+      <p class="kicker">NATIVE MACOS · APPLE SILICON · V0.2.0</p>
+      <p class="hero-mark" aria-hidden="true">SIP / 2026</p>
+    </div>
+    <div class="hero-grid">
+      <h1>少刷信息流，<br>把好内容<span class="hl">细品</span>成知识。</h1>
+      <div class="hero-aside">
+        <p class="hero-en">SCROLL LESS.<br>SIP EVERY GOOD IDEA.</p>
+        <p class="hero-lead">一台 Mac，一张书桌：RSS 长文、视频播客、电子书、微信读书与 AI 伴读，全部收进同一个原生窗口。</p>
+        <div class="hero-cta">
+          <a class="btn btn-flare btn-lg" href="https://github.com/joeseesun/sip/releases/download/v0.2.0/Sip-0.2.0-macos-arm64.dmg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            下载 Sip v0.2.0
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#modules">看六个模块</a>
+        </div>
+        <p class="hero-note">98.8 MB · macOS 14+ (Apple Silicon) · 已通过 Apple 公证 · 免费</p>
+      </div>
+    </div>
+
+    <figure class="stage">
+      <div class="stage-frame">
+        <img src="assets/workspace.webp" alt="Sip 原生三栏阅读工作台，左侧订阅分组、中间文章列表、右侧全文" width="1600" height="997" fetchpriority="high">
+      </div>
+      <figcaption>
+        <span class="stage-id">FIG. 00</span>
+        <span>SIP NATIVE WORKSPACE — 订阅 / 列表 / 全文</span>
+        <span class="stage-end">V0.2.0 · 98.8 MB</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>SCROLL LESS · SIP EVERY GOOD IDEA</span><span>原生 MACOS · 纯本地 SQLITE</span><span>1,342+ 精选信息源</span><span>7 款本机 AI AGENT</span><span>1080 × 1440 知识卡片</span><span>零云端画像</span>
+      <span>SCROLL LESS · SIP EVERY GOOD IDEA</span><span>原生 MACOS · 纯本地 SQLITE</span><span>1,342+ 精选信息源</span><span>7 款本机 AI AGENT</span><span>1080 × 1440 知识卡片</span><span>零云端画像</span>
+    </div>
+  </div>
+
+  <section class="numbers">
+    <div class="shell numbers-grid">
+      <div class="num"><b>1,342<span>+</span></b><p>内置精选信息源与博客</p><em>CURATED SOURCES</em></div>
+      <div class="num"><b>7<span>款</span></b><p>本机免 Key AI Agent 直连</p><em>LOCAL CLI AGENTS</em></div>
+      <div class="num"><b>8<span>套</span></b><p>编辑级图文卡片模板</p><em>CARD TEMPLATES</em></div>
+      <div class="num"><b>0<span>条</span></b><p>阅读偏好上传云端</p><em>CLOUD PROFILING</em></div>
+    </div>
+  </section>
+
+  <section class="modules" id="modules">
+    <div class="shell">
+      <div class="sec-head">
+        <p class="kicker">01 / SIX MODULES</p>
+        <h2>六个模块，<br>一张安静的桌面。</h2>
+        <p class="sec-lead">输入、理解、沉淀、复用。每个模块都服从同一套键盘动线：⌘K 命令面板、J / K 翻篇、S 收藏、R 朗读、Esc 关闭。</p>
+      </div>
+
+      <div class="mod-list">
+        <article class="mod">
+          <span class="mod-num">01</span>
+          <span class="mod-name"><b>RSS 与全网精选</b><em>RSS &amp; CURATED FEEDS</em></span>
+          <span class="mod-desc">1,342+ 内置精选源，导入 RSS / OPML 或本地 Markdown 文件夹，分组可排序，英文标题自动双语。</span>
+          <span class="mod-stage">输入</span>
+        </article>
+        <article class="mod">
+          <span class="mod-num">02</span>
+          <span class="mod-name"><b>视频与播客双语精读</b><em>VIDEO &amp; PODCAST</em></span>
+          <span class="mod-desc">YouTube、Apple Podcasts、小宇宙一个列表；双击全屏、点字幕跳原声，SubCast 双语字幕互通。</span>
+          <span class="mod-stage">输入</span>
+        </article>
+        <article class="mod">
+          <span class="mod-num">03</span>
+          <span class="mod-name"><b>本地书架与微信读书</b><em>LOCAL BOOKS &amp; WEREAD</em></span>
+          <span class="mod-desc">离线读 EPUB、PDF、Markdown、TXT、AZW3；同步微信读书书架、进度、划线与想法。</span>
+          <span class="mod-stage">理解</span>
+        </article>
+        <article class="mod">
+          <span class="mod-num">04</span>
+          <span class="mod-name"><b>本机 AI Agent 与全模型</b><em>LOCAL AGENTS &amp; MODELS</em></span>
+          <span class="mod-desc">免 API Key 复用 7 款本机 CLI 代理，工具权限关闭；也支持 DeepSeek、OpenRouter 与 OpenAI 兼容接口。</span>
+          <span class="mod-stage">理解</span>
+        </article>
+        <article class="mod">
+          <span class="mod-num">05</span>
+          <span class="mod-name"><b>金句海报与图文卡片</b><em>QUOTE POSTERS &amp; CARDS</em></span>
+          <span class="mod-desc">48 款海报样式；长文与播客拆成 1080×1440 卡片，8 套模板与 4 款开源中文字体。</span>
+          <span class="mod-stage">沉淀</span>
+        </article>
+        <article class="mod">
+          <span class="mod-num">06</span>
+          <span class="mod-name"><b>随机漫步</b><em>RANDOM WALK</em></span>
+          <span class="mod-desc">一次一条书摘、文章、播客或生词；英文对照原文与译文，错过的内容能回看。</span>
+          <span class="mod-stage">复用</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" id="proof">
+    <div class="shell">
+      <div class="sec-head sec-head-row">
+        <div>
+          <p class="kicker">02 / REAL INTERFACE</p>
+          <h2>不是渲染图，<br>是正在运行的界面。</h2>
+        </div>
+        <p class="sec-lead">Rust 原生内核与极简排印美学，支持可调字体行高、全键盘快捷键与按需开启的 AI 自动加工。</p>
+      </div>
+
+      <div class="proof-grid">
+        <figure class="card card-a">
+          <div class="card-frame">
+            <img src="assets/ai-companion.webp" alt="Sip 分栏阅读与右侧流式 AI 伴读" width="956" height="974" loading="lazy">
+          </div>
+          <figcaption>
+            <span class="card-id">A</span>
+            <span class="card-title">流式 AI 伴读 / STREAMING COMPANION</span>
+            <span class="card-desc">划线即问，右侧流式输出精读与导读；对话自动写入本地 SQLite，下次打开秒现。</span>
+          </figcaption>
+        </figure>
+
+        <div class="proof-side">
+          <figure class="card card-b">
+            <div class="card-frame">
+              <img src="assets/local-agents.webp" alt="Sip 自动识别本机 7 款 AI Agent 设置界面" width="940" height="548" loading="lazy">
+            </div>
+            <figcaption>
+              <span class="card-id">B</span>
+              <span class="card-title">本机 7 款 Agent / ZERO API KEY</span>
+              <span class="card-desc">复用已有订阅，纯文本推理，工具权限全程关闭。</span>
+            </figcaption>
+          </figure>
+          <figure class="card card-c">
+            <div class="card-frame">
+              <img src="assets/for-you.webp" alt="Sip 纯本地为你推荐页面" width="952" height="642" loading="lazy">
+            </div>
+            <figcaption>
+              <span class="card-id">C</span>
+              <span class="card-title">纯本地推荐 / LOCAL FOR YOU</span>
+              <span class="card-desc">三池轮换，毫秒级本地重排，偏好不上云。</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <figure class="card card-wide">
+        <div class="card-frame">
+          <img src="assets/card-sample.webp" alt="Sip 生成的 1080×1440 小红书图文卡片样张" width="328" height="434" loading="lazy">
+          <img class="card-sub" src="assets/card-themes.webp" alt="8 套卡片模板与 4 款开源中文字体" width="876" height="262" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="card-id">D</span>
+          <span class="card-title">图文卡片工坊 / CARD STUDIO</span>
+          <span class="card-desc">1080×1440 出版级卡片样张与 8 套模板、4 款开源中文字体；支持 Lightbox 翻页与批量导出。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="scenes" id="scenes">
+    <div class="shell sec-head">
+      <p class="kicker">03 / IN USE</p>
+      <h2>它在一天里，<br>被这样用。</h2>
+    </div>
+    <div class="shell scene-list">
+      <article class="scene" id="m-media">
+        <span class="s-time">07:40</span>
+        <div class="s-body">
+          <h3>通勤，先听完一集。</h3>
+          <p>各频道更新收在一个列表，双击全屏、点字幕跳回原声；每个频道记住自己的倍速，出站前刚好听完。</p>
+        </div>
+        <span class="s-en">MORNING / LISTEN</span>
+      </article>
+      <article class="scene" id="m-ai">
+        <span class="s-time">12:30</span>
+        <div class="s-body">
+          <h3>午休，读完一篇长文。</h3>
+          <p>划线即问，右侧流式精读不打断阅读位置；本机 Agent 免 Key 复用已有订阅，问答持久化到本地。</p>
+        </div>
+        <span class="s-en">NOON / READ</span>
+      </article>
+      <article class="scene" id="m-cards">
+        <span class="s-time">18:10</span>
+        <div class="s-body">
+          <h3>下班前，把观点做成卡片。</h3>
+          <p>长文与播客拆成 1080×1440 图文卡片，8 套模板任选，← / → 翻页，批量导出高清图。</p>
+        </div>
+        <span class="s-en">EVENING / KEEP</span>
+      </article>
+      <article class="scene" id="m-walk">
+        <span class="s-time">22:40</span>
+        <div class="s-body">
+          <h3>睡前，重遇一条旧书摘。</h3>
+          <p>随机漫步一次抽一条内容，或让纯本地推荐换一批；英文对照原文与译文，偏好从不离开这台 Mac。</p>
+        </div>
+        <span class="s-en">NIGHT / RETURN</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="flare" id="local">
+    <div class="shell flare-grid">
+      <div class="flare-big">
+        <p class="flare-k">LOCAL FIRST / 本地优先</p>
+        <p class="flare-num">0<span>条</span></p>
+        <p class="flare-line">个人阅读偏好上传云端。</p>
+        <p class="flare-text">订阅、缓存文章、电子书划线、AI 对话与推荐偏好全部存在本地 SQLite；只有你主动发起对话时，才把对应上下文发给所选的模型服务商。</p>
+      </div>
+      <aside class="flare-dl">
+        <p class="flare-k">FREE DOWNLOAD / V0.2.0</p>
+        <p class="flare-title">macOS Apple Silicon<br>正式镜像 (.dmg)</p>
+        <p class="flare-meta">98.8 MB · macOS 14+ · 已通过 Apple 公证</p>
+        <a class="btn btn-night btn-block" href="https://github.com/joeseesun/sip/releases/download/v0.2.0/Sip-0.2.0-macos-arm64.dmg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          下载 Sip v0.2.0
+        </a>
+        <p class="flare-sha">SHA-256 / 1E0765A8…CD6AB1D18<br><a href="https://github.com/joeseesun/sip/releases" target="_blank" rel="noopener noreferrer">GitHub 全部版本与更新说明 ↗</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="shell faq-grid">
+      <div class="faq-head">
+        <p class="kicker">04 / FAQ</p>
+        <h2>下载之前。</h2>
+        <a class="faq-link" href="https://github.com/joeseesun/sip/issues" target="_blank" rel="noopener noreferrer">去 GitHub 提问 ↗</a>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary><span>Sip（细品）收费吗？</span><i aria-hidden="true">+</i></summary>
+          <p>客户端完全免费，官网源码以 MIT 协议开源。AI 功能可直接复用本机已登录的 AI CLI 订阅，或填入自己的 DeepSeek / OpenRouter / OpenAI 兼容 Key；完全不配 AI 也能使用 RSS、电子书架、视频播客与本地推荐。</p>
+        </details>
+        <details>
+          <summary><span>支持哪些 Mac？</span><i aria-hidden="true">+</i></summary>
+          <p>搭载 Apple 芯片、运行 macOS 14 或更高版本的 Mac，安装包为 Apple Silicon（arm64）。</p>
+        </details>
+        <details>
+          <summary><span>不用买 API Key 也能用 AI？</span><i aria-hidden="true">+</i></summary>
+          <p>可以。按 ⌘, 打开设置，Sip 自动检测本机已登录的 Claude Code、Codex、Antigravity CLI、Gemini CLI、Qwen Code、Kimi Code 与 OpenCode；设为默认后以纯文本模式调用，工具执行权限关闭。</p>
+        </details>
+        <details>
+          <summary><span>如何确认下载的是官方版本？</span><i aria-hidden="true">+</i></summary>
+          <p>下载页提供 v0.2.0 的 SHA-256 校验值，可在终端用 shasum -a 256 核对；应用已用 Developer ID 签名并通过 Apple 公证，校验失败请停止安装。</p>
+        </details>
+        <details>
+          <summary><span>和声渡 SubCast 是什么关系？</span><i aria-hidden="true">+</i></summary>
+          <p>两者同为向阳乔木（joeseesun）打造的 AI 信息学习工具。SubCast 专注音视频双语精听与转写；Sip 把 RSS 长文、电子书、卡片工坊与 SubCast 的双语字幕共享生态融进同一张桌面。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="shell">
+    <p class="foot-word" aria-hidden="true">SIP</p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="./"><img src="assets/mark.png" alt="" width="26" height="26"><span class="brand-name">Sip</span><span class="brand-zh">细品</span></a>
+        <p>少刷信息流，多品好内容。<br><em>Scroll less. Sip every good idea.</em></p>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="#modules">六个模块</a>
+        <a href="#proof">真实界面</a>
+        <a href="#scenes">使用场景</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://sip.qiaomu.ai/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>
+      </div>
+      <div class="foot-col">
+        <h4>开源与发布</h4>
+        <a href="https://github.com/joeseesun/sip/releases" target="_blank" rel="noopener noreferrer">Sip 版本发布</a>
+        <a href="https://github.com/joeseesun/sip-website" target="_blank" rel="noopener noreferrer">官网源码 (MIT)</a>
+        <a href="https://github.com/joeseesun/sip/issues" target="_blank" rel="noopener noreferrer">反馈与建议</a>
+      </div>
+      <div class="foot-col">
+        <h4>乔木生态</h4>
+        <a href="https://tuijian.qiaomu.ai/" target="_blank" rel="noopener noreferrer">乔木推荐</a>
+        <a href="https://subcast.qiaomu.ai/" target="_blank" rel="noopener noreferrer">声渡 SubCast</a>
+        <a href="https://rockshot.qiaomu.ai/" target="_blank" rel="noopener noreferrer">Rockshot 截图</a>
+        <a href="https://blog.qiaomu.ai/" target="_blank" rel="noopener noreferrer">个人博客</a>
+        <a href="https://x.com/vista8" target="_blank" rel="noopener noreferrer">X @vista8</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Sip (细品) 由向阳乔木（joeseesun）设计开发 · 官网以 MIT 协议开源</span>
+      <span>sip.qiaomu.ai · v0.2.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="proto-switch" aria-label="原型切换">
+  <a href="../">对比</a>
+  <a href="../a-paper/">A 纸本</a>
+  <a href="../b-desk/">B 书桌</a>
+  <a href="../c-afterhours/" class="is-current" aria-current="page">C 夜校</a>
+</nav>
+
+</body>
+</html>

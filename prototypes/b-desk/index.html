@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>方向 B · 书桌 — Sip 细品首页重设计原型</title>
+<meta name="description" content="Sip（细品）首页重设计方向 B「书桌」：以一天四个真实时刻为叙事主轴，把产品能力放进使用现场。">
+<link rel="icon" href="assets/mark.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-head">
+  <div class="shell head-inner">
+    <a class="brand" href="./" aria-label="Sip 细品 首页">
+      <img src="assets/mark.png" alt="" width="26" height="26">
+      <span class="brand-name">Sip</span>
+      <span class="brand-zh">细品</span>
+    </a>
+    <nav class="main-nav" aria-label="页面导航">
+      <a href="#day">一天</a>
+      <a href="#drawers">六个抽屉</a>
+      <a href="#local">本地</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <a class="btn btn-solid btn-sm" href="https://github.com/joeseesun/sip/releases/download/v0.2.0/Sip-0.2.0-macos-arm64.dmg">下载 Sip</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero shell">
+    <p class="kicker">SIP · 细品 / A DAY AT THE DESK / V0.2.0</p>
+    <h1>一张安静的书桌，<br>装下一天的阅读。</h1>
+    <p class="hero-en">One quiet desk for a whole day of reading.</p>
+
+    <div class="hero-low">
+      <div class="hero-copy">
+        <p class="hero-lead">Sip 把 RSS 长文、视频播客、电子书、微信读书划线与本机 AI 伴读，收进同一个 macOS 原生窗口。没有信息流，没有推荐噪音，只有一张随时能坐下来的书桌。</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="https://github.com/joeseesun/sip/releases/download/v0.2.0/Sip-0.2.0-macos-arm64.dmg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            下载 Sip v0.2.0
+          </a>
+          <a class="btn btn-line" href="#day">看一天怎么用</a>
+        </div>
+        <p class="hero-note">98.8 MB · macOS 14+ (Apple Silicon) · 已通过 Apple 公证 · 免费</p>
+      </div>
+
+      <nav class="daycard" aria-label="一天中的四个时刻">
+        <p class="daycard-cap">TODAY'S READING · 04 MOMENTS</p>
+        <a class="daycard-row" href="#m-morning">
+          <span class="dc-time">07:40</span>
+          <span class="dc-body"><b>通勤</b><span>先扫一遍今日精选</span></span>
+          <span class="dc-en">MORNING</span>
+        </a>
+        <a class="daycard-row" href="#m-noon">
+          <span class="dc-time">12:30</span>
+          <span class="dc-body"><b>午后</b><span>读完一篇长文</span></span>
+          <span class="dc-en">NOON</span>
+        </a>
+        <a class="daycard-row" href="#m-evening">
+          <span class="dc-time">18:10</span>
+          <span class="dc-body"><b>下班</b><span>把播客做成卡片</span></span>
+          <span class="dc-en">EVENING</span>
+        </a>
+        <a class="daycard-row" href="#m-night">
+          <span class="dc-time">22:40</span>
+          <span class="dc-body"><b>睡前</b><span>重遇一条旧书摘</span></span>
+          <span class="dc-en">NIGHT</span>
+        </a>
+        <p class="daycard-foot">所有内容只保存在这台 Mac 的本地 SQLite 里。</p>
+      </nav>
+    </div>
+
+    <figure class="shot shot-hero">
+      <div class="shot-frame">
+        <img src="assets/workspace.webp" alt="Sip 三栏原生阅读工作台，左侧订阅分组、中间文章列表、右侧全文" width="1600" height="997" fetchpriority="high">
+      </div>
+      <figcaption>
+        <span>FIG. 00 — 三栏原生工作台</span>
+        <span>订阅分组 / 双语列表 / 无干扰全文 · 1,600 × 997</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="day" id="day">
+    <div class="shell day-head">
+      <p class="kicker">THE DAY · 07:40 → 22:40</p>
+      <h2>四次细品，<br>四个真实场景。</h2>
+      <p class="day-lead">这不是功能清单，而是一天里书桌被真正用到的四个时刻。每一段都对应 Sip 里一个已经存在的界面。</p>
+    </div>
+
+    <article class="scene shell" id="m-morning">
+      <div class="scene-gutter">
+        <p class="scene-time">07:40</p>
+        <p class="scene-en">MORNING</p>
+      </div>
+      <div class="scene-body">
+        <h3>地铁上，先扫一遍今天值得听什么。</h3>
+        <p class="scene-text">打开「今日精选」，订阅更新按时间排好：公众号、Substack、36 氪、Product Hunt 与精选博客混在同一条时间线上。先在列表里扫标题与摘要，决定哪一期值得听完，哪一篇留到午休。</p>
+        <p class="scene-text">想听的时候，切到「全部音视频」：YouTube、Apple Podcasts 与小宇宙的更新都在一个列表里。双击视频全屏，点字幕跳回原声；每个频道记住自己的倍速，热门英文访谈还能直接加载 SubCast 社区双语字幕。</p>
+        <figure class="shot shot-inline">
+          <div class="shot-frame">
+            <img src="assets/live-current.png" alt="Sip 今日精选列表与全文阅读界面" width="2760" height="1720" loading="lazy">
+          </div>
+          <figcaption><span>「今日精选」列表与全文并排，标题、摘要、时间一眼可扫。</span><span>V0.2.0</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="scene shell" id="m-noon">
+      <div class="scene-gutter">
+        <p class="scene-time">12:30</p>
+        <p class="scene-en">NOON</p>
+      </div>
+      <div class="scene-body">
+        <h3>读到关键处，划线即问，不用离开这一页。</h3>
+        <p class="scene-text">午休只有四十分钟，最怕在阅读器和聊天窗口之间来回切。选中一段话，右侧栏直接开始流式输出精读、导读与追问建议；正文的阅读位置一动不动，心流不被打断。</p>
+        <p class="scene-text">不用买新的 API Key：按 ⌘, 打开设置，Sip 会自动检测本机已登录的 Claude Code、Codex、Antigravity CLI、Gemini CLI、Qwen Code、Kimi Code 与 OpenCode，设为默认即可复用现有订阅（工具权限全程关闭）。所有对话与提炼结果写入本地 SQLite，明天打开还在。</p>
+        <figure class="shot shot-inline">
+          <div class="shot-frame">
+            <img src="assets/ai-companion.webp" alt="Sip 分栏阅读与右侧流式 AI 对话面板" width="956" height="974" loading="lazy">
+          </div>
+          <figcaption><span>左侧正文、右侧流式伴读：划线即问，回答与原文并排。</span><span>956 × 974</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="scene shell" id="m-evening">
+      <div class="scene-gutter">
+        <p class="scene-time">18:10</p>
+        <p class="scene-en">EVENING</p>
+      </div>
+      <div class="scene-body">
+        <h3>下班前，把今天最值得留下的一段做成卡片。</h3>
+        <p class="scene-text">长文和播客都能拆成一组 1080×1440 的图文卡片：自动提炼核心观点、保留关键图表、按竖图重新排版。内置 8 套编辑级模板与 4 款开源中文字体，从大刊封面到远山墨韵，选中即可套用。</p>
+        <p class="scene-text">生成结果先缓存在本地，下次打开零等待；也可以匿名共享到社区，让下一位同频读者直接秒看。翻页用 ← / →，全屏 Lightbox 点击背景即退出，最后批量导出高清图片。</p>
+        <figure class="shot shot-inline">
+          <div class="shot-frame shot-dark">
+            <img src="assets/card-lightbox.png" alt="Sip 卡片工坊的全屏 Lightbox 成品检视界面" width="1024" height="563" loading="lazy">
+          </div>
+          <figcaption><span>成品卡片以 Lightbox 全屏检视，← / → 翻页，背景点击退出。</span><span>1080 × 1440 输出</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="scene shell" id="m-night">
+      <div class="scene-gutter">
+        <p class="scene-time">22:40</p>
+        <p class="scene-en">NIGHT</p>
+      </div>
+      <div class="scene-body">
+        <h3>睡前不刷推荐流，只重遇一条差点错过的内容。</h3>
+        <p class="scene-text">「为你推荐」把个人订阅、1,360+ 精选博客与精选好书放进三个内容池，在本地完成排序与筛选，偏好模型从不离开这台 Mac。也可以打开「随机漫步」，一次抽一条书摘、一篇文章、一期播客或一个生词；英文内容对照原文与译文，刚才错过的还能回看。</p>
+        <figure class="shot shot-inline">
+          <div class="shot-frame">
+            <img src="assets/for-you.webp" alt="Sip 纯本地为你推荐页面，按文章、视听、电子书筛选" width="952" height="642" loading="lazy">
+          </div>
+          <figcaption><span>「为你推荐」三池轮换，按文章 / 视听 / 电子书筛选，毫秒级本地重排。</span><span>952 × 642</span></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <section class="drawers" id="drawers">
+    <div class="shell">
+      <div class="drawers-head">
+        <div>
+          <p class="kicker">SIX DRAWERS · 输入 → 理解 → 沉淀 → 复用</p>
+          <h2>书桌的六个抽屉。</h2>
+        </div>
+        <p class="drawers-lead">每个抽屉都按同一种键盘优先的动线打磨：J / K 翻篇、S 收藏、E 归档、R 朗读、Esc 关闭弹层。⌘K 随时呼出全局命令面板。</p>
+      </div>
+
+      <div class="drawers-grid">
+        <article class="drawer">
+          <p class="drawer-num">01 <span>INPUT</span></p>
+          <h3>RSS 与全网精选</h3>
+          <p class="drawer-en">RSS &amp; Curated Feeds</p>
+          <p>1,342+ 内置精选源；导入 RSS、Atom、OPML 或本地 Markdown 文件夹，分组可排序，英文标题自动双语。</p>
+        </article>
+        <article class="drawer">
+          <p class="drawer-num">02 <span>INPUT</span></p>
+          <h3>视频与播客双语精读</h3>
+          <p class="drawer-en">Video &amp; Podcast Study</p>
+          <p>YouTube、Apple Podcasts、小宇宙统一列表；屏幕离开也能听精读，SubCast 双语字幕互通。</p>
+        </article>
+        <article class="drawer">
+          <p class="drawer-num">03 <span>UNDERSTAND</span></p>
+          <h3>本地书架与微信读书</h3>
+          <p class="drawer-en">Local Books &amp; WeRead</p>
+          <p>离线读 EPUB、PDF、Markdown、TXT、AZW3；同步微信读书书架、进度、划线与想法，按章浏览热门划线。</p>
+        </article>
+        <article class="drawer">
+          <p class="drawer-num">04 <span>UNDERSTAND</span></p>
+          <h3>本机 AI Agent 与全模型</h3>
+          <p class="drawer-en">Local Agents &amp; Models</p>
+          <p>免 Key 复用 7 款本机 CLI 代理；也支持 DeepSeek、OpenRouter 与任意 OpenAI 兼容接口。</p>
+        </article>
+        <article class="drawer">
+          <p class="drawer-num">05 <span>DISTILL</span></p>
+          <h3>金句海报与图文卡片</h3>
+          <p class="drawer-en">Quote Posters &amp; Card Decks</p>
+          <p>48 款海报样式排版单句；长文与播客拆成 1080×1440 卡片，8 套模板、4 款开源中文字体。</p>
+        </article>
+        <article class="drawer">
+          <p class="drawer-num">06 <span>RETURN</span></p>
+          <h3>随机漫步</h3>
+          <p class="drawer-en">Random Walk</p>
+          <p>一次一条书摘、文章、播客或生词；英文可对照原文与译文，错过的内容能回看。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="local" id="local">
+    <div class="shell local-inner">
+      <div class="local-copy">
+        <p class="kicker kicker-light">LOCAL FIRST · ZERO CLOUD PROFILING</p>
+        <h2>越读越懂你，<br>但偏好从不离开这台 Mac。</h2>
+        <p>订阅列表、文章缓存、电子书划线、AI 对话历史与推荐偏好，全部存在本地 SQLite 数据库。客户端不做行为画像采集；只有你主动发起 AI 对话时，才会把对应上下文发送给你自己选择的模型服务商。</p>
+        <div class="local-facts">
+          <div><b>0 条</b><span>阅读偏好上传云端</span></div>
+          <div><b>7 款</b><span>本机 CLI Agent 直连</span></div>
+          <div><b>断网</b><span>EPUB / PDF 仍可翻阅</span></div>
+        </div>
+      </div>
+      <aside class="firstrun">
+        <p class="firstrun-cap">FIRST RUN · 04 STEPS</p>
+        <ol>
+          <li>下载 <span class="mono">Sip-0.2.0-macos-arm64.dmg</span>（98.8 MB）</li>
+          <li>双击挂载，把 Sip.app 拖入「应用程序」</li>
+          <li>从「应用程序」打开 Sip（已公证，无需绕过 Gatekeeper）</li>
+          <li>按 ⌘, 选择本机 Agent 或填入自己的 Key</li>
+        </ol>
+        <p class="firstrun-foot">Developer ID 签名 · 应用与镜像均已通过 Apple 公证 · 支持应用内增量更新</p>
+        <a class="btn btn-paper" href="https://github.com/joeseesun/sip/releases/download/v0.2.0/Sip-0.2.0-macos-arm64.dmg">下载 Sip v0.2.0</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="ethos">
+    <div class="shell ethos-inner">
+      <p class="ethos-mark" aria-hidden="true">“</p>
+      <blockquote>信息时代缺的从来不是订阅源，而是一张能让你沉下心来，把一篇好文章、一集好播客、一本好书真正读透的安静书桌。</blockquote>
+      <p class="ethos-en">We never lacked another feed. We lacked one quiet desk.</p>
+      <p class="ethos-src">— Sip (细品) 设计理念</p>
+    </div>
+  </section>
+
+  <section class="faq shell" id="faq">
+    <div class="faq-head">
+      <p class="kicker">FAQ · 常见问题</p>
+      <h2>下载之前，<br>你可能想问。</h2>
+      <a class="link-line" href="https://github.com/joeseesun/sip/issues" target="_blank" rel="noopener noreferrer">去 GitHub 提问 ↗</a>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Sip 收费吗？<span aria-hidden="true">+</span></summary>
+        <p>客户端完全免费下载与使用，官网源码以 MIT 协议开源。AI 功能可直接复用本机已登录的 AI CLI 订阅（免额外 Key），或填入自己的 DeepSeek / OpenRouter / OpenAI 兼容 API Key；即使完全不配 AI，RSS 阅读、电子书架、视频播客与本地推荐也能完整使用。</p>
+      </details>
+      <details>
+        <summary>支持哪些 Mac？<span aria-hidden="true">+</span></summary>
+        <p>支持搭载 Apple 芯片并运行 macOS 14 或更高版本的 Mac，安装包为 Apple Silicon（arm64）版本。</p>
+      </details>
+      <details>
+        <summary>不用买新的 API Key 也能用 AI 吗？<span aria-hidden="true">+</span></summary>
+        <p>可以。按 ⌘, 打开设置，Sip 会自动检测本机已登录的 Claude Code、Codex、Antigravity CLI、Gemini CLI、Qwen Code、Kimi Code 与 OpenCode；设为默认后仅以纯文本模式调用，工具执行权限全程关闭。</p>
+      </details>
+      <details>
+        <summary>打开文章会自动消耗 AI 额度吗？<span aria-hidden="true">+</span></summary>
+        <p>你可以完全控制。设置 › AI 与模型 底部提供 6 项自动化开关（自动卡片、自动导读、自动精读、自动翻译标题等），可逐项关闭；已生成结果永久缓存在本地，重复打开零消耗。</p>
+      </details>
+      <details>
+        <summary>如何确认下载的是官方版本？<span aria-hidden="true">+</span></summary>
+        <p>下载页提供 v0.2.0 的 SHA-256 校验值，可在终端用 <span class="mono">shasum -a 256</span> 核对。应用已用 Developer ID 签名并通过 Apple 公证；若签名校验失败，请停止安装并重新下载。</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="./"><img src="assets/mark.png" alt="" width="26" height="26"><span class="brand-name">Sip</span><span class="brand-zh">细品</span></a>
+        <p>少刷信息流，多品好内容。<br><span class="foot-en">Scroll less. Sip every good idea.</span></p>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="#day">一天怎么用</a>
+        <a href="#drawers">六个模块</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://sip.qiaomu.ai/llms.txt" target="_blank" rel="noopener noreferrer">/llms.txt</a>
+      </div>
+      <div class="foot-col">
+        <h4>开源与发布</h4>
+        <a href="https://github.com/joeseesun/sip/releases" target="_blank" rel="noopener noreferrer">版本发布</a>
+        <a href="https://github.com/joeseesun/sip-website" target="_blank" rel="noopener noreferrer">官网源码 (MIT)</a>
+        <a href="https://github.com/joeseesun/sip/issues" target="_blank" rel="noopener noreferrer">反馈与建议</a>
+      </div>
+      <div class="foot-col">
+        <h4>乔木生态</h4>
+        <a href="https://tuijian.qiaomu.ai/" target="_blank" rel="noopener noreferrer">乔木推荐</a>
+        <a href="https://subcast.qiaomu.ai/" target="_blank" rel="noopener noreferrer">声渡 SubCast</a>
+        <a href="https://blog.qiaomu.ai/" target="_blank" rel="noopener noreferrer">个人博客</a>
+        <a href="https://x.com/vista8" target="_blank" rel="noopener noreferrer">X @vista8</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Sip (细品) 由向阳乔木（joeseesun）设计开发 · 官网以 MIT 协议开源</span>
+      <span class="mono">sip.qiaomu.ai · v0.2.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="proto-switch" aria-label="原型切换">
+  <a href="../">对比</a>
+  <a href="../a-paper/">A 纸本</a>
+  <a href="../b-desk/" class="is-current" aria-current="page">B 书桌</a>
+  <a href="../c-afterhours/">C 夜校</a>
+</nav>
+
+</body>
+</html>
