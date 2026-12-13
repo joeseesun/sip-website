@@ -572,7 +572,7 @@ function renderDownload(lang) {
           <div class="meta">${esc(d.shaLabel)}</div>
           <div class="sha-row">
             <code class="sha-code" id="dmg-sha256">${esc(RELEASE.dmgSha256)}</code>
-            <button type="button" class="btn btn-hairline btn-sm" data-copy="dmg-sha256" data-copy-target="dmg-sha256" data-copied-label="${esc(d.copied)}" data-track="copy-sha256">
+            <button type="button" class="btn btn-hairline btn-sm" data-copy="dmg-sha256" data-copy-target="dmg-sha256" data-copied-label="${esc(d.copied)}" data-copy-failed-label="${esc(d.copyFailed)}" data-track="copy-sha256">
               ${icon('copy')} <span data-copy-label>${esc(d.copySha)}</span>
             </button>
           </div>

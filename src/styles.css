@@ -1075,6 +1075,12 @@ dialog.sip-modal::backdrop {
   color: var(--ok) !important;
 }
 
+.is-copy-failed {
+  background: var(--paper-soft) !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+}
+
 /* Responsive — Tablet & Mobile */
 @media (max-width: 960px) {
   .wrap {

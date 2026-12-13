@@ -47,42 +47,76 @@
       }
       if (!text) return;
 
-      var done = function () {
-        var labelEl = btn.querySelector('[data-copy-label]') || btn;
-        var orig = btn.getAttribute('data-orig-label') || labelEl.textContent;
-        btn.setAttribute('data-orig-label', orig);
-        labelEl.textContent = btn.getAttribute('data-copied-label') || 'Copied';
-        btn.classList.add('is-copied');
-        var evName = btn.getAttribute('data-track') || 'copy-snippet';
-        track(evName);
+      var labelEl = btn.querySelector('[data-copy-label]') || btn;
+      var orig = btn.getAttribute('data-orig-label') || labelEl.textContent;
+      btn.setAttribute('data-orig-label', orig);
+
+      var settle = function (state, label, delay) {
+        labelEl.textContent = label;
+        btn.classList.toggle('is-copied', state === 'copied');
+        btn.classList.toggle('is-copy-failed', state === 'failed');
         clearTimeout(btn._copyTimer);
         btn._copyTimer = setTimeout(function () {
           labelEl.textContent = orig;
           btn.classList.remove('is-copied');
-        }, 2000);
+          btn.classList.remove('is-copy-failed');
+        }, delay);
       };
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(function () {
-          fallbackCopy(text);
+      var done = function () {
+        settle('copied', btn.getAttribute('data-copied-label') || 'Copied', 2000);
+        var evName = btn.getAttribute('data-track') || 'copy-snippet';
+        track(evName);
+      };
+
+      var fail = function () {
+        settle('failed', btn.getAttribute('data-copy-failed-label') || 'Copy failed — copy manually', 3000);
+      };
+
+      var copyWithFallback = function () {
+        if (fallbackCopy(text)) {
           done();
-        });
+        } else {
+          fail();
+        }
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        var request;
+        try {
+          request = navigator.clipboard.writeText(text);
+        } catch (_) {
+          request = null;
+        }
+        if (request && typeof request.then === 'function') {
+          request.then(done, copyWithFallback);
+        } else {
+          copyWithFallback();
+        }
       } else {
-        fallbackCopy(text);
-        done();
+        copyWithFallback();
       }
     });
   });
 
+  // Returns true only when the browser reports a successful execCommand('copy').
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
+    var copied = false;
+    try {
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      copied = document.execCommand('copy') === true;
+    } catch (_) {
+      copied = false;
+    }
     document.body.removeChild(ta);
+    return copied;
   }
 
   // 3. Interactive Swiss showcase tabs
