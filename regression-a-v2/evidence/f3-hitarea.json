@@ -1,0 +1,1024 @@
+{
+  "390/": {
+    "count": 6,
+    "links": [
+      {
+        "text": "视频与播客 →",
+        "h": 19,
+        "band": [
+          5977,
+          6021
+        ],
+        "left": 18,
+        "right": 99,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "流式 AI 伴读 →",
+        "h": 19,
+        "band": [
+          6192,
+          6236
+        ],
+        "left": 18,
+        "right": 117,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "卡片工坊 →",
+        "h": 19,
+        "band": [
+          6406,
+          6450
+        ],
+        "left": 18,
+        "right": 87,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "GitHub 全部版本与更新说明",
+        "h": 24,
+        "band": [
+          7859,
+          7903
+        ],
+        "left": 39,
+        "right": 212,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "交给 AI Agent 安装 →",
+        "h": 19,
+        "band": [
+          7998,
+          8042
+        ],
+        "left": 39,
+        "right": 180,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "查看全部 11 条常见问题",
+        "h": 25,
+        "band": [
+          8691,
+          8735
+        ],
+        "left": 18,
+        "right": 180,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      }
+    ],
+    "overlaps": [],
+    "stolen": [
+      {
+        "link": "视频与播客 →",
+        "other": "视频与播客 →",
+        "tag": "A",
+        "rect": [
+          18,
+          5990,
+          99,
+          6009
+        ]
+      },
+      {
+        "link": "流式 AI 伴读 →",
+        "other": "流式 AI 伴读 →",
+        "tag": "A",
+        "rect": [
+          18,
+          6204,
+          117,
+          6223
+        ]
+      },
+      {
+        "link": "卡片工坊 →",
+        "other": "卡片工坊 →",
+        "tag": "A",
+        "rect": [
+          18,
+          6419,
+          87,
+          6438
+        ]
+      },
+      {
+        "link": "GitHub 全部版本与更新说明",
+        "other": "GitHub 全部版本与更新说明",
+        "tag": "A",
+        "rect": [
+          39,
+          7869,
+          212,
+          7893
+        ]
+      },
+      {
+        "link": "交给 AI Agent 安装 →",
+        "other": "交给 AI Agent 安装 →",
+        "tag": "A",
+        "rect": [
+          39,
+          8011,
+          180,
+          8030
+        ]
+      },
+      {
+        "link": "查看全部 11 条常见问题",
+        "other": "查看全部 11 条常见问题",
+        "tag": "A",
+        "rect": [
+          18,
+          8701,
+          180,
+          8726
+        ]
+      }
+    ]
+  },
+  "390/en/": {
+    "count": 6,
+    "links": [
+      {
+        "text": "Video & podcast →",
+        "h": 19,
+        "band": [
+          6294,
+          6338
+        ],
+        "left": 18,
+        "right": 152,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "Streaming AI →",
+        "h": 19,
+        "band": [
+          6533,
+          6577
+        ],
+        "left": 18,
+        "right": 129,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "Card studio →",
+        "h": 19,
+        "band": [
+          6772,
+          6816
+        ],
+        "left": 18,
+        "right": 121,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "All releases & notes",
+        "h": 24,
+        "band": [
+          8338,
+          8382
+        ],
+        "left": 39,
+        "right": 229,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "Hand off to an AI ag",
+        "h": 19,
+        "band": [
+          8477,
+          8521
+        ],
+        "left": 39,
+        "right": 228,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "See all 11 questions",
+        "h": 25,
+        "band": [
+          9217,
+          9261
+        ],
+        "left": 18,
+        "right": 166,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      }
+    ],
+    "overlaps": [],
+    "stolen": [
+      {
+        "link": "Video & podcast →",
+        "other": "Video & podcast →",
+        "tag": "A",
+        "rect": [
+          18,
+          6307,
+          152,
+          6326
+        ]
+      },
+      {
+        "link": "Streaming AI →",
+        "other": "Streaming AI →",
+        "tag": "A",
+        "rect": [
+          18,
+          6545,
+          129,
+          6564
+        ]
+      },
+      {
+        "link": "Card studio →",
+        "other": "Card studio →",
+        "tag": "A",
+        "rect": [
+          18,
+          6784,
+          121,
+          6803
+        ]
+      },
+      {
+        "link": "All releases & notes",
+        "other": "All releases & not",
+        "tag": "A",
+        "rect": [
+          39,
+          8348,
+          229,
+          8372
+        ]
+      },
+      {
+        "link": "Hand off to an AI ag",
+        "other": "Hand off to an AI ",
+        "tag": "A",
+        "rect": [
+          39,
+          8490,
+          228,
+          8509
+        ]
+      },
+      {
+        "link": "See all 11 questions",
+        "other": "See all 11 questio",
+        "tag": "A",
+        "rect": [
+          18,
+          9227,
+          166,
+          9252
+        ]
+      }
+    ]
+  },
+  "360/": {
+    "count": 6,
+    "links": [
+      {
+        "text": "视频与播客 →",
+        "h": 19,
+        "band": [
+          5917,
+          5961
+        ],
+        "left": 18,
+        "right": 99,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "流式 AI 伴读 →",
+        "h": 19,
+        "band": [
+          6132,
+          6176
+        ],
+        "left": 18,
+        "right": 117,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "卡片工坊 →",
+        "h": 19,
+        "band": [
+          6346,
+          6390
+        ],
+        "left": 18,
+        "right": 87,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "GitHub 全部版本与更新说明",
+        "h": 24,
+        "band": [
+          7817,
+          7861
+        ],
+        "left": 39,
+        "right": 212,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "交给 AI Agent 安装 →",
+        "h": 19,
+        "band": [
+          7956,
+          8000
+        ],
+        "left": 39,
+        "right": 180,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "查看全部 11 条常见问题",
+        "h": 25,
+        "band": [
+          8672,
+          8716
+        ],
+        "left": 18,
+        "right": 180,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      }
+    ],
+    "overlaps": [],
+    "stolen": [
+      {
+        "link": "视频与播客 →",
+        "other": "视频与播客 →",
+        "tag": "A",
+        "rect": [
+          18,
+          5930,
+          99,
+          5949
+        ]
+      },
+      {
+        "link": "流式 AI 伴读 →",
+        "other": "流式 AI 伴读 →",
+        "tag": "A",
+        "rect": [
+          18,
+          6144,
+          117,
+          6163
+        ]
+      },
+      {
+        "link": "卡片工坊 →",
+        "other": "卡片工坊 →",
+        "tag": "A",
+        "rect": [
+          18,
+          6359,
+          87,
+          6378
+        ]
+      },
+      {
+        "link": "GitHub 全部版本与更新说明",
+        "other": "GitHub 全部版本与更新说明",
+        "tag": "A",
+        "rect": [
+          39,
+          7827,
+          212,
+          7851
+        ]
+      },
+      {
+        "link": "交给 AI Agent 安装 →",
+        "other": "交给 AI Agent 安装 →",
+        "tag": "A",
+        "rect": [
+          39,
+          7969,
+          180,
+          7988
+        ]
+      },
+      {
+        "link": "查看全部 11 条常见问题",
+        "other": "查看全部 11 条常见问题",
+        "tag": "A",
+        "rect": [
+          18,
+          8682,
+          180,
+          8707
+        ]
+      }
+    ]
+  },
+  "360/en/": {
+    "count": 6,
+    "links": [
+      {
+        "text": "Video & podcast →",
+        "h": 19,
+        "band": [
+          6328,
+          6372
+        ],
+        "left": 18,
+        "right": 152,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "Streaming AI →",
+        "h": 19,
+        "band": [
+          6591,
+          6635
+        ],
+        "left": 18,
+        "right": 129,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "Card studio →",
+        "h": 19,
+        "band": [
+          6829,
+          6873
+        ],
+        "left": 18,
+        "right": 121,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "All releases & notes",
+        "h": 24,
+        "band": [
+          8451,
+          8495
+        ],
+        "left": 39,
+        "right": 229,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "Hand off to an AI ag",
+        "h": 19,
+        "band": [
+          8590,
+          8634
+        ],
+        "left": 39,
+        "right": 228,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "See all 11 questions",
+        "h": 25,
+        "band": [
+          9330,
+          9374
+        ],
+        "left": 18,
+        "right": 166,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      }
+    ],
+    "overlaps": [],
+    "stolen": [
+      {
+        "link": "Video & podcast →",
+        "other": "Video & podcast →",
+        "tag": "A",
+        "rect": [
+          18,
+          6340,
+          152,
+          6359
+        ]
+      },
+      {
+        "link": "Streaming AI →",
+        "other": "Streaming AI →",
+        "tag": "A",
+        "rect": [
+          18,
+          6603,
+          129,
+          6622
+        ]
+      },
+      {
+        "link": "Card studio →",
+        "other": "Card studio →",
+        "tag": "A",
+        "rect": [
+          18,
+          6842,
+          121,
+          6861
+        ]
+      },
+      {
+        "link": "All releases & notes",
+        "other": "All releases & not",
+        "tag": "A",
+        "rect": [
+          39,
+          8461,
+          229,
+          8485
+        ]
+      },
+      {
+        "link": "Hand off to an AI ag",
+        "other": "Hand off to an AI ",
+        "tag": "A",
+        "rect": [
+          39,
+          8603,
+          228,
+          8622
+        ]
+      },
+      {
+        "link": "See all 11 questions",
+        "other": "See all 11 questio",
+        "tag": "A",
+        "rect": [
+          18,
+          9340,
+          166,
+          9365
+        ]
+      }
+    ]
+  },
+  "320/": {
+    "count": 6,
+    "links": [
+      {
+        "text": "视频与播客 →",
+        "h": 19,
+        "band": [
+          6056,
+          6100
+        ],
+        "left": 18,
+        "right": 99,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "流式 AI 伴读 →",
+        "h": 19,
+        "band": [
+          6294,
+          6338
+        ],
+        "left": 18,
+        "right": 117,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "卡片工坊 →",
+        "h": 19,
+        "band": [
+          6533,
+          6577
+        ],
+        "left": 18,
+        "right": 87,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "GitHub 全部版本与更新说明",
+        "h": 24,
+        "band": [
+          8156,
+          8200
+        ],
+        "left": 39,
+        "right": 212,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "交给 AI Agent 安装 →",
+        "h": 19,
+        "band": [
+          8295,
+          8339
+        ],
+        "left": 39,
+        "right": 180,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "查看全部 11 条常见问题",
+        "h": 25,
+        "band": [
+          9035,
+          9079
+        ],
+        "left": 18,
+        "right": 180,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      }
+    ],
+    "overlaps": [],
+    "stolen": [
+      {
+        "link": "视频与播客 →",
+        "other": "视频与播客 →",
+        "tag": "A",
+        "rect": [
+          18,
+          6068,
+          99,
+          6087
+        ]
+      },
+      {
+        "link": "流式 AI 伴读 →",
+        "other": "流式 AI 伴读 →",
+        "tag": "A",
+        "rect": [
+          18,
+          6307,
+          117,
+          6326
+        ]
+      },
+      {
+        "link": "卡片工坊 →",
+        "other": "卡片工坊 →",
+        "tag": "A",
+        "rect": [
+          18,
+          6545,
+          87,
+          6564
+        ]
+      },
+      {
+        "link": "GitHub 全部版本与更新说明",
+        "other": "GitHub 全部版本与更新说明",
+        "tag": "A",
+        "rect": [
+          39,
+          8166,
+          212,
+          8190
+        ]
+      },
+      {
+        "link": "交给 AI Agent 安装 →",
+        "other": "交给 AI Agent 安装 →",
+        "tag": "A",
+        "rect": [
+          39,
+          8307,
+          180,
+          8326
+        ]
+      },
+      {
+        "link": "查看全部 11 条常见问题",
+        "other": "查看全部 11 条常见问题",
+        "tag": "A",
+        "rect": [
+          18,
+          9044,
+          180,
+          9069
+        ]
+      }
+    ]
+  },
+  "320/en/": {
+    "count": 6,
+    "links": [
+      {
+        "text": "Video & podcast →",
+        "h": 19,
+        "band": [
+          6396,
+          6440
+        ],
+        "left": 18,
+        "right": 152,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "Streaming AI →",
+        "h": 19,
+        "band": [
+          6659,
+          6703
+        ],
+        "left": 18,
+        "right": 129,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "Card studio →",
+        "h": 19,
+        "band": [
+          6924,
+          6968
+        ],
+        "left": 18,
+        "right": 121,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "All releases & notes",
+        "h": 24,
+        "band": [
+          8640,
+          8684
+        ],
+        "left": 39,
+        "right": 229,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "Hand off to an AI ag",
+        "h": 19,
+        "band": [
+          8779,
+          8823
+        ],
+        "left": 39,
+        "right": 228,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      },
+      {
+        "text": "See all 11 questions",
+        "h": 25,
+        "band": [
+          9542,
+          9586
+        ],
+        "left": 18,
+        "right": 166,
+        "afterContent": "\"\"",
+        "afterH": "44px"
+      }
+    ],
+    "overlaps": [],
+    "stolen": [
+      {
+        "link": "Video & podcast →",
+        "other": "Video & podcast →",
+        "tag": "A",
+        "rect": [
+          18,
+          6409,
+          152,
+          6428
+        ]
+      },
+      {
+        "link": "Streaming AI →",
+        "other": "Streaming AI →",
+        "tag": "A",
+        "rect": [
+          18,
+          6671,
+          129,
+          6690
+        ]
+      },
+      {
+        "link": "Card studio →",
+        "other": "Card studio →",
+        "tag": "A",
+        "rect": [
+          18,
+          6936,
+          121,
+          6955
+        ]
+      },
+      {
+        "link": "All releases & notes",
+        "other": "All releases & not",
+        "tag": "A",
+        "rect": [
+          39,
+          8650,
+          229,
+          8674
+        ]
+      },
+      {
+        "link": "Hand off to an AI ag",
+        "other": "Hand off to an AI ",
+        "tag": "A",
+        "rect": [
+          39,
+          8791,
+          228,
+          8811
+        ]
+      },
+      {
+        "link": "See all 11 questions",
+        "other": "See all 11 questio",
+        "tag": "A",
+        "rect": [
+          18,
+          9551,
+          166,
+          9576
+        ]
+      }
+    ]
+  },
+  "1440/": {
+    "count": 6,
+    "links": [
+      {
+        "text": "视频与播客 →",
+        "h": 19,
+        "band": [
+          5741,
+          5785
+        ],
+        "left": 412,
+        "right": 493,
+        "afterContent": "none",
+        "afterH": "auto"
+      },
+      {
+        "text": "流式 AI 伴读 →",
+        "h": 19,
+        "band": [
+          5741,
+          5785
+        ],
+        "left": 727,
+        "right": 826,
+        "afterContent": "none",
+        "afterH": "auto"
+      },
+      {
+        "text": "卡片工坊 →",
+        "h": 19,
+        "band": [
+          5741,
+          5785
+        ],
+        "left": 1041,
+        "right": 1110,
+        "afterContent": "none",
+        "afterH": "auto"
+      },
+      {
+        "text": "GitHub 全部版本与更新说明",
+        "h": 24,
+        "band": [
+          6830,
+          6874
+        ],
+        "left": 969,
+        "right": 1142,
+        "afterContent": "none",
+        "afterH": "auto"
+      },
+      {
+        "text": "交给 AI Agent 安装 →",
+        "h": 19,
+        "band": [
+          6969,
+          7013
+        ],
+        "left": 969,
+        "right": 1110,
+        "afterContent": "none",
+        "afterH": "auto"
+      },
+      {
+        "text": "查看全部 11 条常见问题",
+        "h": 25,
+        "band": [
+          7536,
+          7580
+        ],
+        "left": 412,
+        "right": 574,
+        "afterContent": "none",
+        "afterH": "auto"
+      }
+    ],
+    "overlaps": [],
+    "stolen": [
+      {
+        "link": "视频与播客 →",
+        "other": "视频与播客 →",
+        "tag": "A",
+        "rect": [
+          412,
+          5753,
+          493,
+          5772
+        ]
+      },
+      {
+        "link": "流式 AI 伴读 →",
+        "other": "流式 AI 伴读 →",
+        "tag": "A",
+        "rect": [
+          727,
+          5753,
+          826,
+          5772
+        ]
+      },
+      {
+        "link": "卡片工坊 →",
+        "other": "卡片工坊 →",
+        "tag": "A",
+        "rect": [
+          1041,
+          5753,
+          1110,
+          5772
+        ]
+      },
+      {
+        "link": "GitHub 全部版本与更新说明",
+        "other": "GitHub 全部版本与更新说明",
+        "tag": "A",
+        "rect": [
+          969,
+          6840,
+          1142,
+          6864
+        ]
+      },
+      {
+        "link": "交给 AI Agent 安装 →",
+        "other": "交给 AI Agent 安装 →",
+        "tag": "A",
+        "rect": [
+          969,
+          6981,
+          1110,
+          7001
+        ]
+      },
+      {
+        "link": "查看全部 11 条常见问题",
+        "other": "查看全部 11 条常见问题",
+        "tag": "A",
+        "rect": [
+          412,
+          7545,
+          574,
+          7570
+        ]
+      }
+    ]
+  }
+}

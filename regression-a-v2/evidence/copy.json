@@ -1,0 +1,376 @@
+{
+  "verdict": [
+    {
+      "name": "zh 1 真实剪贴板内容==页面 SHA",
+      "pass": true,
+      "detail": {
+        "clip": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+        "err": null
+      }
+    },
+    {
+      "name": "zh 1 成功态 notice-ok + 成功文案",
+      "pass": true,
+      "detail": {
+        "cls": "notice notice-ok",
+        "text": "已复制 SHA-256。"
+      }
+    },
+    {
+      "name": "zh 1 成功埋点 copy-sha256",
+      "pass": true,
+      "detail": [
+        {
+          "n": "copy-sha256",
+          "p": {}
+        }
+      ]
+    },
+    {
+      "name": "zh 2 两路都失败 → notice-danger + 失败文案",
+      "pass": true,
+      "detail": {
+        "cls": "notice notice-danger",
+        "text": "复制失败：浏览器拒绝了剪贴板访问。请手动选中上方校验值后按 ⌘C / Ctrl+C 复制。"
+      }
+    },
+    {
+      "name": "zh 2 无成功样式",
+      "pass": true,
+      "detail": "notice notice-danger"
+    },
+    {
+      "name": "zh 2 无成功埋点",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "zh 2 execCommand 确实被调用",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "zh 2 值可手动选中",
+      "pass": true,
+      "detail": {
+        "sel": "1e0765a8a088",
+        "active": true
+      }
+    },
+    {
+      "name": "zh 2 标签回落 idle（未伪造已复制）",
+      "pass": true,
+      "detail": "复制 SHA-256"
+    },
+    {
+      "name": "zh 3 execCommand=true 判成功",
+      "pass": true,
+      "detail": {
+        "cls": "notice notice-ok",
+        "text": "已复制 SHA-256。"
+      }
+    },
+    {
+      "name": "zh 3 兜底成功埋点",
+      "pass": true,
+      "detail": [
+        {
+          "n": "copy-sha256",
+          "p": {}
+        }
+      ]
+    },
+    {
+      "name": "zh 4 失败后可恢复成功",
+      "pass": true,
+      "detail": {
+        "before": "notice notice-danger",
+        "after": "notice notice-ok"
+      }
+    },
+    {
+      "name": "zh 4 恢复后剪贴板内容正确",
+      "pass": true,
+      "detail": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    },
+    {
+      "name": "en 1 真实剪贴板内容==页面 SHA",
+      "pass": true,
+      "detail": {
+        "clip": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+        "err": null
+      }
+    },
+    {
+      "name": "en 1 成功态 notice-ok + 成功文案",
+      "pass": true,
+      "detail": {
+        "cls": "notice notice-ok",
+        "text": "SHA-256 copied."
+      }
+    },
+    {
+      "name": "en 1 成功埋点 copy-sha256",
+      "pass": true,
+      "detail": [
+        {
+          "n": "copy-sha256",
+          "p": {}
+        }
+      ]
+    },
+    {
+      "name": "en 2 两路都失败 → notice-danger + 失败文案",
+      "pass": true,
+      "detail": {
+        "cls": "notice notice-danger",
+        "text": "Copy failed: the browser blocked clipboard access. Select the checksum above and press ⌘C / Ctrl+C."
+      }
+    },
+    {
+      "name": "en 2 无成功样式",
+      "pass": true,
+      "detail": "notice notice-danger"
+    },
+    {
+      "name": "en 2 无成功埋点",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "en 2 execCommand 确实被调用",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "en 2 值可手动选中",
+      "pass": true,
+      "detail": {
+        "sel": "1e0765a8a088",
+        "active": true
+      }
+    },
+    {
+      "name": "en 2 标签回落 idle（未伪造已复制）",
+      "pass": true,
+      "detail": "Copy SHA-256"
+    },
+    {
+      "name": "en 3 execCommand=true 判成功",
+      "pass": true,
+      "detail": {
+        "cls": "notice notice-ok",
+        "text": "SHA-256 copied."
+      }
+    },
+    {
+      "name": "en 3 兜底成功埋点",
+      "pass": true,
+      "detail": [
+        {
+          "n": "copy-sha256",
+          "p": {}
+        }
+      ]
+    },
+    {
+      "name": "en 4 失败后可恢复成功",
+      "pass": true,
+      "detail": {
+        "before": "notice notice-danger",
+        "after": "notice notice-ok"
+      }
+    },
+    {
+      "name": "en 4 恢复后剪贴板内容正确",
+      "pass": true,
+      "detail": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    }
+  ],
+  "raw": [
+    {
+      "lang": "zh",
+      "scenario": "1-native-success",
+      "clipboard": {
+        "clip": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+        "err": null
+      },
+      "statusHidden": false,
+      "statusClass": "notice notice-ok",
+      "statusText": "已复制 SHA-256。",
+      "label": "已复制",
+      "btnDisabled": false,
+      "targetTabindex": null,
+      "selection": "",
+      "activeIsTarget": false,
+      "events": [
+        {
+          "n": "copy-sha256",
+          "p": {}
+        }
+      ],
+      "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    },
+    {
+      "lang": "zh",
+      "scenario": "2-both-fail",
+      "execCalls": 1,
+      "statusHidden": false,
+      "statusClass": "notice notice-danger",
+      "statusText": "复制失败：浏览器拒绝了剪贴板访问。请手动选中上方校验值后按 ⌘C / Ctrl+C 复制。",
+      "label": "复制 SHA-256",
+      "btnDisabled": false,
+      "targetTabindex": "-1",
+      "selection": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+      "activeIsTarget": true,
+      "events": [],
+      "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    },
+    {
+      "lang": "zh",
+      "scenario": "3-legacy-true",
+      "execCalls": 1,
+      "statusHidden": false,
+      "statusClass": "notice notice-ok",
+      "statusText": "已复制 SHA-256。",
+      "label": "已复制",
+      "btnDisabled": false,
+      "targetTabindex": null,
+      "selection": "",
+      "activeIsTarget": false,
+      "events": [
+        {
+          "n": "copy-sha256",
+          "p": {}
+        }
+      ],
+      "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    },
+    {
+      "lang": "zh",
+      "scenario": "4-recovery",
+      "failState": {
+        "statusHidden": false,
+        "statusClass": "notice notice-danger",
+        "statusText": "复制失败：浏览器拒绝了剪贴板访问。请手动选中上方校验值后按 ⌘C / Ctrl+C 复制。",
+        "label": "复制 SHA-256",
+        "btnDisabled": false,
+        "targetTabindex": "-1",
+        "selection": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+        "activeIsTarget": true,
+        "events": [],
+        "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+      },
+      "recovered": {
+        "statusHidden": false,
+        "statusClass": "notice notice-ok",
+        "statusText": "已复制 SHA-256。",
+        "label": "已复制",
+        "btnDisabled": false,
+        "targetTabindex": "-1",
+        "selection": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+        "activeIsTarget": false,
+        "events": [
+          {
+            "n": "copy-sha256",
+            "p": {}
+          }
+        ],
+        "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+      },
+      "clipboardAfter": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    },
+    {
+      "lang": "en",
+      "scenario": "1-native-success",
+      "clipboard": {
+        "clip": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+        "err": null
+      },
+      "statusHidden": false,
+      "statusClass": "notice notice-ok",
+      "statusText": "SHA-256 copied.",
+      "label": "Copied",
+      "btnDisabled": false,
+      "targetTabindex": null,
+      "selection": "",
+      "activeIsTarget": false,
+      "events": [
+        {
+          "n": "copy-sha256",
+          "p": {}
+        }
+      ],
+      "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    },
+    {
+      "lang": "en",
+      "scenario": "2-both-fail",
+      "execCalls": 1,
+      "statusHidden": false,
+      "statusClass": "notice notice-danger",
+      "statusText": "Copy failed: the browser blocked clipboard access. Select the checksum above and press ⌘C / Ctrl+C.",
+      "label": "Copy SHA-256",
+      "btnDisabled": false,
+      "targetTabindex": "-1",
+      "selection": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+      "activeIsTarget": true,
+      "events": [],
+      "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    },
+    {
+      "lang": "en",
+      "scenario": "3-legacy-true",
+      "execCalls": 1,
+      "statusHidden": false,
+      "statusClass": "notice notice-ok",
+      "statusText": "SHA-256 copied.",
+      "label": "Copied",
+      "btnDisabled": false,
+      "targetTabindex": null,
+      "selection": "",
+      "activeIsTarget": false,
+      "events": [
+        {
+          "n": "copy-sha256",
+          "p": {}
+        }
+      ],
+      "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    },
+    {
+      "lang": "en",
+      "scenario": "4-recovery",
+      "failState": {
+        "statusHidden": false,
+        "statusClass": "notice notice-danger",
+        "statusText": "Copy failed: the browser blocked clipboard access. Select the checksum above and press ⌘C / Ctrl+C.",
+        "label": "Copy SHA-256",
+        "btnDisabled": false,
+        "targetTabindex": "-1",
+        "selection": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+        "activeIsTarget": true,
+        "events": [],
+        "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+      },
+      "recovered": {
+        "statusHidden": false,
+        "statusClass": "notice notice-ok",
+        "statusText": "SHA-256 copied.",
+        "label": "Copied",
+        "btnDisabled": false,
+        "targetTabindex": "-1",
+        "selection": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18",
+        "activeIsTarget": false,
+        "events": [
+          {
+            "n": "copy-sha256",
+            "p": {}
+          }
+        ],
+        "targetText": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+      },
+      "clipboardAfter": "1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18"
+    }
+  ]
+}

@@ -1,0 +1,1034 @@
+{
+  "f1": {
+    "vw": 320,
+    "sw": 320,
+    "cw": 320,
+    "overflow": 0,
+    "cta": {
+      "l": 39,
+      "r": 281,
+      "w": 242,
+      "h": 58
+    },
+    "ctaInside": true,
+    "textClipped": false,
+    "spanLines": 2,
+    "whiteSpace": "normal",
+    "minWidth": "0px",
+    "height": "58.4375px",
+    "wholeText": "Download Sip-0.2.0-macos-arm64.dmg",
+    "overflowOffenders": []
+  },
+  "f1_360": {
+    "overflow": 0,
+    "ctaH": 58,
+    "inside": true
+  },
+  "f1_390": {
+    "overflow": 0,
+    "ctaH": 44,
+    "inside": true
+  },
+  "f2_320": {
+    "brandW": 57,
+    "brandScrollW": 57,
+    "brandClientW": 57,
+    "clipped": false,
+    "zhDisplay": "none",
+    "zhVisible": false,
+    "zhRect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "zhText": "细品",
+    "zhLines": 0,
+    "headerH": 63,
+    "pageOverflow": 0
+  },
+  "f2_340": {
+    "brandW": 57,
+    "brandScrollW": 57,
+    "brandClientW": 57,
+    "clipped": false,
+    "zhDisplay": "none",
+    "zhVisible": false,
+    "zhRect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "zhText": "细品",
+    "zhLines": 0,
+    "headerH": 63,
+    "pageOverflow": 0
+  },
+  "f2_360": {
+    "brandW": 95,
+    "brandScrollW": 95,
+    "brandClientW": 95,
+    "clipped": false,
+    "zhDisplay": "block",
+    "zhVisible": true,
+    "zhRect": [
+      84,
+      20,
+      29,
+      23
+    ],
+    "zhText": "细品",
+    "zhLines": 1,
+    "headerH": 63,
+    "pageOverflow": 0
+  },
+  "f2_390": {
+    "brandW": 95,
+    "brandScrollW": 95,
+    "brandClientW": 95,
+    "clipped": false,
+    "zhDisplay": "block",
+    "zhVisible": true,
+    "zhRect": [
+      84,
+      20,
+      29,
+      23
+    ],
+    "zhText": "细品",
+    "zhLines": 1,
+    "headerH": 63,
+    "pageOverflow": 0
+  },
+  "f3_390/": {
+    "static": {
+      "count": 6,
+      "items": [
+        {
+          "i": 0,
+          "cls": "scene-link",
+          "text": "视频与播客 →",
+          "w": 81,
+          "h": 19,
+          "cy": 3210,
+          "band": [
+            3188,
+            3232
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 1,
+          "cls": "scene-link",
+          "text": "流式 AI 伴读 →",
+          "w": 99,
+          "h": 19,
+          "cy": 3425,
+          "band": [
+            3403,
+            3447
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 2,
+          "cls": "scene-link",
+          "text": "卡片工坊 →",
+          "w": 69,
+          "h": 19,
+          "cy": 3639,
+          "band": [
+            3617,
+            3661
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 3,
+          "cls": "release-link",
+          "text": "GitHub 全部版本与更新说明",
+          "w": 173,
+          "h": 24,
+          "cy": 5092,
+          "band": [
+            5070,
+            5114
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 4,
+          "cls": "release-agent",
+          "text": "交给 AI Agent 安装 →",
+          "w": 141,
+          "h": 19,
+          "cy": 5231,
+          "band": [
+            5209,
+            5253
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 5,
+          "cls": "editorial-link faq-more",
+          "text": "查看全部 11 条常见问题",
+          "w": 162,
+          "h": 25,
+          "cy": 5924,
+          "band": [
+            5902,
+            5946
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        }
+      ],
+      "overlaps": [],
+      "vw": 390
+    },
+    "detailed": [
+      {
+        "text": "视频与播客 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "流式 AI 伴读 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "卡片工坊 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "GitHub 全部版本与更新说明",
+        "h": 24,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "交给 AI Agent 安装 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "查看全部 11 条常见问题",
+        "h": 25,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      }
+    ]
+  },
+  "f3_390/en/": {
+    "static": {
+      "count": 6,
+      "items": [
+        {
+          "i": 0,
+          "cls": "scene-link",
+          "text": "Video & podcast →",
+          "w": 134,
+          "h": 19,
+          "cy": 3350,
+          "band": [
+            3328,
+            3372
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 1,
+          "cls": "scene-link",
+          "text": "Streaming AI →",
+          "w": 111,
+          "h": 19,
+          "cy": 3589,
+          "band": [
+            3567,
+            3611
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 2,
+          "cls": "scene-link",
+          "text": "Card studio →",
+          "w": 103,
+          "h": 19,
+          "cy": 3828,
+          "band": [
+            3806,
+            3850
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 3,
+          "cls": "release-link",
+          "text": "All releases & not",
+          "w": 190,
+          "h": 24,
+          "cy": 5394,
+          "band": [
+            5372,
+            5416
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 4,
+          "cls": "release-agent",
+          "text": "Hand off to an AI ",
+          "w": 189,
+          "h": 19,
+          "cy": 5533,
+          "band": [
+            5511,
+            5555
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 5,
+          "cls": "editorial-link faq-more",
+          "text": "See all 11 questio",
+          "w": 148,
+          "h": 25,
+          "cy": 6273,
+          "band": [
+            6251,
+            6295
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        }
+      ],
+      "overlaps": [],
+      "vw": 390
+    },
+    "detailed": [
+      {
+        "text": "Video & podcast →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "Streaming AI →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "Card studio →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "All releases & not",
+        "h": 24,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "Hand off to an AI ",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "See all 11 questio",
+        "h": 25,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      }
+    ]
+  },
+  "f3_360/": {
+    "static": {
+      "count": 6,
+      "items": [
+        {
+          "i": 0,
+          "cls": "scene-link",
+          "text": "视频与播客 →",
+          "w": 81,
+          "h": 19,
+          "cy": 3156,
+          "band": [
+            3134,
+            3178
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 1,
+          "cls": "scene-link",
+          "text": "流式 AI 伴读 →",
+          "w": 99,
+          "h": 19,
+          "cy": 3371,
+          "band": [
+            3349,
+            3393
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 2,
+          "cls": "scene-link",
+          "text": "卡片工坊 →",
+          "w": 69,
+          "h": 19,
+          "cy": 3585,
+          "band": [
+            3563,
+            3607
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 3,
+          "cls": "release-link",
+          "text": "GitHub 全部版本与更新说明",
+          "w": 173,
+          "h": 24,
+          "cy": 5056,
+          "band": [
+            5034,
+            5078
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 4,
+          "cls": "release-agent",
+          "text": "交给 AI Agent 安装 →",
+          "w": 141,
+          "h": 19,
+          "cy": 5195,
+          "band": [
+            5173,
+            5217
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 5,
+          "cls": "editorial-link faq-more",
+          "text": "查看全部 11 条常见问题",
+          "w": 162,
+          "h": 25,
+          "cy": 5911,
+          "band": [
+            5889,
+            5933
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        }
+      ],
+      "overlaps": [],
+      "vw": 360
+    },
+    "detailed": [
+      {
+        "text": "视频与播客 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "流式 AI 伴读 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "卡片工坊 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "GitHub 全部版本与更新说明",
+        "h": 24,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "交给 AI Agent 安装 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "查看全部 11 条常见问题",
+        "h": 25,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      }
+    ]
+  },
+  "f3_360/en/": {
+    "static": {
+      "count": 6,
+      "items": [
+        {
+          "i": 0,
+          "cls": "scene-link",
+          "text": "Video & podcast →",
+          "w": 134,
+          "h": 19,
+          "cy": 3346,
+          "band": [
+            3324,
+            3368
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 1,
+          "cls": "scene-link",
+          "text": "Streaming AI →",
+          "w": 111,
+          "h": 19,
+          "cy": 3609,
+          "band": [
+            3587,
+            3631
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 2,
+          "cls": "scene-link",
+          "text": "Card studio →",
+          "w": 103,
+          "h": 19,
+          "cy": 3847,
+          "band": [
+            3825,
+            3869
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 3,
+          "cls": "release-link",
+          "text": "All releases & not",
+          "w": 190,
+          "h": 24,
+          "cy": 5469,
+          "band": [
+            5447,
+            5491
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 4,
+          "cls": "release-agent",
+          "text": "Hand off to an AI ",
+          "w": 189,
+          "h": 19,
+          "cy": 5608,
+          "band": [
+            5586,
+            5630
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 5,
+          "cls": "editorial-link faq-more",
+          "text": "See all 11 questio",
+          "w": 148,
+          "h": 25,
+          "cy": 6348,
+          "band": [
+            6326,
+            6370
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        }
+      ],
+      "overlaps": [],
+      "vw": 360
+    },
+    "detailed": [
+      {
+        "text": "Video & podcast →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "Streaming AI →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "Card studio →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "All releases & not",
+        "h": 24,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "Hand off to an AI ",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "See all 11 questio",
+        "h": 25,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      }
+    ]
+  },
+  "f3_320/": {
+    "static": {
+      "count": 6,
+      "items": [
+        {
+          "i": 0,
+          "cls": "scene-link",
+          "text": "视频与播客 →",
+          "w": 81,
+          "h": 19,
+          "cy": 3173,
+          "band": [
+            3151,
+            3195
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 1,
+          "cls": "scene-link",
+          "text": "流式 AI 伴读 →",
+          "w": 99,
+          "h": 19,
+          "cy": 3411,
+          "band": [
+            3389,
+            3433
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 2,
+          "cls": "scene-link",
+          "text": "卡片工坊 →",
+          "w": 69,
+          "h": 19,
+          "cy": 3650,
+          "band": [
+            3628,
+            3672
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 3,
+          "cls": "release-link",
+          "text": "GitHub 全部版本与更新说明",
+          "w": 173,
+          "h": 24,
+          "cy": 5273,
+          "band": [
+            5251,
+            5295
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 4,
+          "cls": "release-agent",
+          "text": "交给 AI Agent 安装 →",
+          "w": 141,
+          "h": 19,
+          "cy": 5412,
+          "band": [
+            5390,
+            5434
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 5,
+          "cls": "editorial-link faq-more",
+          "text": "查看全部 11 条常见问题",
+          "w": 162,
+          "h": 25,
+          "cy": 6152,
+          "band": [
+            6130,
+            6174
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        }
+      ],
+      "overlaps": [],
+      "vw": 320
+    },
+    "detailed": [
+      {
+        "text": "视频与播客 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "流式 AI 伴读 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "卡片工坊 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "GitHub 全部版本与更新说明",
+        "h": 24,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "交给 AI Agent 安装 →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "查看全部 11 条常见问题",
+        "h": 25,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      }
+    ]
+  },
+  "f3_320/en/": {
+    "static": {
+      "count": 6,
+      "items": [
+        {
+          "i": 0,
+          "cls": "scene-link",
+          "text": "Video & podcast →",
+          "w": 134,
+          "h": 19,
+          "cy": 3342,
+          "band": [
+            3320,
+            3364
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 1,
+          "cls": "scene-link",
+          "text": "Streaming AI →",
+          "w": 111,
+          "h": 19,
+          "cy": 3605,
+          "band": [
+            3583,
+            3627
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 2,
+          "cls": "scene-link",
+          "text": "Card studio →",
+          "w": 103,
+          "h": 19,
+          "cy": 3870,
+          "band": [
+            3848,
+            3892
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 3,
+          "cls": "release-link",
+          "text": "All releases & not",
+          "w": 190,
+          "h": 24,
+          "cy": 5586,
+          "band": [
+            5564,
+            5608
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 4,
+          "cls": "release-agent",
+          "text": "Hand off to an AI ",
+          "w": 189,
+          "h": 19,
+          "cy": 5725,
+          "band": [
+            5703,
+            5747
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        },
+        {
+          "i": 5,
+          "cls": "editorial-link faq-more",
+          "text": "See all 11 questio",
+          "w": 148,
+          "h": 25,
+          "cy": 6488,
+          "band": [
+            6466,
+            6510
+          ],
+          "probeTop": "none:x",
+          "probeBottom": "none:x",
+          "probeCenter": "none:x"
+        }
+      ],
+      "overlaps": [],
+      "vw": 320
+    },
+    "detailed": [
+      {
+        "text": "Video & podcast →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "Streaming AI →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "Card studio →",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "All releases & not",
+        "h": 24,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "Hand off to an AI ",
+        "h": 19,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      },
+      {
+        "text": "See all 11 questio",
+        "h": 25,
+        "top": "none:x",
+        "bottom": "none:x",
+        "center": "none:x",
+        "leftEdge": "none:x",
+        "rightEdge": "none:x"
+      }
+    ]
+  }
+}
