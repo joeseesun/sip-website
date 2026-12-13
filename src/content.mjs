@@ -23,9 +23,9 @@ export const RELEASE = {
 };
 
 // 全站唯一的事实数字口径。改数字只改这里。
-// TODO(待用户确认): 精选源数量暂用 1,360+（原稿另有 1,342+），确认后只改这一行。
+// 精选源数量经用户确认为 1,342+，是唯一口径。
 export const FACTS = {
-  sources: '1,360+',
+  sources: '1,342+',
   localAgents: '7',
   cardThemes: '8',
   posterStyles: '48',
@@ -102,10 +102,10 @@ export const COPY = {
         alt: 'Sip 三栏极简桌面阅读工作台：左侧自由折叠与文件夹分组，中间即时双语列表，右侧无干扰全文与流式 AI 助手。',
         caption: '三栏阅读工作台：订阅分组、双语列表、无干扰全文',
         label: 'FIG. 00 — SIP NATIVE MACOS WORKSPACE',
-        meta: `1600 × 997 · v${RELEASE.version} · ${RELEASE.dmgSize}`,
+        meta: `1600 × 998 · v${RELEASE.version} · ${RELEASE.dmgSize}`,
       },
       facts: {
-        title: '不是概念稿，是正在运行的桌面应用。',
+        title: '不是概念稿，\n是正在运行的桌面应用。',
       },
       stats: [
         [FACTS.sources, '内置精选信息源与博客', 'CURATED SOURCES'],
@@ -114,7 +114,7 @@ export const COPY = {
         ['0 条', '个人阅读偏好上传云端', 'CLOUD PROFILING'],
       ],
       pillarsEyebrow: '02 — 能力',
-      pillarsTitle: '阅读、视听、藏书、提炼，一次收口。',
+      pillarsTitle: '阅读、视听、藏书、提炼，\n一次收口。',
       pillarsLead: '不再在 RSS 阅读器、播客软件、电子书工具与聊天窗口之间反复切屏。六个模块围绕「输入 → 理解 → 沉淀 → 复用」闭环。',
       pillars: [
         {
@@ -167,7 +167,7 @@ export const COPY = {
         },
       ],
       showcaseEyebrow: '03 — 界面',
-      showcaseTitle: '每一帧都是正在运行的界面。',
+      showcaseTitle: '每一帧都是\n正在运行的界面。',
       showcaseLead: '基于 Rust 原生内核与极简排印美学构建，支持可调字体行高、全键盘快捷键与按需开启的 AI 自动加工。',
       showcases: [
         {
@@ -192,7 +192,7 @@ export const COPY = {
           img: '/img/local-agents.webp',
           alt: 'Sip 细品自动识别 7 款本机 AI Agent 设置界面',
           w: 940,
-          h: 548,
+          h: 558,
           fig: { label: 'FIG. 02 — LOCAL CLI AGENTS', caption: '免 API Key' },
           ticks: [`自动检测本机已登录 ${FACTS.localAgents} 款 CLI`, '工具执行权限全程关闭', '随时切换本机 Agent 或云端模型'],
         },
@@ -293,7 +293,7 @@ export const COPY = {
       },
       faqPreview: {
         eyebrow: '07 — 常见问题',
-        title: '先问清楚，再决定下载。',
+        title: '先问清楚，\n再决定下载。',
         ids: ['free', 'platform', 'ai-setup', 'privacy', 'gatekeeper'],
         more: '查看全部 {count} 条常见问题',
       },
@@ -305,7 +305,7 @@ export const COPY = {
       title: '全部功能 — Sip 细品',
       description: 'Sip（细品）的六大模块：RSS 与全网精选、视频播客双语精读、本地书架与微信读书、本机 AI Agent、知识卡片工坊、为你推荐与随机漫步。',
       eyebrow: 'FEATURE ARCHITECTURE · 06 MODULES',
-      h1: '为深度信息学习而造的六个原生模块。',
+      h1: '为深度信息学习\n而造的六个原生模块。',
       lead: '所有能力围绕「输入 → 理解 → 沉淀 → 复用」闭环设计，渐进披露，默认安静，需要时一键呼出。',
       sections: [
         {
@@ -324,7 +324,7 @@ export const COPY = {
           img: '/img/workspace.webp',
           alt: 'Sip 三栏 RSS 与精选文章阅读界面',
           w: 1600,
-          h: 997,
+          h: 998,
           fig: { label: 'FIG. 01 — RSS WORKSPACE', caption: '订阅分组 / 双语列表 / 无干扰全文' },
           faqRefs: ['platform'],
         },
@@ -372,7 +372,7 @@ export const COPY = {
           img: '/img/local-agents.webp',
           alt: 'Sip 本机 AI Agent 列表与状态检测',
           w: 940,
-          h: 548,
+          h: 558,
           fig: { label: 'FIG. 02 — LOCAL AGENTS', caption: '7 款 CLI · 纯文本推理 · 工具权限关闭' },
           faqRefs: ['ai-setup', 'auto-gen'],
         },
@@ -669,10 +669,10 @@ export const COPY = {
         alt: 'Sip three-pane native desktop reading studio with a collapsible folder sidebar, bilingual feed list, and distraction-free reading with a streaming AI companion.',
         caption: 'Three-pane reading desk: folders, bilingual list, quiet full text',
         label: 'FIG. 00 — SIP NATIVE MACOS WORKSPACE',
-        meta: `1600 × 997 · v${RELEASE.version} · ${RELEASE.dmgSize}`,
+        meta: `1600 × 998 · v${RELEASE.version} · ${RELEASE.dmgSize}`,
       },
       facts: {
-        title: 'Not a concept deck. A running desktop app.',
+        title: 'Not a concept deck.\nA running desktop app.',
       },
       stats: [
         [FACTS.sources, 'Curated RSS & newsletter sources', 'CURATED SOURCES'],
@@ -681,7 +681,7 @@ export const COPY = {
         ['0 Bytes', 'Reading profile sent to any cloud', 'CLOUD PROFILING'],
       ],
       pillarsEyebrow: '02 — CAPABILITIES',
-      pillarsTitle: 'Read, watch, collect, distill — in one calm desk.',
+      pillarsTitle: 'Read, watch, collect, distill —\nin one calm desk.',
       pillarsLead: 'Stop bouncing between feed readers, podcast apps, ebook tools, and AI chat tabs. Six modules follow one loop: intake, comprehension, synthesis, and retention.',
       pillars: [
         {
@@ -734,7 +734,7 @@ export const COPY = {
         },
       ],
       showcaseEyebrow: '03 — INTERFACE',
-      showcaseTitle: 'Built native. Captured straight from Sip.',
+      showcaseTitle: 'Built native.\nCaptured straight from Sip.',
       showcaseLead: 'Powered by a Rust core and disciplined editorial typography, with full keyboard control and granular automation toggles.',
       showcases: [
         {
@@ -759,7 +759,7 @@ export const COPY = {
           img: '/img/local-agents.webp',
           alt: 'Sip settings displaying 7 detected local AI CLI agents',
           w: 940,
-          h: 548,
+          h: 558,
           fig: { label: 'FIG. 02 — LOCAL CLI AGENTS', caption: 'Zero API keys' },
           ticks: [`Detects ${FACTS.localAgents} signed-in CLIs`, 'Tool execution stays off', 'Switch local agents or cloud models'],
         },
@@ -860,7 +860,7 @@ export const COPY = {
       },
       faqPreview: {
         eyebrow: '07 — FAQ',
-        title: 'Ask first. Then download.',
+        title: 'Ask first.\nThen download.',
         ids: ['free', 'platform', 'ai-setup', 'privacy', 'gatekeeper'],
         more: 'See all {count} questions',
       },
@@ -872,7 +872,7 @@ export const COPY = {
       title: 'Features — Sip',
       description: 'The six native modules in Sip: RSS & curated feeds, bilingual video and podcast study, local books and WeRead, local AI agents, knowledge card studio, For You and Random Walk.',
       eyebrow: 'FEATURE ARCHITECTURE · 06 MODULES',
-      h1: 'Six native modules built for deep learning.',
+      h1: 'Six native modules\nbuilt for deep learning.',
       lead: 'Designed around one complete loop — intake, comprehension, synthesis, and retention — with progressive disclosure and keyboard speed.',
       sections: [
         {
@@ -891,7 +891,7 @@ export const COPY = {
           img: '/img/workspace.webp',
           alt: 'Sip three-pane RSS and article workspace',
           w: 1600,
-          h: 997,
+          h: 998,
           fig: { label: 'FIG. 01 — RSS WORKSPACE', caption: 'Folders / bilingual list / quiet full text' },
           faqRefs: ['platform'],
         },
@@ -939,7 +939,7 @@ export const COPY = {
           img: '/img/local-agents.webp',
           alt: 'Sip local AI CLI agent detection panel',
           w: 940,
-          h: 548,
+          h: 558,
           fig: { label: 'FIG. 02 — LOCAL AGENTS', caption: '7 CLIs · text-only · tools disabled' },
           faqRefs: ['ai-setup', 'auto-gen'],
         },

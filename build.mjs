@@ -68,6 +68,9 @@ function writeOut(rel, content) {
   writeFileSync(full, content, 'utf8');
 }
 
+// Content strings use "\n" to mark an editorial line break in display headings.
+const lines = (s) => esc(s).replace(/\n/g, '<br>');
+
 function factsValue(value) {
   const m = String(value).match(/^([\d,]+)(.*)$/);
   if (!m) return esc(value);
@@ -406,7 +409,7 @@ function renderHome(lang) {
   <section class="section wrap" id="facts">
     <div class="rail">
       <p class="rail-k">01 — ${lang === 'zh' ? '事实' : 'FACTS'}</p>
-      <h2>${esc(h.facts.title)}</h2>
+      <h2>${lines(h.facts.title)}</h2>
     </div>
     <div class="facts">
       ${h.stats
@@ -426,7 +429,7 @@ function renderHome(lang) {
   <section class="section wrap" id="modules">
     <div class="rail rail-sticky">
       <p class="rail-k">02 — ${lang === 'zh' ? '能力' : 'CAPABILITIES'}</p>
-      <h2>${esc(h.pillarsTitle)}</h2>
+      <h2>${lines(h.pillarsTitle)}</h2>
       <p class="rail-p">${esc(h.pillarsLead)}</p>
     </div>
     <div class="modules">
@@ -463,7 +466,7 @@ function renderHome(lang) {
   <section class="section wrap" id="evidence">
     <div class="rail">
       <p class="rail-k">${esc(h.showcaseEyebrow)}</p>
-      <h2>${esc(h.showcaseTitle)}</h2>
+      <h2>${lines(h.showcaseTitle)}</h2>
       <p class="rail-p">${esc(h.showcaseLead)}</p>
     </div>
     <div class="evidence">
@@ -511,7 +514,7 @@ function renderHome(lang) {
   <section class="section wrap" id="scenarios">
     <div class="rail">
       <p class="rail-k">04 — ${lang === 'zh' ? '场景' : 'DAY'}</p>
-      <h2>${esc(h.scenesTitle)}</h2>
+      <h2>${lines(h.scenesTitle)}</h2>
     </div>
     <div>
       <div class="scenes">
@@ -549,7 +552,7 @@ function renderHome(lang) {
   <section class="section wrap" id="release">
     <div class="rail">
       <p class="rail-k">${esc(h.release.eyebrow)}</p>
-      <h2>${esc(h.release.title)}</h2>
+      <h2>${lines(h.release.title)}</h2>
       <p class="rail-p">${esc(h.release.lead)}</p>
     </div>
     <div class="release">
@@ -585,7 +588,7 @@ function renderHome(lang) {
   <section class="section wrap" id="faq-preview">
     <div class="rail rail-sticky">
       <p class="rail-k">${esc(h.faqPreview.eyebrow)}</p>
-      <h2>${esc(h.faqPreview.title)}</h2>
+      <h2>${lines(h.faqPreview.title)}</h2>
       <p class="rail-p">${esc(q.lead)}</p>
       <a class="btn btn-outline btn-sm" href="${esc(LINKS.issues)}" target="_blank" rel="noopener noreferrer">${esc(q.askBtn)} ${icon('arrow_up_right')}</a>
     </div>
@@ -625,7 +628,7 @@ function renderFeatures(lang) {
   <section class="subhero wrap">
     ${renderCrumb(lang, 'features')}
     <p class="kicker">${esc(f.eyebrow)}</p>
-    <h1>${esc(f.h1)}</h1>
+    <h1>${lines(f.h1)}</h1>
     <p class="lead">${esc(f.lead)}</p>
     <div class="subhero-actions">
       <a class="btn btn-ink" href="${routePath(lang, 'download')}">${icon('download')}<span>${esc(h.primaryCta)}</span></a>
