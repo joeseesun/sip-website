@@ -150,6 +150,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  flex: 0 0 auto;
   font-weight: 700;
   font-size: 17px;
   letter-spacing: -0.01em;
@@ -162,6 +163,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 400;
   font-size: 13.5px;
   letter-spacing: 0.08em;
+  white-space: nowrap;
   color: var(--ink-muted);
 }
 
@@ -907,7 +909,7 @@ kbd {
 .faq-index a .n { flex: 0 0 auto; width: 30px; font: 10px/1 var(--font-mono); color: var(--ink-muted); }
 
 .faq-list { border-top: 1px solid var(--ink); }
-.faq-list details { border-bottom: 1px solid var(--rule); scroll-margin-top: 96px; }
+.faq-list details { border-bottom: 1px solid var(--rule); }
 .faq-list summary {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) 18px;
@@ -1125,8 +1127,12 @@ dialog.sip-modal::backdrop { background: rgba(17, 17, 15, 0.52); backdrop-filter
   .nav-bar { gap: 12px; }
 }
 
+@media (max-width: 340px) {
+  .brand-zh { display: none; }
+}
+
 @media (max-width: 720px) {
-  html { scroll-padding-top: 66px; }
+  html { scroll-padding-top: 78px; }
   .wrap { width: calc(100vw - 36px); }
   .nav-bar { height: 62px; }
   .brand-link { min-height: var(--tap-min); }
@@ -1134,6 +1140,22 @@ dialog.sip-modal::backdrop { background: rgba(17, 17, 15, 0.52); backdrop-filter
   .nav-right .btn-sm { height: var(--tap-min); }
   .mobile-drawer-actions .btn { height: var(--tap-min); }
   .footer-col a { min-height: var(--tap-min); }
+  .scene-link,
+  .release-link,
+  .release-agent,
+  .editorial-link { position: relative; }
+  .scene-link::after,
+  .release-link::after,
+  .release-agent::after,
+  .editorial-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: var(--tap-min);
+    transform: translateY(-50%);
+  }
   .brand-link { font-size: 15.5px; }
   .brand-link img { width: 24px; height: 24px; }
   .hero { padding: 34px 0 56px; }
@@ -1203,7 +1225,16 @@ dialog.sip-modal::backdrop { background: rgba(17, 17, 15, 0.52); backdrop-filter
   .dl-section > .copy-scope { order: -1; }
   .dl-panel { padding: 20px; }
   .dl-panel h3 { font-size: 20px; }
-  .dl-actions .btn { flex: 1 1 100%; }
+  .dl-actions .btn {
+    flex: 1 1 100%;
+    min-width: 0;
+    height: auto;
+    min-height: var(--tap-min);
+    padding: 10px 14px;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .copy-btn { min-height: var(--tap-min); }
   .sha-row .sha-code { flex: 1 1 100%; font-size: 11.5px; }
   .steps li { grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 16px 0; font-size: 13px; }

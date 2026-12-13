@@ -119,7 +119,7 @@ function softwareApplicationLd() {
     applicationCategory: 'EducationApplication',
     operatingSystem: RELEASE.minMacOS,
     softwareVersion: RELEASE.version,
-    downloadUrl: RELEASE.dmgVersionedUrl,
+    downloadUrl: RELEASE.dmgLatestUrl,
     fileSize: RELEASE.dmgSize,
     datePublished: RELEASE.date,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
