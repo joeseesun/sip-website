@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: src/content.mjs 与 public 品牌资源。
- * [OUTPUT]: 生成双语页面与图标清单。图标按内容更新缓存。
- * [POS]: 官网静态资源构建。
+ * [OUTPUT]: 生成八个双语页面、404 与图标清单。图标按内容更新缓存。
+ * [POS]: 官网静态资源构建（纸本 The Paper Edition）。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
-// Zero-dependency static site builder for Sip (细品) — Paloma Index Editorial Edition
+// Zero-dependency static site builder for Sip (细品) — The Paper Edition
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -48,7 +48,7 @@ const esc = (s) =>
 
 function icon(name, cls = '') {
   const body = ICONS[name] || '';
-  return `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  return `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 }
 
 function routePath(lang, page) {
@@ -57,28 +57,105 @@ function routePath(lang, page) {
   return `${prefix}/${page}/`;
 }
 
+function pageLabel(lang, page) {
+  const found = COPY[lang].nav.find(([, target]) => target === page);
+  return found ? found[0] : '';
+}
+
 function writeOut(rel, content) {
   const full = join(DIST, rel);
   mkdirSync(dirname(full), { recursive: true });
   writeFileSync(full, content, 'utf8');
 }
 
+// Content strings use "\n" to mark an editorial line break in display headings.
+const lines = (s) => esc(s).replace(/\n/g, '<br>');
+
+function factsValue(value) {
+  const m = String(value).match(/^([\d,]+)(.*)$/);
+  if (!m) return esc(value);
+  return `${esc(m[1])}${m[2].trim() ? `<span>${esc(m[2])}</span>` : '<span>+</span>'}`;
+}
+
+function renderFigcap(fig, extra = '') {
+  return `<figcaption class="figcap"><span class="figcap-a">${esc(fig.label)}</span>${
+    extra ? `<span class="figcap-desc">${esc(extra)}</span>` : ''
+  }<span class="figcap-b">${esc(fig.caption)}</span></figcaption>`;
+}
+
+function renderCrumb(lang, page) {
+  if (page === 'home') return '';
+  const c = COPY[lang];
+  return `<p class="crumb"><a href="${routePath(lang, 'home')}">${esc(pageLabel(lang, 'home'))}</a> / ${esc(pageLabel(lang, page))}</p>`;
+}
+
+function breadcrumbLd(lang, page) {
+  if (page === 'home') return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: pageLabel(lang, 'home'),
+        item: `${ORIGIN}${routePath(lang, 'home')}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: pageLabel(lang, page),
+        item: `${ORIGIN}${routePath(lang, page)}`,
+      },
+    ],
+  };
+}
+
+function softwareApplicationLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Sip (细品)',
+    applicationCategory: 'EducationApplication',
+    operatingSystem: RELEASE.minMacOS,
+    softwareVersion: RELEASE.version,
+    downloadUrl: RELEASE.dmgVersionedUrl,
+    fileSize: RELEASE.dmgSize,
+    datePublished: RELEASE.date,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    author: { '@type': 'Person', name: 'Joe (向阳乔木)', url: LINKS.blog },
+    sameAs: LINKS.repo,
+    screenshot: `${ORIGIN}${assetUrl('/img/workspace.webp')}`,
+  };
+}
+
+function copyButton({ target, label, copied, ok, fail, track, busy = '', cls = 'btn btn-outline btn-sm copy-btn' }) {
+  return `<button type="button" class="${cls}" data-copy-target="${esc(target)}" data-copy-idle="${esc(label)}" data-copied-label="${esc(copied)}" data-copy-busy="${esc(busy)}" data-copy-ok="${esc(ok)}" data-copy-fail="${esc(fail)}" data-track="${esc(track)}">
+    ${icon('copy')}<span data-copy-label>${esc(label)}</span>
+  </button>`;
+}
+
 function renderAgentBlock(lang, suffix = '') {
-  const h = COPY[lang].home;
+  const c = COPY[lang];
+  const h = c.home;
+  const d = c.download;
   const preId = `agent-prompt-${lang}${suffix}`;
   return `
-  <div class="agent-card">
-    <div class="agent-card-head">
-      <span class="agent-card-title">${icon('terminal')} ${lang === 'zh' ? '交给 Agent · 一键复制给 AI 代理执行' : 'HAND OFF TO AGENT · COPY FOR YOUR AI CLI'}</span>
-      <button type="button" class="btn btn-ink btn-sm" data-copy="${preId}" data-copy-target="${preId}" data-copied-label="${esc(h.agentCopied)}" data-track="copy-agent-prompt">
-        ${icon('copy')} <span data-copy-label>${esc(h.agentCopy)}</span>
-      </button>
+  <div class="agent-copy">
+    <p class="rail-k">${esc(h.agentEyebrow)}</p>
+    <h2>${esc(h.agentTitle)}</h2>
+    <p>${esc(h.agentLead)}</p>
+    <a class="btn btn-outline btn-sm" href="${esc(LINKS.llms)}" target="_blank" rel="noopener noreferrer">${esc(h.agentLlmsLabel)} ${icon('arrow_up_right')}</a>
+  </div>
+  <div class="copy-scope">
+    <div class="prompt-wrap">
+      <div class="prompt-bar">
+        <span>AGENT PROMPT · SIP V${RELEASE.version}</span>
+        ${copyButton({ target: preId, label: h.agentCopy, copied: h.agentCopied, busy: d.copyBusy, ok: d.copyAgentOk, fail: d.copyAgentFail, track: 'copy-agent-prompt' })}
+      </div>
+      <pre class="prompt" id="${esc(preId)}" tabindex="0">${esc(h.agentPrompt)}</pre>
     </div>
-    <pre class="agent-pre" id="${preId}">${esc(h.agentPrompt)}</pre>
-    <div class="agent-card-foot">
-      <span>${lang === 'zh' ? '不含 sudo，不关闭 Gatekeeper，全程 SHA-256 校验。' : 'No sudo, no Gatekeeper bypass, full SHA-256 verification.'}</span>
-      <a class="editorial-link" href="/llms.txt">${esc(h.agentLlmsLabel)} ${icon('arrow_up_right')}</a>
-    </div>
+    <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
   </div>`;
 }
 
@@ -123,6 +200,7 @@ function renderModals(c) {
 function renderLayout({ lang, page, title, description, body, jsonLd }) {
   const c = COPY[lang];
   const otherLang = lang === 'zh' ? 'en' : 'zh';
+  const otherTagline = COPY[otherLang].footer.tagline;
   const currentUrl = `${ORIGIN}${routePath(lang, page)}`;
   const zhUrl = `${ORIGIN}${routePath('zh', page)}`;
   const enUrl = `${ORIGIN}${routePath('en', page)}`;
@@ -130,15 +208,15 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
 
   const navItems = c.nav
     .map(([label, target]) => {
-      const active = page === target ? ' is-active' : '';
-      return `<a class="nav-item${active}" href="${routePath(lang, target)}">${esc(label)}</a>`;
+      const active = page === target ? ' aria-current="page"' : '';
+      return `<a class="nav-item${page === target ? ' is-active' : ''}" href="${routePath(lang, target)}"${active}>${esc(label)}</a>`;
     })
-    .join('<span class="nav-sep" aria-hidden="true">—</span>');
+    .join('');
 
   const mobileNav = c.nav
     .map(([label, target]) => {
-      const active = page === target ? ' is-active' : '';
-      return `<a class="nav-item${active}" href="${routePath(lang, target)}">${esc(label)}</a>`;
+      const active = page === target ? ' aria-current="page"' : '';
+      return `<a class="nav-item${page === target ? ' is-active' : ''}" href="${routePath(lang, target)}"${active}>${esc(label)}</a>`;
     })
     .join('');
 
@@ -180,6 +258,9 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   <meta property="og:image" content="${ORIGIN}${assetUrl('/og.png')}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(title)}">
+  <meta property="og:locale" content="${lang === 'zh' ? 'zh_CN' : 'en_US'}">
+  <meta property="og:locale:alternate" content="${lang === 'zh' ? 'en_US' : 'zh_CN'}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@vista8">
   <meta name="twitter:title" content="${esc(title)}">
@@ -192,37 +273,34 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   <link rel="stylesheet" href="/styles.css?v=${CSS_HASH}">${umamiTag}${ldTag}
 </head>
 <body>
+  <a class="skip-link" href="#main">${esc(c.actions.skip)}</a>
   <header class="site-header">
     <div class="wrap nav-bar">
       <a class="brand-link" href="${routePath(lang, 'home')}">
-        <img src="${assetUrl('/brand/mark.png')}" alt="Sip" width="24" height="24">
+        <img src="${assetUrl('/brand/mark.png')}" alt="" width="26" height="26">
         <b>${esc(c.brand)}</b>
         <span class="brand-zh">${esc(c.brandZh)}</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Main">
           ${navItems}
-          <span class="nav-sep" aria-hidden="true">—</span>
-          <button type="button" class="nav-item" data-modal-open="modal-reward">${esc(c.actions.reward)}</button>
-          <span class="nav-sep" aria-hidden="true">—</span>
-          <button type="button" class="nav-item" data-modal-open="modal-follow">${esc(c.actions.follow)}</button>
-          <span class="nav-sep" aria-hidden="true">—</span>
-          <a class="nav-item" href="${esc(LINKS.websiteRepo)}" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span class="nav-sep" aria-hidden="true">—</span>
-          <a class="nav-item nav-lang" href="${otherHref}">${esc(c.otherLangLabel)}</a>
+          <a class="nav-lang" href="${otherHref}" hreflang="${otherLang}" title="${esc(c.otherLangFull)} site">${esc(c.otherLangLabel)}</a>
         </nav>
-        <a class="btn btn-ink btn-sm hide-sm" href="${routePath(lang, 'download')}">${icon('download')}<span>${lang === 'zh' ? `下载 v${RELEASE.version}` : `Download v${RELEASE.version}`}</span></a>
-        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="${esc(c.actions.menu)}">
+        <a class="btn btn-hairline btn-sm hide-sm" href="${esc(RELEASE.releaseUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.actions.changelog)}</a>
+        <a class="btn btn-ink btn-sm" href="${routePath(lang, 'download')}">
+          ${icon('download')}<span>${lang === 'zh' ? `下载 v${RELEASE.version}` : `Download v${RELEASE.version}`}</span>
+        </a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="${esc(c.actions.menu)}" data-label-open="${esc(c.actions.menu)}" data-label-close="${esc(c.actions.close)}">
           ${icon('menu')}
         </button>
       </div>
     </div>
     <div id="mobile-drawer" class="mobile-drawer">
       <div class="wrap">
-        <div class="mobile-drawer-list">
+        <nav class="mobile-drawer-list" aria-label="Mobile">
           ${mobileNav}
-          <a class="nav-item nav-lang" href="${otherHref}">${esc(c.otherLangLabel)}</a>
-        </div>
+          <a class="nav-item nav-lang" href="${otherHref}" hreflang="${otherLang}">${esc(c.otherLangFull)} ↗</a>
+        </nav>
         <div class="mobile-drawer-actions">
           <button type="button" class="btn btn-hairline btn-sm" data-modal-open="modal-reward">${esc(c.actions.reward)}</button>
           <button type="button" class="btn btn-hairline btn-sm" data-modal-open="modal-follow">${esc(c.actions.follow)}</button>
@@ -232,21 +310,22 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
     </div>
   </header>
 
-  <main>
+  <main id="main">
     ${body}
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
-        <div>
+        <div class="footer-brand">
           <a class="brand-link" href="${routePath(lang, 'home')}">
-            <img src="${assetUrl('/brand/mark.png')}" alt="Sip" width="24" height="24">
+            <img src="${assetUrl('/brand/mark.png')}" alt="" width="26" height="26">
             <b>${esc(c.brand)}</b>
             <span class="brand-zh">${esc(c.brandZh)}</span>
           </a>
           <p class="footer-tagline">${esc(c.footer.tagline)}</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <p class="footer-tagline-en">${esc(otherTagline)}</p>
+          <div class="footer-actions">
             <button type="button" class="btn btn-hairline btn-sm" data-modal-open="modal-reward">${icon('heart')}<span>${esc(c.actions.reward)}</span></button>
             <button type="button" class="btn btn-hairline btn-sm" data-modal-open="modal-follow">${icon('message_circle')}<span>${esc(c.actions.follow)}</span></button>
           </div>
@@ -265,9 +344,8 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
         </div>
       </div>
       <div class="footer-bottom">
-        <b>Sip · 细品</b>
         <span>${esc(c.footer.colophon)}</span>
-        <span style="font-family:var(--font-mono)">sip.qiaomu.ai · v${RELEASE.version} · 2026</span>
+        <span class="footer-meta">sip.qiaomu.ai · v${RELEASE.version} · 2026</span>
       </div>
     </div>
   </footer>
@@ -280,399 +358,568 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
 function renderHome(lang) {
   const c = COPY[lang];
   const h = c.home;
+  const d = c.download;
+  const q = c.faq;
+  const otherTagline = COPY[lang === 'zh' ? 'en' : 'zh'].footer.tagline;
+  const [showA, showB, showC, showD] = h.showcases;
+  const shortcutById = new Map(c.features.shortcuts.map((s) => [s.id, s]));
+  const faqById = new Map(q.items.map((item, idx) => [item.id, { ...item, n: idx + 1 }]));
 
-  const heroTitleHtml =
-    lang === 'zh'
-      ? '少刷信息流，<br>把好内容细品成知识。'
-      : 'Scroll less.<br>Sip every good idea.';
-
-  const plateOrder = [
-    {
-      num: '01',
-      plate: 'plate-ochre',
-      meta: lang === 'zh' ? '01 / 流式 AI 伴读<br>RSS · 深度对话 · 2026' : '01 / Streaming AI Companion<br>RSS · Deep Study · 2026',
-      heading: lang === 'zh' ? '划线即问，流式深读' : 'Streaming Companion',
-      data: h.showcases[0],
-    },
-    {
-      num: '02',
-      plate: 'plate-rose',
-      meta: lang === 'zh' ? '02 / 本机 AI Agent<br>7 款 CLI · 免 API Key' : '02 / Local AI Agents<br>7 CLIs · Zero API Keys',
-      heading: lang === 'zh' ? '复用本机七款代理' : 'Local CLI Agents',
-      data: h.showcases[1],
-    },
-    {
-      num: '03',
-      plate: 'plate-pine',
-      meta: lang === 'zh' ? '03 / 小红书知识卡片<br>8 套模板 · 4 款开源字体' : '03 / Visual Card Studio<br>8 Themes · 4 CJK Fonts',
-      heading: lang === 'zh' ? '知识卡片出版工坊' : 'Knowledge Card Studio',
-      data: h.showcases[2],
-    },
-    {
-      num: '04',
-      plate: 'plate-ice',
-      meta: lang === 'zh' ? '04 / 纯本地隐私推荐<br>三池轮换 · 零云端上报' : '04 / Private For You<br>On-Device Rust · Zero Cloud',
-      heading: lang === 'zh' ? '纯本地为你推荐' : 'Private For You',
-      data: h.showcases[3],
-    },
-  ];
-
-  const body = `
+  const heroBody = `
   <section class="hero wrap">
-    <div class="hero-head">
-      <div>
-        <p class="hero-eyebrow">${esc(h.eyebrow)}</p>
-        <h1 class="hero-title">${heroTitleHtml}</h1>
+    <p class="kicker">${esc(h.eyebrow)}</p>
+    <div class="hero-grid">
+      <div class="hero-title">
+        <h1>${esc(h.h1Line1)}<br>${esc(h.h1Line2)}</h1>
+        <p class="hero-en">${esc(otherTagline)}</p>
       </div>
-      <div>
+      <div class="hero-aside">
         <p class="hero-lead">${esc(h.lead)}</p>
-        <div class="hero-actions">
+        <div class="hero-cta">
           <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-hero">
             ${icon('download')}<span>${esc(h.primaryCta)}</span>
           </a>
           <a class="btn btn-outline" href="${routePath(lang, 'features')}">${esc(h.secondaryCta)}</a>
         </div>
+        <p class="hero-note">${esc(RELEASE.dmgSize)} · ${esc(RELEASE.minMacOS)} · ${esc(h.metaRow[2][1])}</p>
       </div>
     </div>
 
-    <div class="hero-specbar">
+    <div class="specbar" role="list">
       ${h.metaRow
         .map(
-          ([k, v]) => `
-      <div class="hero-spec-cell">
-        <div class="hero-spec-label">${esc(k)}</div>
-        <div class="hero-spec-val">${esc(v)}</div>
-      </div>`
+          ([k, v]) => `<div class="spec" role="listitem"><span class="spec-k">${esc(k)}</span><span class="spec-v">${esc(v)}</span></div>`
         )
         .join('')}
     </div>
 
-    <div class="hero-stage">
-      <img src="${assetUrl('/img/workspace.webp')}" alt="${esc(h.heroCaption)}" width="1600" height="997" fetchpriority="high">
-      <div class="hero-stage-cap">
-        <span>FIG 00 — SIP NATIVE MACOS WORKSPACE</span>
-        <span>V${RELEASE.version} · ${RELEASE.dmgSize}</span>
+    <figure class="hero-figure">
+      <div class="mat mat-ice">
+        <img src="${assetUrl('/img/workspace.webp')}" alt="${esc(h.heroFigure.alt)}" width="1600" height="997" fetchpriority="high">
       </div>
-    </div>
-  </section>
+      <figcaption class="figcap">
+        <span class="figcap-a">${esc(h.heroFigure.label)}</span>
+        <span class="figcap-desc">${esc(h.heroFigure.caption)}</span>
+        <span class="figcap-b">${esc(h.heroFigure.meta)}</span>
+      </figcaption>
+    </figure>
+  </section>`;
 
-  <section class="section wrap" id="work">
-    ${plateOrder
-      .map(
-        (item) => `
-    <article class="project">
-      <div class="meta project-meta">
-        <div>${item.meta}</div>
-        <p class="project-meta-desc">${esc(item.data.desc)}</p>
-      </div>
-      <div>
-        <h2>${item.heading}</h2>
-        <div class="visual-plate ${item.plate}">
-          <img src="${assetUrl(item.data.img)}" alt="${esc(item.data.alt)}" width="${item.data.w}" height="${item.data.h}" loading="lazy">
-          ${
-            item.data.extraImg
-              ? `<img class="plate-secondary" src="${assetUrl(item.data.extraImg)}" alt="${esc(item.data.extraAlt)}" width="${item.data.extraW}" height="${item.data.extraH}" loading="lazy">`
-              : ''
-          }
+  const factsBody = `
+  <section class="section wrap" id="facts">
+    <div class="rail">
+      <p class="rail-k">01 — ${lang === 'zh' ? '事实' : 'FACTS'}</p>
+      <h2>${lines(h.facts.title)}</h2>
+    </div>
+    <div class="facts">
+      ${h.stats
+        .map(
+          ([value, label, enLabel]) => `
+      <div class="fact">
+        <p class="fact-v">${factsValue(value)}</p>
+        <p class="fact-l">${esc(label)}</p>
+        <p class="fact-en">${esc(enLabel)}</p>
+      </div>`
+        )
+        .join('')}
+    </div>
+  </section>`;
+
+  const modulesBody = `
+  <section class="section wrap" id="modules">
+    <div class="rail rail-sticky">
+      <p class="rail-k">02 — ${lang === 'zh' ? '能力' : 'CAPABILITIES'}</p>
+      <h2>${lines(h.pillarsTitle)}</h2>
+      <p class="rail-p">${esc(h.pillarsLead)}</p>
+    </div>
+    <div class="modules">
+      ${h.pillars
+        .map(
+          (p) => `
+      <article class="module" id="m-${esc(p.icon)}">
+        <span class="m-num">${esc(p.index)}</span>
+        <div class="m-body">
+          <h3>${esc(p.title)} <span class="m-en">${esc(p.nameEn)}</span></h3>
+          <p>${esc(p.text)}</p>
+        </div>
+        <span class="m-tag">${esc(p.stage)}</span>
+      </article>`
+        )
+        .join('')}
+    </div>
+  </section>`;
+
+  const evidenceFigure = (item, matClass = '') => `
+        <figure class="ev-fig">
+          <div class="mat ${matClass}">
+            <img src="${assetUrl(item.img)}" alt="${esc(item.alt)}" width="${item.w}" height="${item.h}" loading="lazy">
+            ${
+              item.extraImg
+                ? `<img class="mat-sub" src="${assetUrl(item.extraImg)}" alt="${esc(item.extraAlt)}" width="${item.extraW}" height="${item.extraH}" loading="lazy">`
+                : ''
+            }
+          </div>
+          ${renderFigcap(item.fig)}
+        </figure>`;
+
+  const evidenceBody = `
+  <section class="section wrap" id="evidence">
+    <div class="rail">
+      <p class="rail-k">${esc(h.showcaseEyebrow)}</p>
+      <h2>${lines(h.showcaseTitle)}</h2>
+      <p class="rail-p">${esc(h.showcaseLead)}</p>
+    </div>
+    <div class="evidence">
+      <div class="ev-lead">
+        ${evidenceFigure(showA, 'mat-ice')}
+        <div class="ev-copy">
+          <p class="meta">${esc(showA.index)} / ${esc(showA.tab)}</p>
+          <h3>${esc(showA.title)}</h3>
+          <p>${esc(showA.desc)}</p>
+          <ul class="ticks">${showA.ticks.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
         </div>
       </div>
-    </article>`
-      )
-      .join('')}
-  </section>
 
-  <section class="section wrap">
-    <div class="asymmetric">
-      <div class="meta">
-        <strong>${lang === 'zh' ? '06 / 模块目录' : '06 / Architecture'}</strong>
-        ${esc(h.pillarsTitle)}
-      </div>
-      <div>
-        <div class="index-table">
-          ${h.pillars
-            .map(
-              (p) => `
-          <div class="index-row">
-            <span class="index-num">${esc(p.index)}</span>
-            <span class="index-title">${esc(p.title)}</span>
-            <p class="index-text">${esc(p.text)}</p>
-          </div>`
-            )
-            .join('')}
-        </div>
-        <div class="metrics-row">
-          ${h.stats
-            .map(
-              ([num, label]) => `
-          <div>
-            <div class="metric-val">${esc(num)}</div>
-            <div class="metric-label">${esc(label)}</div>
-          </div>`
-            )
-            .join('')}
+      <div class="ev-pair">
+        ${evidenceFigure(showB)}
+        <div class="ev-copy">
+          <p class="meta">${esc(showB.index)} / ${esc(showB.tab)}</p>
+          <h3>${esc(showB.title)}</h3>
+          <p>${esc(showB.desc)}</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section wrap about-grid" id="about">
-    <span class="meta"><strong>${lang === 'zh' ? 'About / 理念' : 'About / Ethos'}</strong>Sip · 细品</span>
-    <div>
-      <p class="about-statement">${esc(h.quoteText)}</p>
-      <p class="about-sub">${esc(h.closingText)}</p>
-      <div class="hero-actions" style="margin-top:32px">
-        <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-about">
-          ${icon('download')}<span>${esc(h.primaryCta)}</span>
-        </a>
-        <a class="btn btn-outline" href="${routePath(lang, 'faq')}">${lang === 'zh' ? '阅读常见问题' : 'Read FAQ'}</a>
+      <div class="ev-pair ev-pair-rev">
+        <div class="ev-copy">
+          <p class="meta">${esc(showC.index)} / ${esc(showC.tab)}</p>
+          <h3>${esc(showC.title)}</h3>
+          <p>${esc(showC.desc)}</p>
+        </div>
+        ${evidenceFigure(showC, 'mat-paper')}
       </div>
-    </div>
-  </section>
 
-  <section class="section wrap" id="agent-handoff">
-    <div class="asymmetric">
-      <div class="meta">
-        <strong>${lang === 'zh' ? 'Agent / 自动安装' : 'Agent / Handoff'}</strong>
-        ${esc(h.agentTitle)}
-        <p class="project-meta-desc">${esc(h.agentLead)}</p>
-      </div>
-      <div>
-        ${renderAgentBlock(lang, '-home')}
+      <div class="ev-wide">
+        ${evidenceFigure(showD, 'mat-ice')}
       </div>
     </div>
   </section>`;
 
+  const kbdLine = h.kbdIds
+    .map((id) => shortcutById.get(id))
+    .filter(Boolean)
+    .map((s) => `${esc(s.keys)} ${esc(s.desc)}`)
+    .join(' · ');
+
+  const scenesBody = `
+  <section class="section wrap" id="scenarios">
+    <div class="rail">
+      <p class="rail-k">04 — ${lang === 'zh' ? '场景' : 'DAY'}</p>
+      <h2>${lines(h.scenesTitle)}</h2>
+    </div>
+    <div>
+      <div class="scenes">
+        ${h.scenes
+          .map(
+            (s) => `
+        <article class="scene">
+          <p class="scene-time">${esc(s.time)} <span>${esc(s.label)}</span></p>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.text)}</p>
+          <a class="scene-link" href="${routePath(lang, s.page)}#${esc(s.anchor)}">${esc(s.linkLabel)} →</a>
+        </article>`
+          )
+          .join('')}
+      </div>
+      <p class="kbd-line">${kbdLine}</p>
+    </div>
+  </section>`;
+
+  const ethosBody = `
+  <section class="ethos" id="ethos">
+    <div class="wrap ethos-inner">
+      <p class="rail-k">05 — ${lang === 'zh' ? '理念' : 'ETHOS'}</p>
+      <blockquote>${esc(h.quoteText)}</blockquote>
+      <p class="ethos-en">${esc(otherTagline)}</p>
+      <p class="ethos-src">${esc(h.quoteAuthor)}</p>
+      <div class="ethos-cta">
+        <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-about">${icon('download')}<span>${esc(h.primaryCta)}</span></a>
+        <a class="btn btn-outline" href="${routePath(lang, 'download')}">${esc(h.ethosCtaSecondary)}</a>
+      </div>
+    </div>
+  </section>`;
+
+  const releaseBody = `
+  <section class="section wrap" id="release">
+    <div class="rail">
+      <p class="rail-k">${esc(h.release.eyebrow)}</p>
+      <h2>${lines(h.release.title)}</h2>
+      <p class="rail-p">${esc(h.release.lead)}</p>
+    </div>
+    <div class="release">
+      <dl class="release-list">
+        <div><dt>${esc(h.release.labels.version)}</dt><dd>${lang === 'zh' ? `v${RELEASE.version}（build ${RELEASE.build}）` : `v${RELEASE.version} (build ${RELEASE.build})`} · ${esc(RELEASE.date)}</dd></div>
+        <div><dt>${esc(h.release.labels.package)}</dt><dd>${esc(RELEASE.dmgFilename)} · ${esc(RELEASE.dmgSize)}</dd></div>
+        <div><dt>${esc(h.release.labels.platform)}</dt><dd>${esc(RELEASE.minMacOS)}</dd></div>
+        <div><dt>${esc(h.release.labels.signing)}</dt><dd>${esc(h.release.signingValue)}</dd></div>
+        <div>
+          <dt>${esc(h.release.labels.sha)}</dt>
+          <dd class="release-sha">
+            <code class="sha-code" id="home-sha-${lang}">${esc(RELEASE.dmgSha256)}</code>
+            ${copyButton({ target: `home-sha-${lang}`, label: d.copySha, copied: d.copied, busy: d.copyBusy, ok: d.copyShaOk, fail: d.copyShaFail, track: 'copy-sha256', cls: 'btn btn-hairline btn-sm copy-btn' })}
+          </dd>
+        </div>
+        <div><dt>${esc(h.release.labels.install)}</dt><dd>${esc(h.release.installSummary)}</dd></div>
+      </dl>
+      <div class="copy-scope">
+        <aside class="release-dl">
+          <p class="meta">${esc(h.release.panelEyebrow)}</p>
+          <p class="release-title">${esc(d.cardTitle)}</p>
+          <a class="btn btn-ink btn-block" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-release">${icon('download')}<span>${esc(d.primaryAction)}</span></a>
+          <a class="release-link" href="${esc(RELEASE.releasesUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.release.panelLink)} ${icon('arrow_up_right')}</a>
+          <p class="release-fine">${esc(d.verifyCmdLabel)}<code>${esc(d.verifyCmd)}</code></p>
+          <a class="release-agent" href="${routePath(lang, 'download')}#agent">${esc(h.release.agentLink)} →</a>
+        </aside>
+        <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </section>`;
+
+  const faqPreviewBody = `
+  <section class="section wrap" id="faq-preview">
+    <div class="rail rail-sticky">
+      <p class="rail-k">${esc(h.faqPreview.eyebrow)}</p>
+      <h2>${lines(h.faqPreview.title)}</h2>
+      <p class="rail-p">${esc(q.lead)}</p>
+      <a class="btn btn-outline btn-sm" href="${esc(LINKS.issues)}" target="_blank" rel="noopener noreferrer">${esc(q.askBtn)} ${icon('arrow_up_right')}</a>
+    </div>
+    <div>
+      <ul class="faq-preview">
+        ${h.faqPreview.ids
+          .map((id) => {
+            const item = faqById.get(id);
+            if (!item) return '';
+            return `<li><a href="${routePath(lang, 'faq')}#${esc(item.id)}"><span class="faq-n">${String(item.n).padStart(2, '0')}</span><span>${esc(item.q)}</span><span class="faq-go" aria-hidden="true">→</span></a></li>`;
+          })
+          .join('')}
+      </ul>
+      <a class="editorial-link faq-more" href="${routePath(lang, 'faq')}">${esc(h.faqPreview.more.replace('{count}', String(q.items.length)))} ${icon('arrow_up_right')}</a>
+    </div>
+  </section>`;
+
+  const body = heroBody + factsBody + modulesBody + evidenceBody + scenesBody + ethosBody + releaseBody + faqPreviewBody;
+
   const jsonLd = [
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sip (细品)', url: ORIGIN },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      name: 'Sip (细品)',
-      applicationCategory: 'EducationApplication',
-      operatingSystem: 'macOS 14+ (Apple Silicon)',
-      softwareVersion: RELEASE.version,
-      downloadUrl: RELEASE.dmgLatestUrl,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      author: { '@type': 'Person', name: 'Joe (向阳乔木)', url: LINKS.blog },
-    },
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sip (细品)', url: ORIGIN, inLanguage: c.lang },
+    softwareApplicationLd(),
   ];
 
   return renderLayout({ lang, page: 'home', title: h.title, description: h.description, body, jsonLd });
 }
 
 function renderFeatures(lang) {
-  const f = COPY[lang].features;
-  const h = COPY[lang].home;
-  const plates = ['plate-ice', 'plate-ochre', 'plate-pine', 'plate-rose', 'plate-ochre', 'plate-ice'];
+  const c = COPY[lang];
+  const f = c.features;
+  const h = c.home;
+  const q = c.faq;
+  const faqById = new Map(q.items.map((item, idx) => [item.id, { ...item, n: idx + 1 }]));
+  const otherTagline = COPY[lang === 'zh' ? 'en' : 'zh'].footer.tagline;
 
   const body = `
-  <section class="sub-hero wrap">
-    <div class="meta">${esc(f.eyebrow)}</div>
-    <h1>${esc(f.h1)}</h1>
-    <p>${esc(f.lead)}</p>
+  <section class="subhero wrap">
+    ${renderCrumb(lang, 'features')}
+    <p class="kicker">${esc(f.eyebrow)}</p>
+    <h1>${lines(f.h1)}</h1>
+    <p class="lead">${esc(f.lead)}</p>
+    <div class="subhero-actions">
+      <a class="btn btn-ink" href="${routePath(lang, 'download')}">${icon('download')}<span>${esc(h.primaryCta)}</span></a>
+      <a class="btn btn-outline" href="${routePath(lang, 'faq')}">${esc(f.closingSecondaryCta)}</a>
+    </div>
   </section>
 
-  <section class="section wrap">
-    ${f.sections
-      .map(
-        (s, idx) => `
-    <article class="project" id="${esc(s.id)}">
-      <div class="meta project-meta">
-        <strong>${esc(s.index)} / ${esc(s.id.toUpperCase())}</strong>
-        ${esc(s.subtitle)}
-      </div>
-      <div>
-        <h2>${esc(s.title)}</h2>
-        <ul class="detail-list">
-          ${s.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}
-        </ul>
-        ${
-          s.img
-            ? `<div class="visual-plate ${plates[idx % plates.length]}">
-          <img src="${assetUrl(s.img)}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy">
-        </div>`
-            : ''
-        }
-      </div>
-    </article>`
-      )
-      .join('')}
+  <section class="feature-section wrap">
+    <div class="feature-list">
+      ${f.sections
+        .map(
+          (s) => `
+      <article class="feature" id="${esc(s.id)}">
+        <div class="feature-meta">
+          <span class="idx">${esc(s.index)} / ${esc(s.id.toUpperCase())}</span>
+          <p class="sub">${esc(s.subtitle)}</p>
+        </div>
+        <div class="feature-body">
+          <h2>${esc(s.title)} <span class="m-en">${esc(s.nameEn)}</span></h2>
+          <ul class="ticks">
+            ${s.points.map((pt) => `<li>${esc(pt)}</li>`).join('')}
+          </ul>
+          ${
+            s.img
+              ? `<figure class="feature-plate">
+            <div class="mat${s.id === 'cards' ? ' mat-paper' : ''}">
+              <img src="${assetUrl(s.img)}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy">
+            </div>
+            ${renderFigcap(s.fig)}
+          </figure>`
+              : ''
+          }
+          ${
+            s.faqRefs && s.faqRefs.length
+              ? `<p class="feature-refs">${esc(f.relatedLabel)}：${s.faqRefs
+                  .map((id) => {
+                    const item = faqById.get(id);
+                    return item ? `<a href="${routePath(lang, 'faq')}#${esc(id)}">${esc(item.short)}</a>` : '';
+                  })
+                  .join(' · ')}</p>`
+              : ''
+          }
+        </div>
+      </article>`
+        )
+        .join('')}
+    </div>
   </section>
 
-  <section class="section wrap">
-    <div class="asymmetric">
-      <div class="meta">
-        <strong>KEYBOARD</strong>
-        ${esc(f.shortcutsTitle)}
-        <p class="project-meta-desc">${esc(f.shortcutsLead)}</p>
-      </div>
+  <section class="section wrap" id="keyboard">
+    <div class="rail">
+      <p class="rail-k">KEYBOARD</p>
+      <h2>${esc(f.shortcutsTitle)}</h2>
+      <p class="rail-p">${esc(f.shortcutsLead)}</p>
+    </div>
+    <div>
       <div class="kbd-list">
         ${f.shortcuts
           .map(
-            ([key, desc]) => `
+            (s) => `
         <div class="kbd-row">
-          <span>${esc(desc)}</span>
-          <kbd>${esc(key)}</kbd>
+          <span>${esc(s.desc)}</span>
+          <kbd>${esc(s.keys)}</kbd>
         </div>`
           )
           .join('')}
       </div>
+      <p class="rail-p kbd-note">${esc(f.shortcutsNote)}</p>
     </div>
   </section>
 
-  <section class="section wrap about-grid">
-    <span class="meta"><strong>DOWNLOAD</strong>Sip v${RELEASE.version}</span>
-    <div>
-      <p class="about-statement">${esc(h.closingTitle)}</p>
-      <div class="hero-actions" style="margin-top:28px">
+  <section class="ethos">
+    <div class="wrap ethos-inner">
+      <p class="rail-k">${esc(f.closing.eyebrow)}</p>
+      <blockquote>${esc(f.closing.quote)}</blockquote>
+      <p class="ethos-en">${esc(otherTagline)}</p>
+      <p class="ethos-src">v${RELEASE.version} · ${esc(RELEASE.dmgSize)} · ${esc(RELEASE.minMacOS)}</p>
+      <div class="ethos-cta">
         <a class="btn btn-ink" href="${routePath(lang, 'download')}">${icon('download')}<span>${esc(h.primaryCta)}</span></a>
+        <a class="btn btn-outline" href="${routePath(lang, 'faq')}">${esc(f.closingSecondaryCta)}</a>
       </div>
     </div>
   </section>`;
 
-  return renderLayout({ lang, page: 'features', title: f.title, description: f.description, body });
+  const jsonLd = [breadcrumbLd(lang, 'features')];
+
+  return renderLayout({ lang, page: 'features', title: f.title, description: f.description, body, jsonLd });
 }
 
 function renderDownload(lang) {
-  const d = COPY[lang].download;
-  const h = COPY[lang].home;
+  const c = COPY[lang];
+  const d = c.download;
+  const h = c.home;
+  const q = c.faq;
+  const faqById = new Map(q.items.map((item, idx) => [item.id, { ...item, n: idx + 1 }]));
+
+  const specRows = [
+    [d.spec.labels.version, lang === 'zh' ? `v${RELEASE.version}（build ${RELEASE.build}）· ${RELEASE.date}` : `v${RELEASE.version} (build ${RELEASE.build}) · ${RELEASE.date}`],
+    [d.spec.labels.file, RELEASE.dmgFilename],
+    [d.spec.labels.size, RELEASE.dmgSize],
+    [d.spec.labels.platform, RELEASE.minMacOS],
+    [d.spec.labels.signing, h.release.signingValue],
+  ];
 
   const body = `
-  <section class="sub-hero wrap">
-    <div class="meta">${esc(d.eyebrow)}</div>
+  <section class="subhero wrap">
+    ${renderCrumb(lang, 'download')}
+    <p class="kicker">${esc(d.eyebrow)}</p>
     <h1>${esc(d.h1)}</h1>
-    <p>${esc(d.lead)}</p>
+    <p class="lead">${esc(d.lead)}</p>
   </section>
 
-  <section class="section wrap">
-    <div class="asymmetric">
-      <div class="meta">
-        <strong>RELEASE V${RELEASE.version}</strong>
-        BUILD ${RELEASE.build} · ${RELEASE.date}
-        <p class="project-meta-desc">${esc(d.otaTitle)}</p>
-        <ul class="detail-list" style="margin-top:16px">
-          ${d.otaPoints.map((pt) => `<li style="font-size:13.5px;padding:12px 0">${esc(pt)}</li>`).join('')}
-        </ul>
-      </div>
-      <div class="dl-panel">
-        <h2 style="font-family:var(--font-serif);font-size:28px;margin:0;font-weight:600">${esc(d.cardTitle)}</h2>
-        <div class="dl-tags">
-          ${d.cardBadges.map((b) => `<span class="dl-tag">${esc(b)}</span>`).join('')}
+  <section class="dl-section wrap" aria-labelledby="release-title">
+    <div class="dl-meta">
+      <p class="rail-k">RELEASE V${RELEASE.version}</p>
+      <h2 id="release-title">${esc(d.otaTitle)}</h2>
+      <p>${esc(d.otaLead)}</p>
+      <ul class="ticks">
+        ${d.otaPoints.map((pt) => `<li>${esc(pt)}</li>`).join('')}
+      </ul>
+      <p class="dl-note">${esc(d.otaNote)}</p>
+
+      <p class="rail-k spec-kicker">${esc(d.spec.title)}</p>
+      <dl class="release-list dl-spec">
+        ${specRows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+        <div>
+          <dt>${esc(d.spec.labels.sha)}</dt>
+          <dd class="release-sha"><code class="sha-code">${esc(RELEASE.dmgSha256)}</code></dd>
         </div>
-        <div class="hero-actions">
+      </dl>
+    </div>
+
+    <div class="copy-scope">
+      <div class="dl-panel">
+        <h3>${esc(d.cardTitle)}</h3>
+        <div class="dl-badges">
+          ${d.cardBadges.map((b) => `<span class="dl-badge">${esc(b)}</span>`).join('')}
+        </div>
+        <div class="dl-actions">
           <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-page">
             ${icon('download')}<span>${esc(d.primaryAction)}</span>
           </a>
           <a class="btn btn-outline" href="${esc(RELEASE.releaseUrl)}" target="_blank" rel="noopener noreferrer">
-            <span>${esc(d.allReleases)}</span>${icon('arrow_up_right')}
+            <span>${esc(d.changelogLabel)}</span>${icon('arrow_up_right')}
           </a>
         </div>
 
         <div class="sha-panel">
-          <div class="meta">${esc(d.shaLabel)}</div>
+          <p class="meta">${esc(d.shaLabel)}</p>
           <div class="sha-row">
             <code class="sha-code" id="dmg-sha256">${esc(RELEASE.dmgSha256)}</code>
-            <button type="button" class="btn btn-hairline btn-sm" data-copy="dmg-sha256" data-copy-target="dmg-sha256" data-copied-label="${esc(d.copied)}" data-track="copy-sha256">
-              ${icon('copy')} <span data-copy-label>${esc(d.copySha)}</span>
-            </button>
+            ${copyButton({ target: 'dmg-sha256', label: d.copySha, copied: d.copied, busy: d.copyBusy, ok: d.copyShaOk, fail: d.copyShaFail, track: 'copy-sha256' })}
           </div>
-          <div class="meta" style="margin-top:14px">${esc(d.verifyCmdLabel)}</div>
-          <code class="sha-code">${esc(d.verifyCmd)}</code>
+          <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
+
+          <p class="meta verify-label">${esc(d.verifyCmdLabel)}</p>
+          <div class="verify-cmd"><code>${esc(d.verifyCmd)}</code></div>
         </div>
 
-        <div class="honest-note">
-          <h3>${esc(d.honestNoticeTitle)}</h3>
+        <div class="honest">
+          <h4>${esc(d.honestNoticeTitle)}</h4>
           <p>${esc(d.honestNoticeText)}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section wrap">
-    <div class="asymmetric">
-      <div class="meta">
-        <strong>INSTALLATION</strong>
-        ${esc(d.stepsTitle)}
-      </div>
-      <ol class="step-list">
-        ${d.steps.map((s) => `<li><div>${esc(s)}</div></li>`).join('')}
-      </ol>
+  <section class="section wrap" id="install">
+    <div class="rail">
+      <p class="rail-k">INSTALLATION</p>
+      <h2>${esc(d.stepsTitle)}</h2>
+      <p class="rail-p">${esc(d.stepsLead)}</p>
+    </div>
+    <ol class="steps">
+      ${d.steps.map((s) => `<li>${esc(s)}</li>`).join('')}
+    </ol>
+  </section>
+
+  <section class="section wrap" id="first-run">
+    <div class="rail">
+      <p class="rail-k">FIRST LAUNCH</p>
+      <h2>${esc(d.firstRun.title)}</h2>
+    </div>
+    <div class="notice-stack">
+      ${d.firstRun.points.map((pt) => `<p class="notice notice-info">${esc(pt)}</p>`).join('')}
     </div>
   </section>
 
-  <section class="section wrap" id="agent-handoff">
-    <div class="asymmetric">
-      <div class="meta">
-        <strong>${lang === 'zh' ? 'Agent / 自动安装' : 'Agent / Handoff'}</strong>
-        ${esc(h.agentTitle)}
-        <p class="project-meta-desc">${esc(h.agentLead)}</p>
-      </div>
-      <div>
-        ${renderAgentBlock(lang, '-dl')}
-      </div>
+  <section class="section wrap" id="related">
+    <div class="rail">
+      <p class="rail-k">FAQ</p>
+      <h2>${esc(d.faqRefsTitle)}</h2>
+    </div>
+    <ul class="ref-list">
+      ${d.faqRefs
+        .map((id) => {
+          const item = faqById.get(id);
+          return item ? `<li><a href="${routePath(lang, 'faq')}#${esc(id)}"><span class="faq-n">${String(item.n).padStart(2, '0')}</span><span>${esc(item.q)}</span><span class="faq-go" aria-hidden="true">→</span></a></li>` : '';
+        })
+        .join('')}
+    </ul>
+  </section>
+
+  <section class="agent-section wrap" id="agent">
+    <div class="agent-grid">
+      ${renderAgentBlock(lang, `-${lang}`)}
     </div>
   </section>`;
 
-  return renderLayout({ lang, page: 'download', title: d.title, description: d.description, body });
+  const jsonLd = [breadcrumbLd(lang, 'download'), softwareApplicationLd()];
+
+  return renderLayout({ lang, page: 'download', title: d.title, description: d.description, body, jsonLd });
 }
 
 function renderFaq(lang) {
-  const q = COPY[lang].faq;
+  const c = COPY[lang];
+  const q = c.faq;
+  const h = c.home;
 
   const body = `
-  <section class="sub-hero wrap">
-    <div class="meta">${esc(q.eyebrow)}</div>
+  <section class="subhero wrap">
+    ${renderCrumb(lang, 'faq')}
+    <p class="kicker">${esc(q.eyebrow)}</p>
     <h1>${esc(q.h1)}</h1>
-    <p style="margin-bottom:28px">${esc(q.lead)}</p>
-    <a class="btn btn-outline btn-sm" href="${esc(LINKS.issues)}" target="_blank" rel="noopener noreferrer">
-      ${icon('github')}<span>${esc(q.askBtn)}</span>${icon('arrow_up_right')}
-    </a>
+    <p class="lead">${esc(q.lead)}</p>
+    <div class="subhero-actions">
+      <a class="btn btn-outline" href="${esc(LINKS.issues)}" target="_blank" rel="noopener noreferrer">${icon('github')}<span>${esc(q.askBtn)}</span></a>
+      <a class="btn btn-ink" href="${routePath(lang, 'download')}">${icon('download')}<span>${esc(h.primaryCta)}</span></a>
+    </div>
   </section>
 
-  <section class="section wrap">
-    <div class="asymmetric">
-      <div class="meta"><strong>INDEX</strong>01 — ${String(q.items.length).padStart(2, '0')}</div>
+  <section class="faq-page wrap">
+    <nav class="faq-index" aria-label="${esc(q.h1)}">
+      <p class="idx-cap">INDEX · ${String(q.items.length).padStart(2, '0')}</p>
+      <ol>
+        ${q.items
+          .map(
+            (item, idx) => `<li><a href="#${esc(item.id)}"><span class="n">${String(idx + 1).padStart(2, '0')}</span>${esc(item.short)}</a></li>`
+          )
+          .join('')}
+      </ol>
+    </nav>
+
+    <div>
       <div class="faq-list">
         ${q.items
           .map(
             (item, idx) => `
-        <details class="faq-item" id="${esc(item.id)}"${idx < 2 ? ' open' : ''}>
-          <summary>
-            <span class="faq-q-wrap">
-              <span class="faq-idx">${String(idx + 1).padStart(2, '0')}</span>
-              <span>${esc(item.q)}</span>
-            </span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </summary>
-          <div class="faq-answer">${esc(item.a)}</div>
+        <details id="${esc(item.id)}"${idx === 0 ? ' open' : ''}>
+          <summary><span class="faq-n">${String(idx + 1).padStart(2, '0')}</span><span>${esc(item.q)}</span><span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-a">${esc(item.a)}</div>
         </details>`
           )
           .join('')}
       </div>
+
+      <div class="faq-cta">
+        <p>${esc(q.cta.title)}<span class="mono">${esc(q.cta.text)}</span></p>
+        <a class="btn btn-outline" href="${esc(LINKS.issues)}" target="_blank" rel="noopener noreferrer">${icon('github')}<span>${esc(q.askBtn)}</span></a>
+      </div>
     </div>
   </section>`;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: q.items.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
-    })),
-  };
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: q.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    breadcrumbLd(lang, 'faq'),
+  ];
 
   return renderLayout({ lang, page: 'faq', title: q.title, description: q.description, body, jsonLd });
 }
 
 function renderNotFound() {
-  const nf = COPY.zh.notFound;
+  const c = COPY.zh;
+  const nf = c.notFound;
   const body = `
-  <section class="sub-hero wrap">
-    <div class="meta">HTTP 404</div>
+  <section class="subhero wrap">
+    <p class="kicker">HTTP 404</p>
     <h1>${esc(nf.h1)}</h1>
-    <p style="margin-bottom:28px">${esc(nf.text)}</p>
-    <a class="btn btn-ink" href="/">${esc(nf.back)}</a>
+    <p class="lead">${esc(nf.text)}</p>
+    <div class="subhero-actions">
+      <a class="btn btn-ink" href="/">${esc(nf.back)}</a>
+      <a class="btn btn-outline" href="/faq/">${esc(nf.faqLink)}</a>
+    </div>
   </section>`;
   return renderLayout({ lang: 'zh', page: 'home', title: nf.title, description: nf.text, body });
 }
@@ -741,4 +988,4 @@ writeOut('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\
 writeOut('sitemap.xml', buildSitemap());
 writeOut('manifest.webmanifest', buildManifest());
 
-console.log(`Built sip.qiaomu.ai (Paloma Index · v${RELEASE.version}) -> dist/ | Umami: ${UMAMI_ID || 'NOT SET'}`);
+console.log(`Built sip.qiaomu.ai (Paper Edition · v${RELEASE.version}) -> dist/ | Umami: ${UMAMI_ID || 'NOT SET'}`);

@@ -1,0 +1,3583 @@
+[
+  {
+    "width": 1440,
+    "route": "/",
+    "vw": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": false,
+    "touch": [
+      {
+        "el": "body > header.site-header > div.wrap.nav-bar > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n        细品",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item.is-active",
+        "w": 27,
+        "h": 32,
+        "text": "首页",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 27,
+        "h": 32,
+        "text": "功能",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 27,
+        "h": 32,
+        "text": "下载",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 54,
+        "h": 32,
+        "text": "常见问题",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-lang",
+        "w": 44,
+        "h": 36,
+        "text": "EN",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-hairline",
+        "w": 81,
+        "h": 36,
+        "text": "更新日志",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-ink",
+        "w": 118,
+        "h": 36,
+        "text": "下载 v0.2.0",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 81,
+        "h": 19,
+        "text": "视频与播客 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 99,
+        "h": 19,
+        "text": "流式 AI 伴读 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 69,
+        "h": 19,
+        "text": "卡片工坊 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "dl.release-list > div > dd.release-sha > button.btn.btn-hairline",
+        "w": 133,
+        "h": 36,
+        "text": "复制 SHA-256",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-link",
+        "w": 173,
+        "h": 24,
+        "text": "GitHub 全部版本与更新说明",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-agent",
+        "w": 141,
+        "h": 19,
+        "text": "交给 AI Agent 安装 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div.rail.rail-sticky > a.btn.btn-outline",
+        "w": 140,
+        "h": 36,
+        "text": "去 GitHub 提问",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div > a.editorial-link.faq-more",
+        "w": 162,
+        "h": 25,
+        "text": "查看全部 11 条常见问题",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.wrap > div.footer-top > div.footer-brand > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n            细品",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 78,
+        "h": 36,
+        "text": "打赏",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 78,
+        "h": 36,
+        "text": "关注",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "功能全览",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 88,
+        "h": 32,
+        "text": "下载 macOS 版",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "常见问题",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 119,
+        "h": 32,
+        "text": "AI 代理说明 /llms.txt",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 74,
+        "h": 32,
+        "text": "Sip 版本发布",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 91,
+        "h": 32,
+        "text": "v0.2.0 更新说明",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 86,
+        "h": 32,
+        "text": "官网源码 (MIT)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 65,
+        "h": 32,
+        "text": "反馈与建议",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "乔木推荐",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 79,
+        "h": 32,
+        "text": "声渡 SubCast",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 85,
+        "h": 32,
+        "text": "Rockshot 截图",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "个人博客",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 58,
+        "h": 32,
+        "text": "X @vista8",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 32,
+      "nonexempt": 19,
+      "headerNonExempt": 8,
+      "mainNonExempt": 2
+    }
+  },
+  {
+    "width": 1440,
+    "route": "/features/",
+    "vw": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": false,
+    "touch": [
+      {
+        "el": "body > header.site-header > div.wrap.nav-bar > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n        细品",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 27,
+        "h": 32,
+        "text": "首页",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item.is-active",
+        "w": 27,
+        "h": 32,
+        "text": "功能",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 27,
+        "h": 32,
+        "text": "下载",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 54,
+        "h": 32,
+        "text": "常见问题",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-lang",
+        "w": 44,
+        "h": 36,
+        "text": "EN",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-hairline",
+        "w": 81,
+        "h": 36,
+        "text": "更新日志",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-ink",
+        "w": 118,
+        "h": 36,
+        "text": "下载 v0.2.0",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#rss > div.feature-body > p.feature-refs > a",
+        "w": 76,
+        "h": 20,
+        "text": "支持哪些 Mac",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#media > div.feature-body > p.feature-refs > a",
+        "w": 104,
+        "h": 20,
+        "text": "与 SubCast 的关系",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "数据与隐私",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "离线可用性",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 66,
+        "h": 20,
+        "text": "免 Key 用 AI",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 89,
+        "h": 20,
+        "text": "AI 额度与自动化",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#cards > div.feature-body > p.feature-refs > a",
+        "w": 50,
+        "h": 20,
+        "text": "卡片导出",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "数据与隐私",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "离线可用性",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.wrap > div.footer-top > div.footer-brand > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n            细品",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 78,
+        "h": 36,
+        "text": "打赏",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 78,
+        "h": 36,
+        "text": "关注",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "功能全览",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 88,
+        "h": 32,
+        "text": "下载 macOS 版",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "常见问题",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 119,
+        "h": 32,
+        "text": "AI 代理说明 /llms.txt",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 74,
+        "h": 32,
+        "text": "Sip 版本发布",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 91,
+        "h": 32,
+        "text": "v0.2.0 更新说明",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 86,
+        "h": 32,
+        "text": "官网源码 (MIT)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 65,
+        "h": 32,
+        "text": "反馈与建议",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "乔木推荐",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 79,
+        "h": 32,
+        "text": "声渡 SubCast",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 85,
+        "h": 32,
+        "text": "Rockshot 截图",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "个人博客",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 58,
+        "h": 32,
+        "text": "X @vista8",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 34,
+      "nonexempt": 11,
+      "headerNonExempt": 8,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 1440,
+    "route": "/download/",
+    "vw": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": false,
+    "touch": [
+      {
+        "el": "body > header.site-header > div.wrap.nav-bar > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n        细品",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 27,
+        "h": 32,
+        "text": "首页",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 27,
+        "h": 32,
+        "text": "功能",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item.is-active",
+        "w": 27,
+        "h": 32,
+        "text": "下载",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 54,
+        "h": 32,
+        "text": "常见问题",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-lang",
+        "w": 44,
+        "h": 36,
+        "text": "EN",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-hairline",
+        "w": 81,
+        "h": 36,
+        "text": "更新日志",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-ink",
+        "w": 118,
+        "h": 36,
+        "text": "下载 v0.2.0",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.dl-panel > div.sha-panel > div.sha-row > button.btn.btn-outline",
+        "w": 133,
+        "h": 36,
+        "text": "复制 SHA-256",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "section#agent > div.agent-grid > div.agent-copy > a.btn.btn-outline",
+        "w": 207,
+        "h": 36,
+        "text": "查看机器可读说明 /llms.txt",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.copy-scope > div.prompt-wrap > div.prompt-bar > button.btn.btn-outline",
+        "w": 137,
+        "h": 36,
+        "text": "复制给 Agent",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.wrap > div.footer-top > div.footer-brand > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n            细品",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 78,
+        "h": 36,
+        "text": "打赏",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 78,
+        "h": 36,
+        "text": "关注",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "功能全览",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 88,
+        "h": 32,
+        "text": "下载 macOS 版",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "常见问题",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 119,
+        "h": 32,
+        "text": "AI 代理说明 /llms.txt",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 74,
+        "h": 32,
+        "text": "Sip 版本发布",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 91,
+        "h": 32,
+        "text": "v0.2.0 更新说明",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 86,
+        "h": 32,
+        "text": "官网源码 (MIT)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 65,
+        "h": 32,
+        "text": "反馈与建议",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "乔木推荐",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 79,
+        "h": 32,
+        "text": "声渡 SubCast",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 85,
+        "h": 32,
+        "text": "Rockshot 截图",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "个人博客",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 58,
+        "h": 32,
+        "text": "X @vista8",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 28,
+      "nonexempt": 14,
+      "headerNonExempt": 8,
+      "mainNonExempt": 3
+    }
+  },
+  {
+    "width": 1440,
+    "route": "/faq/",
+    "vw": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": false,
+    "touch": [
+      {
+        "el": "body > header.site-header > div.wrap.nav-bar > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n        细品",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 27,
+        "h": 32,
+        "text": "首页",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 27,
+        "h": 32,
+        "text": "功能",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 27,
+        "h": 32,
+        "text": "下载",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item.is-active",
+        "w": 54,
+        "h": 32,
+        "text": "常见问题",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-lang",
+        "w": 44,
+        "h": 36,
+        "text": "EN",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-hairline",
+        "w": 81,
+        "h": 36,
+        "text": "更新日志",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-ink",
+        "w": 118,
+        "h": 36,
+        "text": "下载 v0.2.0",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.wrap > div.footer-top > div.footer-brand > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n            细品",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 78,
+        "h": 36,
+        "text": "打赏",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 78,
+        "h": 36,
+        "text": "关注",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "功能全览",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 88,
+        "h": 32,
+        "text": "下载 macOS 版",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "常见问题",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 119,
+        "h": 32,
+        "text": "AI 代理说明 /llms.txt",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 74,
+        "h": 32,
+        "text": "Sip 版本发布",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 91,
+        "h": 32,
+        "text": "v0.2.0 更新说明",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 86,
+        "h": 32,
+        "text": "官网源码 (MIT)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 65,
+        "h": 32,
+        "text": "反馈与建议",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "乔木推荐",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 79,
+        "h": 32,
+        "text": "声渡 SubCast",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 85,
+        "h": 32,
+        "text": "Rockshot 截图",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "个人博客",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 58,
+        "h": 32,
+        "text": "X @vista8",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 25,
+      "nonexempt": 11,
+      "headerNonExempt": 8,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 1440,
+    "route": "/en/",
+    "vw": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": false,
+    "touch": [
+      {
+        "el": "body > header.site-header > div.wrap.nav-bar > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n        细品",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item.is-active",
+        "w": 38,
+        "h": 32,
+        "text": "Home",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 54,
+        "h": 32,
+        "text": "Features",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 64,
+        "h": 32,
+        "text": "Download",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 25,
+        "h": 32,
+        "text": "FAQ",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-lang",
+        "w": 45,
+        "h": 36,
+        "text": "中文",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-hairline",
+        "w": 113,
+        "h": 36,
+        "text": "Release notes",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-ink",
+        "w": 154,
+        "h": 36,
+        "text": "Download v0.2.0",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 134,
+        "h": 19,
+        "text": "Video & podcast →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 111,
+        "h": 19,
+        "text": "Streaming AI →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 103,
+        "h": 19,
+        "text": "Card studio →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "dl.release-list > div > dd.release-sha > button.btn.btn-hairline",
+        "w": 138,
+        "h": 36,
+        "text": "Copy SHA-256",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-link",
+        "w": 190,
+        "h": 24,
+        "text": "All releases & notes",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-agent",
+        "w": 189,
+        "h": 19,
+        "text": "Hand off to an AI ag",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div.rail.rail-sticky > a.btn.btn-outline",
+        "w": 139,
+        "h": 36,
+        "text": "Ask on GitHub",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div > a.editorial-link.faq-more",
+        "w": 148,
+        "h": 25,
+        "text": "See all 11 questions",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.wrap > div.footer-top > div.footer-brand > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n            细品",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 103,
+        "h": 36,
+        "text": "Support",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 94,
+        "h": 36,
+        "text": "Follow",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "Features",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 62,
+        "h": 32,
+        "text": "Download",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 32,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 126,
+        "h": 32,
+        "text": "Agent Guide /llms.tx",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 75,
+        "h": 32,
+        "text": "Sip Releases",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 121,
+        "h": 32,
+        "text": "Release notes v0.2.0",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 127,
+        "h": 32,
+        "text": "Website Source (MIT)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 110,
+        "h": 32,
+        "text": "Issues & Feedback",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 147,
+        "h": 32,
+        "text": "Qiaomu Picks (乔木推荐)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 50,
+        "h": 32,
+        "text": "SubCast",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 56,
+        "h": 32,
+        "text": "Rockshot",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 32,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 58,
+        "h": 32,
+        "text": "X @vista8",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 32,
+      "nonexempt": 19,
+      "headerNonExempt": 8,
+      "mainNonExempt": 2
+    }
+  },
+  {
+    "width": 1440,
+    "route": "/en/features/",
+    "vw": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": false,
+    "touch": [
+      {
+        "el": "body > header.site-header > div.wrap.nav-bar > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n        细品",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 38,
+        "h": 32,
+        "text": "Home",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item.is-active",
+        "w": 54,
+        "h": 32,
+        "text": "Features",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 64,
+        "h": 32,
+        "text": "Download",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 25,
+        "h": 32,
+        "text": "FAQ",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-lang",
+        "w": 45,
+        "h": 36,
+        "text": "中文",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-hairline",
+        "w": 113,
+        "h": 36,
+        "text": "Release notes",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-ink",
+        "w": 154,
+        "h": 36,
+        "text": "Download v0.2.0",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#rss > div.feature-body > p.feature-refs > a",
+        "w": 29,
+        "h": 20,
+        "text": "Macs",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#media > div.feature-body > p.feature-refs > a",
+        "w": 48,
+        "h": 20,
+        "text": "SubCast",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 42,
+        "h": 20,
+        "text": "Privacy",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 39,
+        "h": 20,
+        "text": "Offline",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 65,
+        "h": 20,
+        "text": "Zero-key AI",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 48,
+        "h": 20,
+        "text": "AI usage",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#cards > div.feature-body > p.feature-refs > a",
+        "w": 68,
+        "h": 20,
+        "text": "Card export",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 42,
+        "h": 20,
+        "text": "Privacy",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 39,
+        "h": 20,
+        "text": "Offline",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.wrap > div.footer-top > div.footer-brand > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n            细品",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 103,
+        "h": 36,
+        "text": "Support",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 94,
+        "h": 36,
+        "text": "Follow",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "Features",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 62,
+        "h": 32,
+        "text": "Download",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 32,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 126,
+        "h": 32,
+        "text": "Agent Guide /llms.tx",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 75,
+        "h": 32,
+        "text": "Sip Releases",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 121,
+        "h": 32,
+        "text": "Release notes v0.2.0",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 127,
+        "h": 32,
+        "text": "Website Source (MIT)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 110,
+        "h": 32,
+        "text": "Issues & Feedback",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 147,
+        "h": 32,
+        "text": "Qiaomu Picks (乔木推荐)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 50,
+        "h": 32,
+        "text": "SubCast",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 56,
+        "h": 32,
+        "text": "Rockshot",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 32,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 58,
+        "h": 32,
+        "text": "X @vista8",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 34,
+      "nonexempt": 11,
+      "headerNonExempt": 8,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 1440,
+    "route": "/en/download/",
+    "vw": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": false,
+    "touch": [
+      {
+        "el": "body > header.site-header > div.wrap.nav-bar > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n        细品",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 38,
+        "h": 32,
+        "text": "Home",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 54,
+        "h": 32,
+        "text": "Features",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item.is-active",
+        "w": 64,
+        "h": 32,
+        "text": "Download",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 25,
+        "h": 32,
+        "text": "FAQ",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-lang",
+        "w": 45,
+        "h": 36,
+        "text": "中文",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-hairline",
+        "w": 113,
+        "h": 36,
+        "text": "Release notes",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-ink",
+        "w": 154,
+        "h": 36,
+        "text": "Download v0.2.0",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.dl-panel > div.sha-panel > div.sha-row > button.btn.btn-outline",
+        "w": 138,
+        "h": 36,
+        "text": "Copy SHA-256",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "section#agent > div.agent-grid > div.agent-copy > a.btn.btn-outline",
+        "w": 250,
+        "h": 36,
+        "text": "Read machine-readabl",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.copy-scope > div.prompt-wrap > div.prompt-bar > button.btn.btn-outline",
+        "w": 160,
+        "h": 36,
+        "text": "Copy for Agent",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.wrap > div.footer-top > div.footer-brand > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n            细品",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 103,
+        "h": 36,
+        "text": "Support",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 94,
+        "h": 36,
+        "text": "Follow",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "Features",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 62,
+        "h": 32,
+        "text": "Download",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 32,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 126,
+        "h": 32,
+        "text": "Agent Guide /llms.tx",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 75,
+        "h": 32,
+        "text": "Sip Releases",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 121,
+        "h": 32,
+        "text": "Release notes v0.2.0",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 127,
+        "h": 32,
+        "text": "Website Source (MIT)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 110,
+        "h": 32,
+        "text": "Issues & Feedback",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 147,
+        "h": 32,
+        "text": "Qiaomu Picks (乔木推荐)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 50,
+        "h": 32,
+        "text": "SubCast",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 56,
+        "h": 32,
+        "text": "Rockshot",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 32,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 58,
+        "h": 32,
+        "text": "X @vista8",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 28,
+      "nonexempt": 14,
+      "headerNonExempt": 8,
+      "mainNonExempt": 3
+    }
+  },
+  {
+    "width": 1440,
+    "route": "/en/faq/",
+    "vw": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": false,
+    "touch": [
+      {
+        "el": "body > header.site-header > div.wrap.nav-bar > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n        细品",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 38,
+        "h": 32,
+        "text": "Home",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 54,
+        "h": 32,
+        "text": "Features",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item",
+        "w": 64,
+        "h": 32,
+        "text": "Download",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-item.is-active",
+        "w": 25,
+        "h": 32,
+        "text": "FAQ",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "div.wrap.nav-bar > div.nav-right > nav.nav-links > a.nav-lang",
+        "w": 45,
+        "h": 36,
+        "text": "中文",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-hairline",
+        "w": 113,
+        "h": 36,
+        "text": "Release notes",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "header.site-header > div.wrap.nav-bar > div.nav-right > a.btn.btn-ink",
+        "w": 154,
+        "h": 36,
+        "text": "Download v0.2.0",
+        "exempt": false,
+        "where": "header"
+      },
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.wrap > div.footer-top > div.footer-brand > a.brand-link",
+        "w": 99,
+        "h": 29,
+        "text": "Sip\n            细品",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 103,
+        "h": 36,
+        "text": "Support",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-top > div.footer-brand > div.footer-actions > button.btn.btn-hairline",
+        "w": 94,
+        "h": 36,
+        "text": "Follow",
+        "exempt": false,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 52,
+        "h": 32,
+        "text": "Features",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 62,
+        "h": 32,
+        "text": "Download",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 32,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 126,
+        "h": 32,
+        "text": "Agent Guide /llms.tx",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 75,
+        "h": 32,
+        "text": "Sip Releases",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 121,
+        "h": 32,
+        "text": "Release notes v0.2.0",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 127,
+        "h": 32,
+        "text": "Website Source (MIT)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 110,
+        "h": 32,
+        "text": "Issues & Feedback",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 147,
+        "h": 32,
+        "text": "Qiaomu Picks (乔木推荐)",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 50,
+        "h": 32,
+        "text": "SubCast",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 56,
+        "h": 32,
+        "text": "Rockshot",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 32,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 58,
+        "h": 32,
+        "text": "X @vista8",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 25,
+      "nonexempt": 11,
+      "headerNonExempt": 8,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 390,
+    "route": "/",
+    "vw": 390,
+    "sw": 390,
+    "cw": 390,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 81,
+        "h": 19,
+        "text": "视频与播客 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 99,
+        "h": 19,
+        "text": "流式 AI 伴读 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 69,
+        "h": 19,
+        "text": "卡片工坊 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-link",
+        "w": 173,
+        "h": 24,
+        "text": "GitHub 全部版本与更新说明",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-agent",
+        "w": 141,
+        "h": 19,
+        "text": "交给 AI Agent 安装 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div > a.editorial-link.faq-more",
+        "w": 162,
+        "h": 25,
+        "text": "查看全部 11 条常见问题",
+        "exempt": false,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 6,
+      "nonexempt": 6,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 390,
+    "route": "/features/",
+    "vw": 390,
+    "sw": 390,
+    "cw": 390,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#rss > div.feature-body > p.feature-refs > a",
+        "w": 76,
+        "h": 20,
+        "text": "支持哪些 Mac",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#media > div.feature-body > p.feature-refs > a",
+        "w": 104,
+        "h": 20,
+        "text": "与 SubCast 的关系",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "数据与隐私",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "离线可用性",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 66,
+        "h": 20,
+        "text": "免 Key 用 AI",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 89,
+        "h": 20,
+        "text": "AI 额度与自动化",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#cards > div.feature-body > p.feature-refs > a",
+        "w": 50,
+        "h": 20,
+        "text": "卡片导出",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "数据与隐私",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "离线可用性",
+        "exempt": true,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 10,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 390,
+    "route": "/download/",
+    "vw": 390,
+    "sw": 390,
+    "cw": 390,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 1,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 390,
+    "route": "/faq/",
+    "vw": 390,
+    "sw": 390,
+    "cw": 390,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 1,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 390,
+    "route": "/en/",
+    "vw": 390,
+    "sw": 390,
+    "cw": 390,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 134,
+        "h": 19,
+        "text": "Video & podcast →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 111,
+        "h": 19,
+        "text": "Streaming AI →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 103,
+        "h": 19,
+        "text": "Card studio →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-link",
+        "w": 190,
+        "h": 24,
+        "text": "All releases & notes",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-agent",
+        "w": 189,
+        "h": 19,
+        "text": "Hand off to an AI ag",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div > a.editorial-link.faq-more",
+        "w": 148,
+        "h": 25,
+        "text": "See all 11 questions",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 8,
+      "nonexempt": 6,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 390,
+    "route": "/en/features/",
+    "vw": 390,
+    "sw": 390,
+    "cw": 390,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#rss > div.feature-body > p.feature-refs > a",
+        "w": 29,
+        "h": 20,
+        "text": "Macs",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#media > div.feature-body > p.feature-refs > a",
+        "w": 48,
+        "h": 20,
+        "text": "SubCast",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 42,
+        "h": 20,
+        "text": "Privacy",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 39,
+        "h": 20,
+        "text": "Offline",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 65,
+        "h": 20,
+        "text": "Zero-key AI",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 48,
+        "h": 20,
+        "text": "AI usage",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#cards > div.feature-body > p.feature-refs > a",
+        "w": 68,
+        "h": 20,
+        "text": "Card export",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 42,
+        "h": 20,
+        "text": "Privacy",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 39,
+        "h": 20,
+        "text": "Offline",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 12,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 390,
+    "route": "/en/download/",
+    "vw": 390,
+    "sw": 390,
+    "cw": 390,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 3,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 390,
+    "route": "/en/faq/",
+    "vw": 390,
+    "sw": 390,
+    "cw": 390,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 3,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 360,
+    "route": "/",
+    "vw": 360,
+    "sw": 360,
+    "cw": 360,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 81,
+        "h": 19,
+        "text": "视频与播客 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 99,
+        "h": 19,
+        "text": "流式 AI 伴读 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 69,
+        "h": 19,
+        "text": "卡片工坊 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-link",
+        "w": 173,
+        "h": 24,
+        "text": "GitHub 全部版本与更新说明",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-agent",
+        "w": 141,
+        "h": 19,
+        "text": "交给 AI Agent 安装 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div > a.editorial-link.faq-more",
+        "w": 162,
+        "h": 25,
+        "text": "查看全部 11 条常见问题",
+        "exempt": false,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 6,
+      "nonexempt": 6,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 360,
+    "route": "/features/",
+    "vw": 360,
+    "sw": 360,
+    "cw": 360,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#rss > div.feature-body > p.feature-refs > a",
+        "w": 76,
+        "h": 20,
+        "text": "支持哪些 Mac",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#media > div.feature-body > p.feature-refs > a",
+        "w": 104,
+        "h": 20,
+        "text": "与 SubCast 的关系",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "数据与隐私",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "离线可用性",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 66,
+        "h": 20,
+        "text": "免 Key 用 AI",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 89,
+        "h": 20,
+        "text": "AI 额度与自动化",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#cards > div.feature-body > p.feature-refs > a",
+        "w": 50,
+        "h": 20,
+        "text": "卡片导出",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "数据与隐私",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "离线可用性",
+        "exempt": true,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 10,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 360,
+    "route": "/download/",
+    "vw": 360,
+    "sw": 360,
+    "cw": 360,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 1,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 360,
+    "route": "/faq/",
+    "vw": 360,
+    "sw": 360,
+    "cw": 360,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 1,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 360,
+    "route": "/en/",
+    "vw": 360,
+    "sw": 360,
+    "cw": 360,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 134,
+        "h": 19,
+        "text": "Video & podcast →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 111,
+        "h": 19,
+        "text": "Streaming AI →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 103,
+        "h": 19,
+        "text": "Card studio →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-link",
+        "w": 190,
+        "h": 24,
+        "text": "All releases & notes",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-agent",
+        "w": 189,
+        "h": 19,
+        "text": "Hand off to an AI ag",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div > a.editorial-link.faq-more",
+        "w": 148,
+        "h": 25,
+        "text": "See all 11 questions",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 8,
+      "nonexempt": 6,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 360,
+    "route": "/en/features/",
+    "vw": 360,
+    "sw": 360,
+    "cw": 360,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#rss > div.feature-body > p.feature-refs > a",
+        "w": 29,
+        "h": 20,
+        "text": "Macs",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#media > div.feature-body > p.feature-refs > a",
+        "w": 48,
+        "h": 20,
+        "text": "SubCast",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 42,
+        "h": 20,
+        "text": "Privacy",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 39,
+        "h": 20,
+        "text": "Offline",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 65,
+        "h": 20,
+        "text": "Zero-key AI",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 48,
+        "h": 20,
+        "text": "AI usage",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#cards > div.feature-body > p.feature-refs > a",
+        "w": 68,
+        "h": 20,
+        "text": "Card export",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 42,
+        "h": 20,
+        "text": "Privacy",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 39,
+        "h": 20,
+        "text": "Offline",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 12,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 360,
+    "route": "/en/download/",
+    "vw": 360,
+    "sw": 360,
+    "cw": 360,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 3,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 360,
+    "route": "/en/faq/",
+    "vw": 360,
+    "sw": 360,
+    "cw": 360,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 3,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 320,
+    "route": "/",
+    "vw": 320,
+    "sw": 320,
+    "cw": 320,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 81,
+        "h": 19,
+        "text": "视频与播客 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 99,
+        "h": 19,
+        "text": "流式 AI 伴读 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 69,
+        "h": 19,
+        "text": "卡片工坊 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-link",
+        "w": 173,
+        "h": 24,
+        "text": "GitHub 全部版本与更新说明",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-agent",
+        "w": 141,
+        "h": 19,
+        "text": "交给 AI Agent 安装 →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div > a.editorial-link.faq-more",
+        "w": 162,
+        "h": 25,
+        "text": "查看全部 11 条常见问题",
+        "exempt": false,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 6,
+      "nonexempt": 6,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 320,
+    "route": "/features/",
+    "vw": 320,
+    "sw": 320,
+    "cw": 320,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#rss > div.feature-body > p.feature-refs > a",
+        "w": 76,
+        "h": 20,
+        "text": "支持哪些 Mac",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#media > div.feature-body > p.feature-refs > a",
+        "w": 104,
+        "h": 20,
+        "text": "与 SubCast 的关系",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "数据与隐私",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "离线可用性",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 66,
+        "h": 20,
+        "text": "免 Key 用 AI",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 89,
+        "h": 20,
+        "text": "AI 额度与自动化",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#cards > div.feature-body > p.feature-refs > a",
+        "w": 50,
+        "h": 20,
+        "text": "卡片导出",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "数据与隐私",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 63,
+        "h": 20,
+        "text": "离线可用性",
+        "exempt": true,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 10,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 320,
+    "route": "/download/",
+    "vw": 320,
+    "sw": 320,
+    "cw": 320,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 1,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 320,
+    "route": "/faq/",
+    "vw": 320,
+    "sw": 320,
+    "cw": 320,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 23,
+        "h": 14,
+        "text": "首页",
+        "exempt": true,
+        "where": "main"
+      }
+    ],
+    "smallCounts": {
+      "total": 1,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 320,
+    "route": "/en/",
+    "vw": 320,
+    "sw": 320,
+    "cw": 320,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 134,
+        "h": 19,
+        "text": "Video & podcast →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 111,
+        "h": 19,
+        "text": "Streaming AI →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div > div.scenes > article.scene > a.scene-link",
+        "w": 103,
+        "h": 19,
+        "text": "Card studio →",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-link",
+        "w": 190,
+        "h": 24,
+        "text": "All releases & notes",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.release > div.copy-scope > aside.release-dl > a.release-agent",
+        "w": 189,
+        "h": 19,
+        "text": "Hand off to an AI ag",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "main#main > section#faq-preview > div > a.editorial-link.faq-more",
+        "w": 148,
+        "h": 25,
+        "text": "See all 11 questions",
+        "exempt": false,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 8,
+      "nonexempt": 6,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 320,
+    "route": "/en/features/",
+    "vw": 320,
+    "sw": 320,
+    "cw": 320,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#rss > div.feature-body > p.feature-refs > a",
+        "w": 29,
+        "h": 20,
+        "text": "Macs",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#media > div.feature-body > p.feature-refs > a",
+        "w": 48,
+        "h": 20,
+        "text": "SubCast",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 42,
+        "h": 20,
+        "text": "Privacy",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ebooks > div.feature-body > p.feature-refs > a",
+        "w": 39,
+        "h": 20,
+        "text": "Offline",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 65,
+        "h": 20,
+        "text": "Zero-key AI",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#ai > div.feature-body > p.feature-refs > a",
+        "w": 48,
+        "h": 20,
+        "text": "AI usage",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#cards > div.feature-body > p.feature-refs > a",
+        "w": 68,
+        "h": 20,
+        "text": "Card export",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 42,
+        "h": 20,
+        "text": "Privacy",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "article#foryou > div.feature-body > p.feature-refs > a",
+        "w": 39,
+        "h": 20,
+        "text": "Offline",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 12,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 320,
+    "route": "/en/download/",
+    "vw": 320,
+    "sw": 359,
+    "cw": 320,
+    "overflowBy": 39,
+    "offenders": [
+      {
+        "el": "div.copy-scope > div.dl-panel > div.dl-actions > a.btn.btn-ink",
+        "right": 359,
+        "width": 320,
+        "text": "Download Sip-0.2.0-macos"
+      },
+      {
+        "el": "div.dl-panel > div.dl-actions > a.btn.btn-ink > span",
+        "right": 338,
+        "width": 255,
+        "text": "Download Sip-0.2.0-macos"
+      }
+    ],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 3,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  },
+  {
+    "width": 320,
+    "route": "/en/faq/",
+    "vw": 320,
+    "sw": 320,
+    "cw": 320,
+    "overflowBy": 0,
+    "offenders": [],
+    "headerVisible": true,
+    "toggleVisible": true,
+    "touch": [
+      {
+        "el": "main#main > section.subhero.wrap > p.crumb > a",
+        "w": 30,
+        "h": 14,
+        "text": "Home",
+        "exempt": true,
+        "where": "main"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 24,
+        "h": 44,
+        "text": "FAQ",
+        "exempt": true,
+        "where": "footer"
+      },
+      {
+        "el": "div.footer-col > ul > li > a",
+        "w": 27,
+        "h": 44,
+        "text": "Blog",
+        "exempt": true,
+        "where": "footer"
+      }
+    ],
+    "smallCounts": {
+      "total": 3,
+      "nonexempt": 0,
+      "headerNonExempt": 0,
+      "mainNonExempt": 0
+    }
+  }
+]
