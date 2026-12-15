@@ -1,6 +1,19 @@
-// Progressive enhancement for Sip (细品) — Paper Edition:
-// modals, honest copy feedback, mobile drawer, deep-linked FAQ items.
+/**
+ * [INPUT]: 首页截图、弹窗、复制及菜单控件。
+ * [OUTPUT]: 同步选中状态与对应内容。
+ * [POS]: 全站交互，不依赖三维场景。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
 (function () {
+  const shots = document.querySelectorAll('[data-shot]');
+  shots.forEach(button => button.addEventListener('click', () => {
+    shots.forEach(item => {
+      item.setAttribute('aria-pressed', String(item === button));
+      document.getElementById(item.dataset.shot).hidden = item !== button;
+    });
+    track('view-screen', {screen: button.dataset.shot});
+  }));
+
   function track(eventName, payload) {
     try {
       if (window.umami && typeof window.umami.track === 'function') {

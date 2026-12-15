@@ -2,22 +2,26 @@
 /**
  * [INPUT]: src/content.mjs 与 public 品牌资源。
  * [OUTPUT]: 生成八个双语页面、404 与图标清单。图标按内容更新缓存。
- * [POS]: 官网静态资源构建（纸本 The Paper Edition）。
+ * [POS]: 官网静态资源构建，含首页 Three.js 打包。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
-// Zero-dependency static site builder for Sip (细品) — The Paper Edition
+// Sip · 双语静态站
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COPY, LINKS, ORIGIN, RELEASE, buildLlmsTxt } from './src/content.mjs';
+import { COPY, LINKS, ORIGIN, RELEASE } from './src/content.mjs';
+import {buildLlmsTxt} from './src/llms.mjs';
+import { buildSync } from 'esbuild';
+import { renderHomeBody } from './src/home.mjs';
 import { ICONS } from './src/icons.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
 const PUB = join(ROOT, 'public');
 
-const CSS_SRC = readFileSync(join(ROOT, 'src/styles.css'), 'utf8');
+const CSS_SRC = ['styles.css','book.css'].map(file=>readFileSync(join(ROOT,'src',file),'utf8')).join('\n');
+const scene=buildSync({entryPoints:[join(ROOT,'src/book.js')],bundle:true,minify:true,write:false,format:'esm'}).outputFiles[0].contents;
 const JS_SRC = readFileSync(join(ROOT, 'src/site.js'), 'utf8');
 const hashBuf = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 8);
 const CSS_HASH = hashBuf(CSS_SRC);
@@ -70,12 +74,6 @@ function writeOut(rel, content) {
 
 // Content strings use "\n" to mark an editorial line break in display headings.
 const lines = (s) => esc(s).replace(/\n/g, '<br>');
-
-function factsValue(value) {
-  const m = String(value).match(/^([\d,]+)(.*)$/);
-  if (!m) return esc(value);
-  return `${esc(m[1])}${m[2].trim() ? `<span>${esc(m[2])}</span>` : '<span>+</span>'}`;
-}
 
 function renderFigcap(fig, extra = '') {
   return `<figcaption class="figcap"><span class="figcap-a">${esc(fig.label)}</span>${
@@ -266,13 +264,9 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${ORIGIN}${assetUrl('/og.png')}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/292/main/result.css">
   <link rel="stylesheet" href="/styles.css?v=${CSS_HASH}">${umamiTag}${ldTag}
 </head>
-<body>
+<body class="${page}">
   <a class="skip-link" href="#main">${esc(c.actions.skip)}</a>
   <header class="site-header">
     <div class="wrap nav-bar">
@@ -286,7 +280,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
           ${navItems}
           <a class="nav-lang" href="${otherHref}" hreflang="${otherLang}" title="${esc(c.otherLangFull)} site">${esc(c.otherLangLabel)}</a>
         </nav>
-        <a class="btn btn-hairline btn-sm hide-sm" href="${esc(RELEASE.releaseUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.actions.changelog)}</a>
+        <a class="btn btn-hairline btn-sm hide-sm" href="${LINKS.repo}" target="_blank" rel="noopener noreferrer">${icon("github")} GitHub</a>
         <a class="btn btn-ink btn-sm" href="${routePath(lang, 'download')}">
           ${icon('download')}<span>${lang === 'zh' ? `下载 v${RELEASE.version}` : `Download v${RELEASE.version}`}</span>
         </a>
@@ -351,6 +345,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   </footer>
   ${renderModals(c)}
   <script defer src="/site.js?v=${JS_HASH}"></script>
+${page==='home' ? `<script type="module" src="/book.js?v=${hashBuf(scene)}"></script>` : ''}
 </body>
 </html>`;
 }
@@ -358,256 +353,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
 function renderHome(lang) {
   const c = COPY[lang];
   const h = c.home;
-  const d = c.download;
-  const q = c.faq;
-  const otherTagline = COPY[lang === 'zh' ? 'en' : 'zh'].footer.tagline;
-  const [showA, showB, showC, showD] = h.showcases;
-  const shortcutById = new Map(c.features.shortcuts.map((s) => [s.id, s]));
-  const faqById = new Map(q.items.map((item, idx) => [item.id, { ...item, n: idx + 1 }]));
-
-  const heroBody = `
-  <section class="hero wrap">
-    <p class="kicker">${esc(h.eyebrow)}</p>
-    <div class="hero-grid">
-      <div class="hero-title">
-        <h1>${esc(h.h1Line1)}<br>${esc(h.h1Line2)}</h1>
-        <p class="hero-en">${esc(otherTagline)}</p>
-      </div>
-      <div class="hero-aside">
-        <p class="hero-lead">${esc(h.lead)}</p>
-        <div class="hero-cta">
-          <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-hero">
-            ${icon('download')}<span>${esc(h.primaryCta)}</span>
-          </a>
-          <a class="btn btn-outline" href="${routePath(lang, 'features')}">${esc(h.secondaryCta)}</a>
-        </div>
-        <p class="hero-note">${esc(RELEASE.dmgSize)} · ${esc(RELEASE.minMacOS)} · ${esc(h.metaRow[2][1])}</p>
-      </div>
-    </div>
-
-    <div class="specbar" role="list">
-      ${h.metaRow
-        .map(
-          ([k, v]) => `<div class="spec" role="listitem"><span class="spec-k">${esc(k)}</span><span class="spec-v">${esc(v)}</span></div>`
-        )
-        .join('')}
-    </div>
-
-    <figure class="hero-figure">
-      <div class="mat mat-ice">
-        <img src="${assetUrl('/img/workspace.webp')}" alt="${esc(h.heroFigure.alt)}" width="1600" height="997" fetchpriority="high">
-      </div>
-      <figcaption class="figcap">
-        <span class="figcap-a">${esc(h.heroFigure.label)}</span>
-        <span class="figcap-desc">${esc(h.heroFigure.caption)}</span>
-        <span class="figcap-b">${esc(h.heroFigure.meta)}</span>
-      </figcaption>
-    </figure>
-  </section>`;
-
-  const factsBody = `
-  <section class="section wrap" id="facts">
-    <div class="rail">
-      <p class="rail-k">01 — ${lang === 'zh' ? '事实' : 'FACTS'}</p>
-      <h2>${lines(h.facts.title)}</h2>
-    </div>
-    <div class="facts">
-      ${h.stats
-        .map(
-          ([value, label, enLabel]) => `
-      <div class="fact">
-        <p class="fact-v">${factsValue(value)}</p>
-        <p class="fact-l">${esc(label)}</p>
-        <p class="fact-en">${esc(enLabel)}</p>
-      </div>`
-        )
-        .join('')}
-    </div>
-  </section>`;
-
-  const modulesBody = `
-  <section class="section wrap" id="modules">
-    <div class="rail rail-sticky">
-      <p class="rail-k">02 — ${lang === 'zh' ? '能力' : 'CAPABILITIES'}</p>
-      <h2>${lines(h.pillarsTitle)}</h2>
-      <p class="rail-p">${esc(h.pillarsLead)}</p>
-    </div>
-    <div class="modules">
-      ${h.pillars
-        .map(
-          (p) => `
-      <article class="module" id="m-${esc(p.icon)}">
-        <span class="m-num">${esc(p.index)}</span>
-        <div class="m-body">
-          <h3>${esc(p.title)} <span class="m-en">${esc(p.nameEn)}</span></h3>
-          <p>${esc(p.text)}</p>
-        </div>
-        <span class="m-tag">${esc(p.stage)}</span>
-      </article>`
-        )
-        .join('')}
-    </div>
-  </section>`;
-
-  const evidenceFigure = (item, matClass = '') => `
-        <figure class="ev-fig">
-          <div class="mat ${matClass}">
-            <img src="${assetUrl(item.img)}" alt="${esc(item.alt)}" width="${item.w}" height="${item.h}" loading="lazy">
-            ${
-              item.extraImg
-                ? `<img class="mat-sub" src="${assetUrl(item.extraImg)}" alt="${esc(item.extraAlt)}" width="${item.extraW}" height="${item.extraH}" loading="lazy">`
-                : ''
-            }
-          </div>
-          ${renderFigcap(item.fig)}
-        </figure>`;
-
-  const evidenceBody = `
-  <section class="section wrap" id="evidence">
-    <div class="rail">
-      <p class="rail-k">${esc(h.showcaseEyebrow)}</p>
-      <h2>${lines(h.showcaseTitle)}</h2>
-      <p class="rail-p">${esc(h.showcaseLead)}</p>
-    </div>
-    <div class="evidence">
-      <div class="ev-lead">
-        ${evidenceFigure(showA, 'mat-ice')}
-        <div class="ev-copy">
-          <p class="meta">${esc(showA.index)} / ${esc(showA.tab)}</p>
-          <h3>${esc(showA.title)}</h3>
-          <p>${esc(showA.desc)}</p>
-          <ul class="ticks">${showA.ticks.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        </div>
-      </div>
-
-      <div class="ev-pair">
-        ${evidenceFigure(showB)}
-        <div class="ev-copy">
-          <p class="meta">${esc(showB.index)} / ${esc(showB.tab)}</p>
-          <h3>${esc(showB.title)}</h3>
-          <p>${esc(showB.desc)}</p>
-        </div>
-      </div>
-
-      <div class="ev-pair ev-pair-rev">
-        <div class="ev-copy">
-          <p class="meta">${esc(showC.index)} / ${esc(showC.tab)}</p>
-          <h3>${esc(showC.title)}</h3>
-          <p>${esc(showC.desc)}</p>
-        </div>
-        ${evidenceFigure(showC, 'mat-paper')}
-      </div>
-
-      <div class="ev-wide">
-        ${evidenceFigure(showD, 'mat-ice')}
-      </div>
-    </div>
-  </section>`;
-
-  const kbdLine = h.kbdIds
-    .map((id) => shortcutById.get(id))
-    .filter(Boolean)
-    .map((s) => `${esc(s.keys)} ${esc(s.desc)}`)
-    .join(' · ');
-
-  const scenesBody = `
-  <section class="section wrap" id="scenarios">
-    <div class="rail">
-      <p class="rail-k">04 — ${lang === 'zh' ? '场景' : 'DAY'}</p>
-      <h2>${lines(h.scenesTitle)}</h2>
-    </div>
-    <div>
-      <div class="scenes">
-        ${h.scenes
-          .map(
-            (s) => `
-        <article class="scene">
-          <p class="scene-time">${esc(s.time)} <span>${esc(s.label)}</span></p>
-          <h3>${esc(s.title)}</h3>
-          <p>${esc(s.text)}</p>
-          <a class="scene-link" href="${routePath(lang, s.page)}#${esc(s.anchor)}">${esc(s.linkLabel)} →</a>
-        </article>`
-          )
-          .join('')}
-      </div>
-      <p class="kbd-line">${kbdLine}</p>
-    </div>
-  </section>`;
-
-  const ethosBody = `
-  <section class="ethos" id="ethos">
-    <div class="wrap ethos-inner">
-      <p class="rail-k">05 — ${lang === 'zh' ? '理念' : 'ETHOS'}</p>
-      <blockquote>${esc(h.quoteText)}</blockquote>
-      <p class="ethos-en">${esc(otherTagline)}</p>
-      <p class="ethos-src">${esc(h.quoteAuthor)}</p>
-      <div class="ethos-cta">
-        <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-about">${icon('download')}<span>${esc(h.primaryCta)}</span></a>
-        <a class="btn btn-outline" href="${routePath(lang, 'download')}">${esc(h.ethosCtaSecondary)}</a>
-      </div>
-    </div>
-  </section>`;
-
-  const releaseBody = `
-  <section class="section wrap" id="release">
-    <div class="rail">
-      <p class="rail-k">${esc(h.release.eyebrow)}</p>
-      <h2>${lines(h.release.title)}</h2>
-      <p class="rail-p">${esc(h.release.lead)}</p>
-    </div>
-    <div class="release">
-      <dl class="release-list">
-        <div><dt>${esc(h.release.labels.version)}</dt><dd>${lang === 'zh' ? `v${RELEASE.version}（build ${RELEASE.build}）` : `v${RELEASE.version} (build ${RELEASE.build})`} · ${esc(RELEASE.date)}</dd></div>
-        <div><dt>${esc(h.release.labels.package)}</dt><dd>${esc(RELEASE.dmgFilename)} · ${esc(RELEASE.dmgSize)}</dd></div>
-        <div><dt>${esc(h.release.labels.platform)}</dt><dd>${esc(RELEASE.minMacOS)}</dd></div>
-        <div><dt>${esc(h.release.labels.signing)}</dt><dd>${esc(h.release.signingValue)}</dd></div>
-        <div>
-          <dt>${esc(h.release.labels.sha)}</dt>
-          <dd class="release-sha">
-            <code class="sha-code" id="home-sha-${lang}">${esc(RELEASE.dmgSha256)}</code>
-            ${copyButton({ target: `home-sha-${lang}`, label: d.copySha, copied: d.copied, busy: d.copyBusy, ok: d.copyShaOk, fail: d.copyShaFail, track: 'copy-sha256', cls: 'btn btn-hairline btn-sm copy-btn' })}
-          </dd>
-        </div>
-        <div><dt>${esc(h.release.labels.install)}</dt><dd>${esc(h.release.installSummary)}</dd></div>
-      </dl>
-      <div class="copy-scope">
-        <aside class="release-dl">
-          <p class="meta">${esc(h.release.panelEyebrow)}</p>
-          <p class="release-title">${esc(d.cardTitle)}</p>
-          <a class="btn btn-ink btn-block" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-release">${icon('download')}<span>${esc(d.primaryAction)}</span></a>
-          <a class="release-link" href="${esc(RELEASE.releasesUrl)}" target="_blank" rel="noopener noreferrer">${esc(h.release.panelLink)} ${icon('arrow_up_right')}</a>
-          <p class="release-fine">${esc(d.verifyCmdLabel)}<code>${esc(d.verifyCmd)}</code></p>
-          <a class="release-agent" href="${routePath(lang, 'download')}#agent">${esc(h.release.agentLink)} →</a>
-        </aside>
-        <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
-      </div>
-    </div>
-  </section>`;
-
-  const faqPreviewBody = `
-  <section class="section wrap" id="faq-preview">
-    <div class="rail rail-sticky">
-      <p class="rail-k">${esc(h.faqPreview.eyebrow)}</p>
-      <h2>${lines(h.faqPreview.title)}</h2>
-      <p class="rail-p">${esc(q.lead)}</p>
-      <a class="btn btn-outline btn-sm" href="${esc(LINKS.issues)}" target="_blank" rel="noopener noreferrer">${esc(q.askBtn)} ${icon('arrow_up_right')}</a>
-    </div>
-    <div>
-      <ul class="faq-preview">
-        ${h.faqPreview.ids
-          .map((id) => {
-            const item = faqById.get(id);
-            if (!item) return '';
-            return `<li><a href="${routePath(lang, 'faq')}#${esc(item.id)}"><span class="faq-n">${String(item.n).padStart(2, '0')}</span><span>${esc(item.q)}</span><span class="faq-go" aria-hidden="true">→</span></a></li>`;
-          })
-          .join('')}
-      </ul>
-      <a class="editorial-link faq-more" href="${routePath(lang, 'faq')}">${esc(h.faqPreview.more.replace('{count}', String(q.items.length)))} ${icon('arrow_up_right')}</a>
-    </div>
-  </section>`;
-
-  const body = heroBody + factsBody + modulesBody + evidenceBody + scenesBody + ethosBody + releaseBody + faqPreviewBody;
-
+  const body = renderHomeBody(lang,{assetUrl,icon,routePath,esc});
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sip (细品)', url: ORIGIN, inLanguage: c.lang },
     softwareApplicationLd(),
@@ -727,10 +473,10 @@ function renderDownload(lang) {
 
   const specRows = [
     [d.spec.labels.version, lang === 'zh' ? `v${RELEASE.version}（build ${RELEASE.build}）· ${RELEASE.date}` : `v${RELEASE.version} (build ${RELEASE.build}) · ${RELEASE.date}`],
-    [d.spec.labels.file, RELEASE.dmgFilename],
-    [d.spec.labels.size, RELEASE.dmgSize],
+    ['Apple Silicon', RELEASE.dmgFilename + ' · ' + RELEASE.dmgSize],
+    ['Intel', RELEASE.intelFilename + ' · ' + RELEASE.intelSize],
     [d.spec.labels.platform, RELEASE.minMacOS],
-    [d.spec.labels.signing, h.release.signingValue],
+    [d.spec.labels.signing, h.signingValue],
   ];
 
   const body = `
@@ -738,7 +484,7 @@ function renderDownload(lang) {
     ${renderCrumb(lang, 'download')}
     <p class="kicker">${esc(d.eyebrow)}</p>
     <h1>${esc(d.h1)}</h1>
-    <p class="lead">${esc(d.lead)}</p>
+    <p class="lead">${esc(d.lead)}</p><a class="editorial-link" href="#intel">Intel Mac ↓</a>
   </section>
 
   <section class="dl-section wrap" aria-labelledby="release-title">
@@ -754,10 +500,6 @@ function renderDownload(lang) {
       <p class="rail-k spec-kicker">${esc(d.spec.title)}</p>
       <dl class="release-list dl-spec">
         ${specRows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
-        <div>
-          <dt>${esc(d.spec.labels.sha)}</dt>
-          <dd class="release-sha"><code class="sha-code">${esc(RELEASE.dmgSha256)}</code></dd>
-        </div>
       </dl>
     </div>
 
@@ -788,6 +530,16 @@ function renderDownload(lang) {
           <div class="verify-cmd"><code>${esc(d.verifyCmd)}</code></div>
         </div>
 
+        <section class="intel copy-scope" id="intel">
+          <h3>Intel Mac · ${RELEASE.intelSize}</h3>
+          <a class="btn btn-ink" href="${RELEASE.intelUrl}" data-track-click="download-intel-page">${icon('download')}${lang==='zh'?'下载 Intel 版':'Download for Intel'}</a>
+          <div class="sha-row">
+            <code class="sha-code" id="intel-sha">${RELEASE.intelSha}</code>
+            ${copyButton({ target:'intel-sha',label:d.copySha,copied:d.copied,busy:d.copyBusy,ok:d.copyShaOk,fail:d.copyShaFail,track:'copy-intel-sha' })}
+          </div>
+          <p class="notice" data-copy-status role="status" hidden></p>
+          <div class="verify-cmd"><code>shasum -a 256 ~/Downloads/${RELEASE.intelFilename}</code></div>
+        </section>
         <div class="honest">
           <h4>${esc(d.honestNoticeTitle)}</h4>
           <p>${esc(d.honestNoticeText)}</p>
@@ -969,10 +721,11 @@ function buildManifest() {
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
-if (existsSync(PUB)) cpSync(PUB, DIST, { recursive: true });
+if (existsSync(PUB)) cpSync(PUB, DIST, { recursive: true, filter: path => !path.endsWith('local-agents.webp') });
 
 writeOut('styles.css', CSS_SRC);
 writeOut('site.js', JS_SRC);
+writeOut('book.js',scene);
 
 for (const lang of ['zh', 'en']) {
   const pre = lang === 'en' ? 'en/' : '';
@@ -988,4 +741,4 @@ writeOut('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\
 writeOut('sitemap.xml', buildSitemap());
 writeOut('manifest.webmanifest', buildManifest());
 
-console.log(`Built sip.qiaomu.ai (Paper Edition · v${RELEASE.version}) -> dist/ | Umami: ${UMAMI_ID || 'NOT SET'}`);
+console.log(`Built sip.qiaomu.ai (Book · v${RELEASE.version}) -> dist/ | Umami: ${UMAMI_ID || 'NOT SET'}`);

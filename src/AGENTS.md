@@ -2,6 +2,10 @@
 > L2 | Parent: ../AGENTS.md
 
 content.mjs: 提供双语文案和发布元数据。下载链接和安装指引共用版本及校验值。
+home.mjs: 用功能目录和截图生成中英文首页。
+llms.mjs: 用发布元数据生成安装助手说明。
+book.js: 用 Three.js 绘制书本与悬浮物。离屏时暂停。
+book.css: 定义书本场景、截图展台与全站响应式主题。
 icons.mjs: 提供内联 SVG 操作图标。
 site.js: 控制弹窗、复制、截图切换和移动导航。
 styles.css: 定义页面排版、色板和响应式布局。

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 官网双语文案与当前发布包的校验值。
- * [OUTPUT]: RELEASE、FACTS、COPY、LINKS、ORIGIN 与 buildLlmsTxt。
+ * [OUTPUT]: RELEASE、FACTS、COPY、LINKS 与 ORIGIN。
  * [POS]: 构建器和分享图共用发布信息与事实数字。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -8,18 +8,22 @@
 export const ORIGIN = 'https://sip.qiaomu.ai';
 
 export const RELEASE = {
-  version: '0.2.0',
-  build: 6,
-  date: '2026-12-12',
+  version: '0.3.3',
+  build: 12,
+  date: '2026-12-15',
   get dmgFilename() { return `Sip-${this.version}-macos-arm64.dmg`; },
+  get intelFilename() { return this.dmgFilename.replace('arm64','x86_64'); },
+  get intelUrl() { return this.dmgVersionedUrl.replace(this.dmgFilename,this.intelFilename); },
+  intelSize: '41.1 MB',
+  intelSha: '1fc0c7c1d1d67992e380f6b450ce26ff8dc68357048af64449263c5136ca792d',
   dmgLatestUrl: 'https://github.com/joeseesun/sip/releases/latest/download/Sip-macos-arm64.dmg',
   get dmgVersionedUrl() { return `https://github.com/joeseesun/sip/releases/download/v${this.version}/${this.dmgFilename}`; },
-  dmgSha256: '1e0765a8a0889eb2f4860f6b1910f5a540e5a96fe306eefc9b42c88cd6ab1d18',
-  dmgSize: '98.8 MB',
-  tarSha256: '5cbc630a57e0ec001f2e9bb8c6adf8abb33e416b4e0a41591425a8db41cfbd45',
+  dmgSha256: '75447f35d73721d863d95093963b8d3c159101c2c454bf146b2734271a27bbc8',
+  dmgSize: '38.2 MB',
+  tarSha256: '31ea3ae66899d2542102b2ff7df60ec63440d6c8d1cb50e276fb3ca70ec5154e',
   get releaseUrl() { return `${this.releasesUrl}/tag/v${this.version}`; },
   releasesUrl: 'https://github.com/joeseesun/sip/releases',
-  minMacOS: 'macOS 14+ (Apple Silicon)',
+  minMacOS: 'macOS 14+ (Apple Silicon / Intel)',
 };
 
 // 全站唯一的事实数字口径。改数字只改这里。
@@ -85,182 +89,8 @@ export const COPY = {
     },
     home: {
       title: 'Sip 细品 — macOS AI 信息学习客户端',
-      description: 'Sip（细品）是 macOS Apple Silicon 原生 AI 信息学习工作台：RSS 与全网精选、视频播客双语精读、离线电子书、本机 AI Agent 与图文知识卡片。',
-      eyebrow: `MACOS APPLE SILICON · V${RELEASE.version} · NATIVE WORKSPACE`,
-      h1Line1: '少刷信息流，',
-      h1Line2: '把好内容细品成知识。',
-      lead: '在 Mac 上读文章、看视频、听播客，也能翻阅本地电子书和微信读书划线。打开「随机漫步」，一次重遇一条值得细品的内容。',
+      description: 'Sip（细品）是 macOS 原生 AI 信息学习工作台：RSS 与全网精选、视频播客双语精读、离线电子书、本机 AI Agent 与图文知识卡片。',
       primaryCta: `下载 Sip v${RELEASE.version}`,
-      secondaryCta: '查看全部功能',
-      metaRow: [
-        ['平台', 'macOS 14+ (Apple Silicon)'],
-        ['版本', `v${RELEASE.version} · ${RELEASE.dmgSize}`],
-        ['签名状态', '已通过 Apple 公证'],
-        ['数据归属', '纯本地 SQLite · 零云端追踪'],
-      ],
-      heroFigure: {
-        alt: 'Sip 三栏极简桌面阅读工作台：左侧自由折叠与文件夹分组，中间即时双语列表，右侧无干扰全文与流式 AI 助手。',
-        caption: '三栏阅读工作台：订阅分组、双语列表、无干扰全文',
-        label: 'FIG. 00 — SIP NATIVE MACOS WORKSPACE',
-        meta: `1600 × 998 · v${RELEASE.version} · ${RELEASE.dmgSize}`,
-      },
-      facts: {
-        title: '不是概念稿，\n是正在运行的桌面应用。',
-      },
-      stats: [
-        [FACTS.sources, '内置精选信息源与博客', 'CURATED SOURCES'],
-        [`${FACTS.localAgents} 款`, '本机免 Key AI Agent 直连', 'LOCAL CLI AGENTS'],
-        [`${FACTS.cardThemes} 套`, '编辑级小红书图文卡片模板', 'CARD TEMPLATES'],
-        ['0 条', '个人阅读偏好上传云端', 'CLOUD PROFILING'],
-      ],
-      pillarsEyebrow: '02 — 能力',
-      pillarsTitle: '阅读、视听、藏书、提炼，\n一次收口。',
-      pillarsLead: '不再在 RSS 阅读器、播客软件、电子书工具与聊天窗口之间反复切屏。六个模块围绕「输入 → 理解 → 沉淀 → 复用」闭环。',
-      pillars: [
-        {
-          index: '01',
-          icon: 'rss',
-          title: 'RSS 与全网精选',
-          nameEn: 'RSS & CURATED FEEDS',
-          stage: '输入',
-          text: `内置 ${FACTS.sources} 精选源；支持导入 RSS、Atom、OPML，或直接订阅本地 Markdown 文件夹。分组可以调整顺序，英文标题可显示中文翻译。`,
-        },
-        {
-          index: '02',
-          icon: 'headphones',
-          title: '视频与播客双语精读',
-          nameEn: 'VIDEO & PODCAST',
-          stage: '输入',
-          text: '在「全部音视频」查看各频道更新；YouTube、Apple Podcasts、小宇宙可直接搜索预览，并共享 SubCast 社区双语字幕。',
-        },
-        {
-          index: '03',
-          icon: 'book_open',
-          title: '本地书架与微信读书',
-          nameEn: 'LOCAL BOOKS & WEREAD',
-          stage: '理解',
-          text: '离线内置 Foliate.js 与 PDF.js，可读 EPUB、PDF、Markdown、TXT、AZW3；连接微信读书后同步书架、进度、划线与想法。',
-        },
-        {
-          index: '04',
-          icon: 'cpu',
-          title: '本机 AI Agent 与多模型',
-          nameEn: 'LOCAL AGENTS & MODELS',
-          stage: '理解',
-          text: `免 API Key 自动复用本机已登录的 ${FACTS.localAgents} 款 CLI 代理（工具权限关闭，纯文本推理）；也支持 DeepSeek、OpenRouter 与任意 OpenAI 兼容接口。`,
-        },
-        {
-          index: '05',
-          icon: 'layers',
-          title: '金句海报与图文卡片',
-          nameEn: 'QUOTE POSTERS & CARDS',
-          stage: '沉淀',
-          text: `${FACTS.posterStyles} 款海报样式排版单句金句；长文与播客可拆成 1080×1440 图文卡片，内置 ${FACTS.cardThemes} 套模板与 4 款开源中文字体。`,
-        },
-        {
-          index: '06',
-          icon: 'compass',
-          title: '随机漫步',
-          nameEn: 'RANDOM WALK',
-          stage: '复用',
-          text: '一次抽一条书摘、一篇文章、一期播客或一个生词；英文内容可对照原文与译文，刚才错过的内容也能回看。',
-        },
-      ],
-      showcaseEyebrow: '03 — 界面',
-      showcaseTitle: '每一帧都是\n正在运行的界面。',
-      showcaseLead: '基于 Rust 原生内核与极简排印美学构建，支持可调字体行高、全键盘快捷键与按需开启的 AI 自动加工。',
-      showcases: [
-        {
-          id: 'companion',
-          index: 'A',
-          tab: '流式 AI 伴读',
-          title: '划线即问，流式深读不打断心流。',
-          desc: '右侧栏实时流式输出 AI 对话、精读与导读，支持随时切换本机 Agent 或云端模型；所有对话与提炼结果自动本地持久化，下次打开秒现。',
-          img: '/img/ai-companion.webp',
-          alt: 'Sip 细品分栏阅读与流式 AI 深度解读界面',
-          w: 956,
-          h: 974,
-          fig: { label: 'FIG. 01 — STREAMING COMPANION', caption: '956 × 974' },
-          ticks: ['选中即问，正文与对话并排', '毫秒级流式输出，随时续聊', '问答记录写入本地 SQLite'],
-        },
-        {
-          id: 'agents',
-          index: 'B',
-          tab: '本机 AI Agent',
-          title: '免配 API Key，直接复用你已有的 AI 订阅。',
-          desc: `自动检测本机已登录的 ${FACTS.localAgents} 款主流 CLI Agent（Claude Code、Codex、Antigravity CLI、Gemini CLI、Qwen Code、Kimi Code、OpenCode），工具权限全程关闭，安全纯文本推理。`,
-          img: '/img/local-agents.webp',
-          alt: 'Sip 细品自动识别 7 款本机 AI Agent 设置界面',
-          w: 940,
-          h: 558,
-          fig: { label: 'FIG. 02 — LOCAL CLI AGENTS', caption: '免 API Key' },
-          ticks: [`自动检测本机已登录 ${FACTS.localAgents} 款 CLI`, '工具执行权限全程关闭', '随时切换本机 Agent 或云端模型'],
-        },
-        {
-          id: 'cards',
-          index: 'C',
-          tab: '图文卡片工坊',
-          title: '把长文与播客编排成出版级知识卡片。',
-          desc: `内置 ${FACTS.cardThemes} 套瑞士与杂志感卡片模板及 4 款开源中文字体，首次生成自动本地缓存并可选匿名共享至社区，同频读者秒开免等待。`,
-          img: '/img/cards-progress.webp',
-          alt: 'Sip 细品小红书图文卡片精编进度与社区共享界面',
-          w: 682,
-          h: 774,
-          extraImg: '/img/card-themes.webp',
-          extraAlt: '8 套内置卡片主题与 4 款开源中文字体选择器',
-          extraW: 876,
-          extraH: 262,
-          fig: { label: 'FIG. 03 — CARD STUDIO', caption: '1080 × 1440' },
-          ticks: [`${FACTS.cardThemes} 套模板 · 4 款开源中文字体`, '首次生成即缓存到本地', 'Lightbox 翻页与批量导出'],
-        },
-        {
-          id: 'foryou',
-          index: 'D',
-          tab: '纯本地为你推荐',
-          title: '越读越懂你，但偏好从不离开这台 Mac。',
-          desc: `融合个人订阅、${FACTS.sources} 全网精选博客与精选好书三大内容池，支持按文章、视听、电子书筛选，毫秒级本地重排与无限「换一批」。`,
-          img: '/img/for-you.webp',
-          alt: 'Sip 细品纯本地隐私算法为你推荐页面',
-          w: 952,
-          h: 642,
-          fig: { label: 'FIG. 04 — LOCAL FOR YOU', caption: '952 × 642' },
-          ticks: ['融合订阅、精选博客与好书三池', '按文章 / 视听 / 电子书筛选', '偏好模型留在本机 SQLite'],
-        },
-      ],
-      scenesEyebrow: '04 — 场景',
-      scenesTitle: '一天里的三次细品。',
-      scenes: [
-        {
-          time: '07:40',
-          label: '通勤',
-          title: '把昨晚没听完的播客接着听',
-          text: '按频道记住播放倍速，双语字幕逐句对照；双击视频全屏，点字幕即跳到原声。离开屏幕也能听精读。',
-          page: 'features',
-          anchor: 'media',
-          linkLabel: '视频与播客',
-        },
-        {
-          time: '12:30',
-          label: '午休',
-          title: '读到关键段落，划线即问',
-          text: '右侧流式输出精读与导读，正文阅读位置不动；生成的导读自动缓存，明天再打开零等待、零重复消耗。',
-          page: 'features',
-          anchor: 'ai',
-          linkLabel: '流式 AI 伴读',
-        },
-        {
-          time: '22:40',
-          label: '睡前',
-          title: '留下一段，或重遇一段',
-          text: '把今天最想记住的一段做成三张卡片；也可以打开随机漫步，抽一条书摘、一篇文章或一个生词。',
-          page: 'features',
-          anchor: 'cards',
-          linkLabel: '卡片工坊',
-        },
-      ],
-      kbdIds: ['palette', 'settings', 'nav', 'save', 'read', 'dismiss'],
-      quoteText: '信息时代缺的从来不是订阅源，而是一张能让你沉下心来把一篇好文章、一集好播客、一本好书真正读透的安静书桌。',
-      quoteAuthor: '— Sip (细品) 设计理念',
       agentEyebrow: 'AGENT / 自动安装',
       agentTitle: '直接交给你的 AI Agent 安装并配置 Sip。',
       agentLead: '把下面这段提示词复制给 Claude Code、Codex、Antigravity 或任何具备终端能力的代理，它会自动校验 SHA-256 并完成安装，不需要 sudo，也不会关闭系统安全机制。',
@@ -269,44 +99,18 @@ export const COPY = {
       agentLlmsLabel: '查看机器可读说明 /llms.txt',
       agentPrompt: `请帮我安装并配置 macOS 桌面应用 Sip（细品）：
 1. 先阅读 ${LINKS.llms} 获取官方最新版本、安装步骤与说明。
-2. 从 ${RELEASE.dmgVersionedUrl} 下载 macOS Apple Silicon 安装镜像到 ~/Downloads/Sip-macos-arm64.dmg。
-3. 使用 shasum -a 256 校验镜像哈希，确认与官方发布页一致（v${RELEASE.version} 期望值：${RELEASE.dmgSha256}），不一致请立刻停止并告诉我。
+2. 先核对芯片。Intel Mac 从 ${RELEASE.intelUrl} 下载，保存为 ~/Downloads/${RELEASE.intelFilename}，校验值改用 ${RELEASE.intelSha}。Apple 芯片从 ${RELEASE.dmgVersionedUrl} 下载 macOS Apple Silicon 安装镜像到 ~/Downloads/${RELEASE.dmgFilename}。
+3. 使用 shasum -a 256 校验镜像哈希，确认与官方发布页一致（v${RELEASE.version} Apple 芯片期望值：${RELEASE.dmgSha256}），不一致请立刻停止并告诉我。
 4. 使用 hdiutil attach -nobrowse -readonly 挂载镜像，将 Sip.app 复制到 /Applications/Sip.app，再卸载镜像（全程不要使用 sudo，不要执行 xattr -cr 或关闭 Gatekeeper）。
 5. 告诉我安装位置。提醒我从「应用程序」打开 Sip，按 ⌘, 选择 AI 服务。`,
-      release: {
-        eyebrow: '06 — 发布',
-        title: '发布信息。',
-        lead: '以下规格全部来自当前发布包，可逐项核对。',
-        labels: {
-          version: '版本',
-          package: '安装包',
-          platform: '平台',
-          signing: '签名',
-          sha: 'SHA-256',
-          install: '安装步骤',
-        },
-        signingValue: 'Developer ID 签名，应用与 DMG 均已通过 Apple 公证',
-        installSummary: '下载镜像 → 校验哈希 → 将 Sip.app 拖入「应用程序」→ 打开后按 ⌘, 配置 AI',
-        panelEyebrow: 'FREE DOWNLOAD',
-        panelLink: 'GitHub 全部版本与更新说明',
-        agentLink: '交给 AI Agent 安装',
-      },
-      faqPreview: {
-        eyebrow: '07 — 常见问题',
-        title: '先问清楚，\n再决定下载。',
-        ids: ['free', 'platform', 'ai-setup', 'privacy', 'gatekeeper'],
-        more: '查看全部 {count} 条常见问题',
-      },
-      ethosCtaSecondary: '查看发布信息',
-      closingTitle: '现在就开始细品你的第一篇内容。',
-      closingText: '原生 macOS Apple Silicon 应用，支持应用内双轨增量热更新。免费下载，立即体验。',
+      signingValue: 'Developer ID 签名，应用与 DMG 均已通过 Apple 公证',
     },
     features: {
       title: '全部功能 — Sip 细品',
       description: 'Sip（细品）的六大模块：RSS 与全网精选、视频播客双语精读、本地书架与微信读书、本机 AI Agent、知识卡片工坊、为你推荐与随机漫步。',
       eyebrow: 'FEATURE ARCHITECTURE · 06 MODULES',
-      h1: '为深度信息学习\n而造的六个原生模块。',
-      lead: '所有能力围绕「输入 → 理解 → 沉淀 → 复用」闭环设计，渐进披露，默认安静，需要时一键呼出。',
+      h1: '在一个窗口里，读、听、记。',
+      lead: '从订阅一个作者开始，试着点一句字幕，或把书里的划线做成海报。',
       sections: [
         {
           index: '01',
@@ -317,6 +121,7 @@ export const COPY = {
           subtitle: '从每日信息噪音中挑出真正值得细读的长文',
           points: [
             `开箱内置乔木精选（含中文翻译与乔木改写版）、微信公众号、SubStack、36氪、Product Hunt 等 ${FACTS.sources} 优质源。`,
+            '订阅 X、微博、即刻、知乎和 Bluesky 上的作者。Hacker News 的讨论支持中英对照。',
             '导入 RSS、Atom 或 OPML，也可以直接选择本地 Markdown 文件夹。点击订阅旁的文件夹按钮即可整理分组和调整顺序。',
             '英文列表标题支持自动双语翻译；正文内置阅读净化、可调字体/字号/行高/栏宽与快捷键翻阅。',
             '侧边栏可一键收起至极简图标态，把最大视野留给正文与批注。',
@@ -369,11 +174,11 @@ export const COPY = {
             '内置 DeepSeek、OpenRouter（支持远程拉取模型目录、关键词搜索与一键钉选常用模型）以及任意 OpenAI 兼容接口。',
             'AI 对话、精读与导读全部支持毫秒级流式输出，所有问答记录自动持久化至本地 SQLite，随时续聊。',
           ],
-          img: '/img/local-agents.webp',
-          alt: 'Sip 本机 AI Agent 列表与状态检测',
-          w: 940,
-          h: 558,
-          fig: { label: 'FIG. 02 — LOCAL AGENTS', caption: '7 款 CLI · 纯文本推理 · 工具权限关闭' },
+          img: '/img/ai-companion.webp',
+          alt: 'Sip AI',
+          w: 956,
+          h: 974,
+          fig: { label: 'FIG. 02 — AI', caption: 'Sip · AI' },
           faqRefs: ['ai-setup', 'auto-gen'],
         },
         {
@@ -438,11 +243,11 @@ export const COPY = {
       closingSecondaryCta: '先看常见问题',
     },
     download: {
-      title: `下载 Sip 细品 — macOS Apple Silicon v${RELEASE.version}`,
-      description: `下载 Sip（细品）v${RELEASE.version} macOS Apple Silicon DMG 镜像，附官方 SHA-256 校验值、首次打开指引与 AI Agent 自动安装提示词。`,
+      title: `下载 Sip 细品 — macOS v${RELEASE.version}`,
+      description: `下载 Sip（细品）v${RELEASE.version} macOS DMG 镜像，附官方 SHA-256 校验值、首次打开指引与 AI Agent 自动安装提示词。`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: '下载 Sip 细品',
-      lead: '适用于搭载 Apple 芯片、运行 macOS 14 或更新版本的 Mac。已安装 Sip 的用户也可以在「设置 → 关于」检查更新。',
+      lead: '适用于搭载 Apple 芯片或 Intel 处理器、运行 macOS 14 或更新版本的 Mac。已安装 Sip 的用户也可以在「设置 → 关于」检查更新。',
       cardTitle: 'macOS Apple Silicon 正式镜像 (.dmg)',
       cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', '已通过 Apple 公证', RELEASE.dmgSize],
       primaryAction: `下载 ${RELEASE.dmgFilename}`,
@@ -474,7 +279,7 @@ export const COPY = {
       stepsTitle: '安装四步。',
       stepsLead: '全程不需要 sudo，也不需要关闭系统安全机制。',
       steps: [
-        `下载 ${RELEASE.dmgFilename}（${RELEASE.dmgSize}），可选在终端运行 shasum -a 256 核对上方官方校验值。`,
+        `按芯片下载对应的安装包，可选在终端运行 shasum -a 256 核对上方官方校验值。`,
         '双击打开镜像，将 Sip.app 拖入右侧「Applications（应用程序）」文件夹并推出镜像。',
         '从「应用程序」打开 Sip。首次启动时，如果系统询问是否打开，请确认应用名称和来源。',
         '启动后按 ⌘, 打开设置：若本机已安装 Claude Code / Codex / Gemini CLI 等代理，可直接「设为默认」免 API Key 使用；或填入 DeepSeek / OpenRouter Key。',
@@ -490,7 +295,7 @@ export const COPY = {
       faqRefsTitle: '相关问答',
       faqRefs: ['gatekeeper', 'update', 'platform'],
       otaTitle: '在应用内更新',
-      otaLead: `BUILD ${RELEASE.build} · ${RELEASE.date}。原生 macOS Apple Silicon 应用，支持应用内双轨增量热更新。`,
+      otaLead: `BUILD ${RELEASE.build} · ${RELEASE.date}。原生 macOS 应用，支持应用内双轨增量热更新。`,
       otaNote: '差分包只包含变化部分；当前版本不匹配时，应用会自动下载完整包。',
       otaPoints: [
         '进入「设置 → 关于」，点击「检查增量更新」。',
@@ -516,7 +321,7 @@ export const COPY = {
           id: 'platform',
           short: '支持哪些 Mac',
           q: '目前支持哪些系统与芯片？',
-          a: '支持搭载 Apple 芯片并运行 macOS 14 或更高版本的 Mac。',
+          a: '支持搭载 Apple 芯片或 Intel 处理器并运行 macOS 14 或更高版本的 Mac。',
         },
         {
           id: 'gatekeeper',
@@ -534,7 +339,7 @@ export const COPY = {
           id: 'privacy',
           short: '数据与隐私',
           q: '我的订阅、划线笔记和推荐偏好会上传云端吗？',
-          a: '不会。你的 RSS 列表、文章缓存、电子书划线、AI 对话历史与「为你推荐」偏好模型全部存储在本地 SQLite 数据库中，客户端不做行为画像采集。仅在你主动发起 AI 对话时发送对应上下文至你选择的模型服务商，或在开启社区共享时匿名共享字幕/卡片结构。',
+          a: '订阅、划线和推荐偏好保存在 Mac 上。社区共享默认开启，符合条件的字幕、导读、精读和知识卡片可能上传到 SubCast。在线翻译、云端转写和 AI 服务会接收对应文本、音频或上下文。处理私密材料时请避开这些功能。',
         },
         {
           id: 'subcast',
@@ -652,182 +457,8 @@ export const COPY = {
     },
     home: {
       title: 'Sip — Native macOS AI Learning Client',
-      description: 'Sip is a native macOS Apple Silicon learning workstation: RSS curation, bilingual video and podcast study, offline ebooks, local AI agents, and knowledge cards.',
-      eyebrow: `MACOS APPLE SILICON · V${RELEASE.version} · NATIVE WORKSPACE`,
-      h1Line1: 'Scroll less.',
-      h1Line2: 'Sip every good idea.',
-      lead: 'Read articles, watch videos, listen to podcasts and explore your books and WeRead highlights on Mac. Random Walk brings back one idea at a time.',
+      description: 'Sip is a native macOS learning workstation: RSS curation, bilingual video and podcast study, offline ebooks, local AI agents, and knowledge cards.',
       primaryCta: `Download Sip v${RELEASE.version}`,
-      secondaryCta: 'Explore all features',
-      metaRow: [
-        ['Platform', 'macOS 14+ (Apple Silicon)'],
-        ['Release', `v${RELEASE.version} · ${RELEASE.dmgSize}`],
-        ['Signing', 'Notarized by Apple'],
-        ['Storage', 'Local SQLite · Zero cloud profiling'],
-      ],
-      heroFigure: {
-        alt: 'Sip three-pane native desktop reading studio with a collapsible folder sidebar, bilingual feed list, and distraction-free reading with a streaming AI companion.',
-        caption: 'Three-pane reading desk: folders, bilingual list, quiet full text',
-        label: 'FIG. 00 — SIP NATIVE MACOS WORKSPACE',
-        meta: `1600 × 998 · v${RELEASE.version} · ${RELEASE.dmgSize}`,
-      },
-      facts: {
-        title: 'Not a concept deck.\nA running desktop app.',
-      },
-      stats: [
-        [FACTS.sources, 'Curated RSS & newsletter sources', 'CURATED SOURCES'],
-        [`${FACTS.localAgents} CLIs`, 'Local AI agents, zero API keys', 'LOCAL CLI AGENTS'],
-        [`${FACTS.cardThemes} Themes`, 'Editorial 1080×1440 card templates', 'CARD TEMPLATES'],
-        ['0 Bytes', 'Reading profile sent to any cloud', 'CLOUD PROFILING'],
-      ],
-      pillarsEyebrow: '02 — CAPABILITIES',
-      pillarsTitle: 'Read, watch, collect, distill —\nin one calm desk.',
-      pillarsLead: 'Stop bouncing between feed readers, podcast apps, ebook tools, and AI chat tabs. Six modules follow one loop: intake, comprehension, synthesis, and retention.',
-      pillars: [
-        {
-          index: '01',
-          icon: 'rss',
-          title: 'RSS & Curated Feeds',
-          nameEn: 'RSS & CURATED FEEDS',
-          stage: 'Intake',
-          text: `Import RSS and OPML, follow a local Markdown folder, or start from ${FACTS.sources} curated sources. Reorder subscription groups and translate headlines.`,
-        },
-        {
-          index: '02',
-          icon: 'headphones',
-          title: 'Video & Podcast Study',
-          nameEn: 'VIDEO & PODCAST',
-          stage: 'Intake',
-          text: 'Browse episodes from all your channels in one list. Double-click a video for full screen, jump to a caption, or listen to a deep read.',
-        },
-        {
-          index: '03',
-          icon: 'book_open',
-          title: 'Local books & WeRead',
-          nameEn: 'LOCAL BOOKS & WEREAD',
-          stage: 'Understand',
-          text: 'Read EPUB, PDF and Markdown files offline. Connect WeRead to browse your notes and popular highlights beside the local shelf.',
-        },
-        {
-          index: '04',
-          icon: 'cpu',
-          title: 'Local Agents & Models',
-          nameEn: 'LOCAL AGENTS & MODELS',
-          stage: 'Understand',
-          text: `Reuse your existing Claude Code, Codex, Antigravity CLI, Gemini CLI, Qwen Code, Kimi Code, or OpenCode subscription with zero API keys — or add DeepSeek, OpenRouter, or any OpenAI-compatible endpoint.`,
-        },
-        {
-          index: '05',
-          icon: 'layers',
-          title: 'Quote posters & card decks',
-          nameEn: 'QUOTE POSTERS & CARDS',
-          stage: 'Distill',
-          text: `Set a single quote in one of ${FACTS.posterStyles} layouts, then copy or save it. Turn longer reads and episodes into 1080×1440 cards with ${FACTS.cardThemes} themes.`,
-        },
-        {
-          index: '06',
-          icon: 'compass',
-          title: 'Random Walk',
-          nameEn: 'RANDOM WALK',
-          stage: 'Reuse',
-          text: 'Rediscover one passage, article, podcast or saved word at a time. Compare English previews with translations and go back to a previous pick.',
-        },
-      ],
-      showcaseEyebrow: '03 — INTERFACE',
-      showcaseTitle: 'Built native.\nCaptured straight from Sip.',
-      showcaseLead: 'Powered by a Rust core and disciplined editorial typography, with full keyboard control and granular automation toggles.',
-      showcases: [
-        {
-          id: 'companion',
-          index: 'A',
-          tab: 'Streaming AI',
-          title: 'Highlight to ask — streaming depth without leaving the page.',
-          desc: 'Stream AI answers, study guides, and deep reads in the companion pane, switch models mid-thread, and persist every conversation in local SQLite.',
-          img: '/img/ai-companion.webp',
-          alt: 'Sip split-pane article reader with live streaming AI companion',
-          w: 956,
-          h: 974,
-          fig: { label: 'FIG. 01 — STREAMING COMPANION', caption: '956 × 974' },
-          ticks: ['Ask from the selection, side by side', 'Streaming replies you can resume', 'Conversations saved to local SQLite'],
-        },
-        {
-          id: 'agents',
-          index: 'B',
-          tab: 'Local AI Agents',
-          title: 'Zero API keys — reuse the agents already on your Mac.',
-          desc: `Auto-detects ${FACTS.localAgents} installed local AI CLIs (Claude Code, Codex, Antigravity CLI, Gemini CLI, Qwen Code, Kimi Code, OpenCode) in strict text-only mode with tools disabled.`,
-          img: '/img/local-agents.webp',
-          alt: 'Sip settings displaying 7 detected local AI CLI agents',
-          w: 940,
-          h: 558,
-          fig: { label: 'FIG. 02 — LOCAL CLI AGENTS', caption: 'Zero API keys' },
-          ticks: [`Detects ${FACTS.localAgents} signed-in CLIs`, 'Tool execution stays off', 'Switch local agents or cloud models'],
-        },
-        {
-          id: 'cards',
-          index: 'C',
-          tab: 'Card Studio',
-          title: 'Distill long reads into publication-grade knowledge cards.',
-          desc: `Choose from ${FACTS.cardThemes} editorial templates and 4 open-source CJK typefaces. Generated decks cache locally and optionally share anonymously with the community.`,
-          img: '/img/cards-progress.webp',
-          alt: 'Sip visual card deck generation progress and community cache',
-          w: 682,
-          h: 774,
-          extraImg: '/img/card-themes.webp',
-          extraAlt: '8 editorial card themes and 4 open-source CJK font options',
-          extraW: 876,
-          extraH: 262,
-          fig: { label: 'FIG. 03 — CARD STUDIO', caption: '1080 × 1440' },
-          ticks: [`${FACTS.cardThemes} themes · 4 open-source CJK fonts`, 'Cached locally after first render', 'Lightbox review and batch export'],
-        },
-        {
-          id: 'foryou',
-          index: 'D',
-          tab: 'Local For You',
-          title: 'Smarter recommendations that never leave your Mac.',
-          desc: `Ranks articles, podcasts, videos, and ebooks locally across three content pools — your subscriptions, ${FACTS.sources} curated blogs, and curated books — with instant filters and infinite refresh.`,
-          img: '/img/for-you.webp',
-          alt: 'Sip local privacy-preserving For You feed',
-          w: 952,
-          h: 642,
-          fig: { label: 'FIG. 04 — LOCAL FOR YOU', caption: '952 × 642' },
-          ticks: ['Subscriptions, curated blogs, books', 'Filter by article, media, or ebook', 'Ranking stays in local SQLite'],
-        },
-      ],
-      scenesEyebrow: '04 — DAY',
-      scenesTitle: 'Three sips in one day.',
-      scenes: [
-        {
-          time: '07:40',
-          label: 'Commute',
-          title: 'Catch up on the episode you left unfinished',
-          text: 'Playback speed is remembered per show, with bilingual subtitles line by line. Double-click for full screen, tap a caption to jump to the source, or listen to a deep read off-screen.',
-          page: 'features',
-          anchor: 'media',
-          linkLabel: 'Video & podcast',
-        },
-        {
-          time: '12:30',
-          label: 'Lunch',
-          title: 'Highlight a key passage, then ask',
-          text: 'The companion pane streams study guides and deep reads while your reading position stays put. Generated guides cache locally, so tomorrow opens with zero wait.',
-          page: 'features',
-          anchor: 'ai',
-          linkLabel: 'Streaming AI',
-        },
-        {
-          time: '22:40',
-          label: 'Bedtime',
-          title: 'Keep one passage, or meet one again',
-          text: 'Turn the paragraph worth remembering into a small deck, or open Random Walk for one quote, article, episode or saved word.',
-          page: 'features',
-          anchor: 'cards',
-          linkLabel: 'Card studio',
-        },
-      ],
-      kbdIds: ['palette', 'settings', 'nav', 'save', 'read', 'dismiss'],
-      quoteText: 'We never lacked another feed. What we lacked was one quiet desk where an article, a podcast, and a book can turn into lasting clarity.',
-      quoteAuthor: '— Sip Design Ethos',
       agentEyebrow: 'AGENT / HANDOFF',
       agentTitle: 'Let your AI coding agent install Sip for you.',
       agentLead: 'Paste this prompt into Claude Code, Codex, Antigravity, or any terminal-capable agent. It verifies the official SHA-256 and installs cleanly — no sudo, no Gatekeeper bypass.',
@@ -836,37 +467,11 @@ export const COPY = {
       agentLlmsLabel: 'Read machine-readable /llms.txt',
       agentPrompt: `Please install and set up the macOS desktop app Sip:
 1. Read ${LINKS.llms} first for the latest release metadata and verified install steps.
-2. Download the macOS Apple Silicon DMG from ${RELEASE.dmgVersionedUrl} to ~/Downloads/Sip-macos-arm64.dmg.
-3. Verify the file with shasum -a 256 against the official checksum (v${RELEASE.version} expected: ${RELEASE.dmgSha256}). Stop immediately and report if it does not match.
+2. Check the Mac chip. Download ${RELEASE.intelUrl} for Intel or ${RELEASE.dmgVersionedUrl} for Apple Silicon into ~/Downloads, keeping the original filename.
+3. Verify the file with shasum -a 256 against the official checksum (v${RELEASE.version} Intel: ${RELEASE.intelSha}, Apple Silicon: ${RELEASE.dmgSha256}). Stop immediately and report if it does not match.
 4. Mount the DMG with hdiutil attach -nobrowse -readonly, copy Sip.app to /Applications/Sip.app, and detach the volume (do NOT use sudo, do NOT run xattr -cr or disable Gatekeeper).
 5. Confirm where Sip is installed. Remind me to open it from Applications and press ⌘, to choose an AI service.`,
-      release: {
-        eyebrow: '06 — RELEASE',
-        title: 'Release facts.',
-        lead: 'Every value below comes from the current published build, so each one can be checked.',
-        labels: {
-          version: 'Version',
-          package: 'Package',
-          platform: 'Platform',
-          signing: 'Signing',
-          sha: 'SHA-256',
-          install: 'Install',
-        },
-        signingValue: 'Developer ID signed; app and DMG notarized by Apple',
-        installSummary: 'Download → verify hash → drag Sip.app into Applications → press ⌘, to configure AI',
-        panelEyebrow: 'FREE DOWNLOAD',
-        panelLink: 'All releases & notes on GitHub',
-        agentLink: 'Hand off to an AI agent',
-      },
-      faqPreview: {
-        eyebrow: '07 — FAQ',
-        title: 'Ask first.\nThen download.',
-        ids: ['free', 'platform', 'ai-setup', 'privacy', 'gatekeeper'],
-        more: 'See all {count} questions',
-      },
-      ethosCtaSecondary: 'View release facts',
-      closingTitle: 'Start sipping your first deep read today.',
-      closingText: 'Native macOS Apple Silicon build with signed dual-track OTA updates. Free to download.',
+      signingValue: 'Developer ID signed; app and DMG notarized by Apple',
     },
     features: {
       title: 'Features — Sip',
@@ -884,6 +489,7 @@ export const COPY = {
           subtitle: 'Filter the noise down to writing worth keeping',
           points: [
             `${FACTS.sources} built-in sources including Qiaomu Picks (with Chinese translations), WeChat public accounts, SubStack, 36Kr and Product Hunt.`,
+            'Follow creators on X, Weibo, Jike, Zhihu and Bluesky. Read Hacker News discussions with bilingual comments.',
             'Import RSS, Atom or OPML, subscribe to a local Markdown folder, and reorder subscription groups from the folder button beside each feed.',
             'Automatic bilingual headline translation, reader-mode extraction, and customizable typography, size, line height and column width.',
             'Collapsible icon-only sidebar gives full horizontal breathing room to reading and notes.',
@@ -936,11 +542,11 @@ export const COPY = {
             'First-class DeepSeek, OpenRouter model catalog search and pinning, and custom OpenAI-compatible endpoints.',
             'All AI chats, study guides, and deep reads stream live and persist automatically to local SQLite.',
           ],
-          img: '/img/local-agents.webp',
-          alt: 'Sip local AI CLI agent detection panel',
-          w: 940,
-          h: 558,
-          fig: { label: 'FIG. 02 — LOCAL AGENTS', caption: '7 CLIs · text-only · tools disabled' },
+          img: '/img/ai-companion.webp',
+          alt: 'Sip AI',
+          w: 956,
+          h: 974,
+          fig: { label: 'FIG. 02 — AI', caption: 'Sip · AI' },
           faqRefs: ['ai-setup', 'auto-gen'],
         },
         {
@@ -1005,11 +611,11 @@ export const COPY = {
       closingSecondaryCta: 'Read the FAQ',
     },
     download: {
-      title: `Download Sip — macOS Apple Silicon v${RELEASE.version}`,
-      description: `Download Sip v${RELEASE.version} for macOS Apple Silicon (.dmg) with verified SHA-256 checksum, first-launch notes, and AI agent handoff prompt.`,
+      title: `Download Sip — macOS v${RELEASE.version}`,
+      description: `Download Sip v${RELEASE.version} for macOS (.dmg) with verified SHA-256 checksum, first-launch notes, and AI agent handoff prompt.`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: 'Download Sip',
-      lead: 'For Apple silicon Macs running macOS 14 or later. Already have Sip? Check for updates in Settings → About.',
+      lead: 'For Apple silicon and Intel Macs running macOS 14 or later. Already have Sip? Check for updates in Settings → About.',
       cardTitle: 'macOS Apple Silicon Disk Image (.dmg)',
       cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', 'Notarized by Apple', RELEASE.dmgSize],
       primaryAction: `Download ${RELEASE.dmgFilename}`,
@@ -1041,7 +647,7 @@ export const COPY = {
       stepsTitle: 'Four steps.',
       stepsLead: 'No sudo, and no need to disable macOS security.',
       steps: [
-        `Download ${RELEASE.dmgFilename} (${RELEASE.dmgSize}) and optionally verify its SHA-256 hash above.`,
+        `Download the disk image for your processor and optionally verify its SHA-256 hash above.`,
         'Open the disk image, drag Sip.app into Applications, and eject the volume.',
         'Open Sip from Applications. Confirm the app name and source if macOS asks on first launch.',
         'Press ⌘, inside Sip to pick an installed local AI Agent (zero API keys) or configure DeepSeek / OpenRouter.',
@@ -1057,7 +663,7 @@ export const COPY = {
       faqRefsTitle: 'Related questions',
       faqRefs: ['gatekeeper', 'update', 'platform'],
       otaTitle: 'In-app updates',
-      otaLead: `BUILD ${RELEASE.build} · ${RELEASE.date}. Native macOS Apple Silicon app with signed dual-track incremental updates.`,
+      otaLead: `BUILD ${RELEASE.build} · ${RELEASE.date}. Native macOS app with signed dual-track incremental updates.`,
       otaNote: 'A patch contains only what changed; when the installed version does not match, the app downloads the full archive instead.',
       otaPoints: [
         'Check for updates in Settings → About.',
@@ -1083,7 +689,7 @@ export const COPY = {
           id: 'platform',
           short: 'Macs',
           q: 'Which systems are supported?',
-          a: 'Sip runs on Apple silicon Macs with macOS 14 or later.',
+          a: 'Sip runs on Apple silicon and Intel Macs with macOS 14 or later.',
         },
         {
           id: 'gatekeeper',
@@ -1101,7 +707,7 @@ export const COPY = {
           id: 'privacy',
           short: 'Privacy',
           q: 'Are my feeds, highlights, or preferences uploaded?',
-          a: 'No. Your feeds, cached articles, book highlights, AI chats, and For You ranking signals stay in your local SQLite database. Context is sent only to the model provider you explicitly invoke, or anonymized when you opt into shared transcripts/cards.',
+          a: 'Your feeds, highlights and reading preferences stay on your Mac. Community sharing is on by default. Eligible transcripts, guides, deep reads and card decks may be uploaded to SubCast. Online translation, cloud transcription and AI services receive the relevant text, audio or context. Avoid these features for confidential material.',
         },
         {
           id: 'subcast',
@@ -1180,55 +786,3 @@ export const COPY = {
     },
   },
 };
-
-export function buildLlmsTxt() {
-  return `# Sip (细品)
-
-> Native macOS (Apple Silicon) AI information-learning workstation unifying RSS curation, bilingual video/podcast transcripts, an offline ebook library, streaming AI companion, and visual knowledge cards.
-
-- Official Website: ${ORIGIN}/
-- English Website: ${ORIGIN}/en/
-- Download Page: ${ORIGIN}/download/
-- Features Overview: ${ORIGIN}/features/
-- FAQ: ${ORIGIN}/faq/
-- GitHub Releases: ${LINKS.releases}
-- Website Source (MIT): ${LINKS.websiteRepo}
-
-## Latest Release
-- Version: v${RELEASE.version} (build ${RELEASE.build}, released ${RELEASE.date})
-- Supported OS: ${RELEASE.minMacOS}
-- Signing Status: Developer ID signed and notarized by Apple (app and DMG)
-- Direct Latest DMG: ${RELEASE.dmgLatestUrl}
-- Versioned DMG: ${RELEASE.dmgVersionedUrl}
-- File Size: ${RELEASE.dmgSize}
-- DMG SHA-256: ${RELEASE.dmgSha256}
-- OTA Archive SHA-256: ${RELEASE.tarSha256}
-
-## Verified macOS Installation Steps (For Humans & AI Agents)
-1. Download the official disk image:
-   curl -fL ${RELEASE.dmgVersionedUrl} -o "$HOME/Downloads/Sip-macos-arm64.dmg"
-2. Verify SHA-256 integrity before mounting (expected ${RELEASE.dmgSha256}):
-   shasum -a 256 "$HOME/Downloads/Sip-macos-arm64.dmg"
-3. Mount read-only, copy Sip.app to /Applications, and detach (never use sudo, never run xattr -cr, never disable Gatekeeper):
-   MOUNT_POINT=$(hdiutil attach -nobrowse -readonly "$HOME/Downloads/Sip-macos-arm64.dmg" | awk '/\\/Volumes\\//{print substr($0, index($0, "/Volumes/"))}')
-   If Sip already exists, quit it and confirm replacement in Finder. For a new install, run ditto "$MOUNT_POINT/Sip.app" /Applications/Sip.app
-   hdiutil detach "$MOUNT_POINT" -quiet
-4. Human step — first launch & AI setup:
-   - Open Sip from Applications. Stop if macOS cannot verify the signature.
-   - Press Cmd+, inside Sip to select an already-authenticated local AI CLI agent (Claude Code, Codex, Antigravity CLI, Gemini CLI, Qwen Code, Kimi Code, or OpenCode — no API key needed) or configure DeepSeek / OpenRouter / OpenAI-compatible API keys.
-
-## Core Capabilities
-- RSS & Curated Feeds: ${FACTS.sources} built-in sources, OPML import/export, sortable groups, reader extraction, bilingual headlines.
-- Video & Podcast Study: combined episode list, full-screen video, per-show speed, read-aloud and optional Cohere Nano local transcription with timestamps.
-- Books & Quotes: local books, WeRead highlights, chapter browsing and ${FACTS.posterStyles} quote poster styles.
-- Local AI & Multi-Model: ${FACTS.localAgents} local CLI agents (tools disabled, text-only), DeepSeek, OpenRouter model catalog search/pinning, SQLite chat persistence.
-- Visual Knowledge Cards: ${FACTS.cardThemes} editorial 1080x1440 templates, 4 open-source CJK fonts (LXGW WenKai, Noto Serif SC, Noto Sans SC, Smiley Sans), Lightbox review, batch export.
-- Random Walk: revisit one quote, article, episode or word at a time with original and translated previews.
-
-## Author & Links
-- Creator: Joe (向阳乔木 / joeseesun)
-- Blog: ${LINKS.blog}
-- X: ${LINKS.x}
-- Picks Directory: ${LINKS.tuijian}
-`;
-}

@@ -1,3 +1,7 @@
+# [INPUT]: main 分支和锁定的 npm 依赖。
+# [OUTPUT]: 发布静态站并验证线上路由。
+# [POS]: 官网部署入口。验证失败后还原备份。
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
 name: Deploy sip.qiaomu.ai
 
 on:
@@ -27,6 +31,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - run: npm ci --no-audit --no-fund
 
       - name: Build static site
         run: npm run build
@@ -119,7 +125,7 @@ jobs:
             echo "FAIL: Could not find versioned styles.css or site.js in live /"
             exit 1
           fi
-          for asset in "$CSS_PATH" "$JS_PATH"; do
+          for asset in "$CSS_PATH" "$JS_PATH" book.js img/book.webp; do
             code=$(curl --retry 2 --retry-delay 2 -sS -o /dev/null -w "%{http_code}" "https://sip.qiaomu.ai/${asset}")
             echo "${code}  /${asset}"
             if [ "$code" != "200" ]; then

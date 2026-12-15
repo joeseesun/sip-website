@@ -7,11 +7,13 @@ Official bilingual static website for **Sip (细品)**, a native macOS AI inform
 - Machine-readable guide: https://sip.qiaomu.ai/llms.txt
 
 ## Design & Architecture
-- **Style**: Paloma Index editorial layout, using the orange Sip ribbon logo from the app. See [DESIGN.md](DESIGN.md).
-- **Stack**: Zero-dependency Node.js 20+ static generator (`build.mjs`) emitting 8 bilingual HTML routes (`zh` + `en`), `/404.html`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, and `/manifest.webmanifest`.
+- **Style**: An interactive Three.js book and real Sip screenshots, using the orange Sip ribbon logo from the app. See [DESIGN.md](DESIGN.md).
+- **Stack**: Node.js 20+ and esbuild static generator (`build.mjs`) emitting 8 bilingual HTML routes (`zh` + `en`), `/404.html`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, and `/manifest.webmanifest`.
 
 ## Local Development
 ```bash
+npm ci
+npm run poster  # Refresh the fallback after scene changes (requires Chrome)
 npm run build   # Build static site into dist/
 npm run dev     # Build and serve at http://localhost:4173
 npm run images  # Regenerate icons and WebP screenshots via Pillow

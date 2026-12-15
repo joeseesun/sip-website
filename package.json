@@ -1,6 +1,6 @@
 {
   "name": "sip-website",
-  "version": "0.2.0",
+  "version": "0.3.3",
   "private": true,
   "type": "module",
   "description": "Official static website for Sip (细品) — sip.qiaomu.ai",
@@ -10,9 +10,15 @@
     "images": "python3 scripts/make-images.py",
     "og": "node scripts/make-og.mjs",
     "check:analytics": "node scripts/check-analytics.mjs",
-    "deploy": "bash scripts/deploy.sh"
+    "deploy": "bash scripts/deploy.sh",
+    "poster": "node scripts/poster.mjs"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1",
+    "three": "0.180.0"
   }
 }

@@ -1,6 +1,6 @@
 # Sip 官网
-Node.js 20+ 静态构建。正式站为 https://sip.qiaomu.ai/。
-- src/ 提供中英文文案、样式与页面交互。
+Node.js 20+ 与 esbuild 0.25.12 静态构建。正式站为 https://sip.qiaomu.ai/。
+- src/ 提供中英文文案、样式与页面交互。首页单独加载 Three.js 0.180.0。
 - assets/ 保存客户端标志和示例窗口截图。
 - public/ 存放发布用图标、截图与分享图。
 - scripts/ 生成资源、验证统计并同步到站点。
@@ -11,6 +11,7 @@ Node.js 20+ 静态构建。正式站为 https://sip.qiaomu.ai/。
 - umami-id.txt 标识本站的独立统计项目。
 
 发布前核对安装包签名、公证、版本和哈希。
+先运行 npm ci。更改场景后运行 npm run poster。
 运行 npm run og、npm run build 和 npm run check:analytics。
 推送或合并到 main 自动触发 GitHub Actions 发布（云端沙箱勿尝试直连 myvps SSH，勿提交 preview/、release/ 等临时产物）。
 上线后复核八条路由及下载文件。
