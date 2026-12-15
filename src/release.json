@@ -1,12 +1,12 @@
 {
-  "version": "0.3.4",
-  "tag": "v0.3.4",
-  "build": 13,
-  "installerBuild": 13,
+  "version": "0.3.5",
+  "tag": "v0.3.5",
+  "build": 14,
+  "installerBuild": 14,
   "date": "2026-12-15",
-  "dmgSize": "38.2 MB",
-  "dmgSha256": "7d7c3d845d1077a75f544292052ee024174de3568395eb96656210400282bbf5",
-  "intelSize": "41.1 MB",
-  "intelSha": "c5a33e3a15f1bd12b5b5bc755fc513606017427330f7b5291b94adc3e1338ef6",
-  "tarSha256": "eef10c82aab87ffa8de67d80c4c2653d6e6f33086ce701400241c436d958100f"
+  "dmgSize": "38.6 MB",
+  "dmgSha256": "d138a359255478c11129fd8605ba9eae5979ab81f217de0ed38a27f9a32c5698",
+  "intelSize": "41.6 MB",
+  "intelSha": "44d078f508285df4242acc8e65a5a4afabb5f809e72b2fc5a05f8665cc92555a",
+  "tarSha256": "812798d3fa1e071d4d87f2edd2cba6cf84a5a75decb3bf7dc51d6b18d248d4c4"
 }
