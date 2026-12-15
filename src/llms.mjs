@@ -9,7 +9,7 @@ import {FACTS, LINKS, ORIGIN, RELEASE} from './content.mjs';
 export function buildLlmsTxt() {
   return `# Sip (细品)
 
-> Native macOS (Apple Silicon and Intel) AI information-learning workstation unifying RSS curation, bilingual video/podcast transcripts, an offline ebook library, streaming AI companion, and visual knowledge cards.
+> A Mac reader for articles, podcasts and books with bilingual transcripts, offline reading and AI-assisted notes.
 
 - Official Website: ${ORIGIN}/
 - English Website: ${ORIGIN}/en/
@@ -20,11 +20,12 @@ export function buildLlmsTxt() {
 - Website Source (MIT): ${LINKS.websiteRepo}
 
 ## Latest Release
-- Version: v${RELEASE.version} (build ${RELEASE.build}, released ${RELEASE.date})
+- Version: ${RELEASE.tag} (build ${RELEASE.build}, released ${RELEASE.date})
 - Supported OS: ${RELEASE.minMacOS}
 - Signing Status: Developer ID signed and notarized by Apple (app and DMG)
 - Intel DMG: ${RELEASE.intelUrl} (SHA-256: ${RELEASE.intelSha})
-- Apple Silicon Latest DMG: ${RELEASE.dmgLatestUrl}
+- Release notes: ${RELEASE.releaseUrl}
+- Installer build: ${RELEASE.installerBuild}
 - Versioned DMG: ${RELEASE.dmgVersionedUrl}
 - File Size: ${RELEASE.dmgSize}
 - DMG SHA-256: ${RELEASE.dmgSha256}

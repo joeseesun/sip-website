@@ -18,20 +18,20 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
     ['cards-progress','layers',t('知识卡片','Cards'),t('把文章或播客提炼成一组图文卡片，逐页预览再导出。','Turn an article or episode into illustrated cards and review each page before export.')]
   ];
   const entries=[
-    [t('关注你想读的人','Follow people, too'),t(`从 ${FACTS.sources} 个精选源中挑选，或直接订阅 X、即刻、微博和知乎上的作者。Hacker News 评论也能双语对照。`,'Follow RSS feeds and creators on X, Jike, Weibo and Zhihu. Read Hacker News comments in two languages.')],
+    [t('订阅作者','Follow people, too'),t(`从 ${FACTS.sources} 个精选源中挑选，或直接订阅 X、即刻、微博和知乎上的作者。Hacker News 评论也能双语对照。`,'Follow RSS feeds and creators on X, Jike, Weibo and Zhihu. Read Hacker News comments in two languages.')],
     [t('点一句，听原声','Replay a line'),t('看 YouTube、听播客，跟着双语字幕读。点一句回到那一秒，再跟读一遍。','Read bilingual transcripts alongside podcasts and YouTube. Click a sentence to replay it and practice aloud.')],
-    [t('装下你的书架','Bring your library'),t('拖入 EPUB 或 PDF，离线翻阅。也能同步微信读书划线，按章节找回当时的想法。','Drop in an EPUB or PDF for offline reading, or revisit your WeRead highlights by chapter.')],
-    [t('让 AI 读懂上下文','Ask in context'),t('接入本机 Codex、Claude Code 等工具，给问答、翻译和章节切分分别选择模型。','Connect Codex or Claude Code and choose different models for questions, translation and chapters.')],
+    [t('离线读书','Bring your library'),t('拖入 EPUB 或 PDF，离线翻阅。也能同步微信读书划线，按章节找回当时的想法。','Drop in an EPUB or PDF for offline reading, or revisit your WeRead highlights by chapter.')],
+    [t('在原文旁提问','Ask in context'),t('接入本机 Codex、Claude Code 等工具，给问答、翻译和章节切分分别选择模型。','Connect Codex or Claude Code and choose different models for questions, translation and chapters.')],
     [t('把好句做成海报','Share a passage'),t(`单句有 ${FACTS.posterStyles} 种海报样式。想分享整篇文章，就用 AI 整理成一组知识卡片。`,'Choose a poster style for a quote or make a set of cards from an entire article.')],
-    [t('和旧收藏重逢','Rediscover a favorite'),t('打开随机漫步，一次重读一句划线、一篇收藏或一段播客。用 ⌘K 随时搜回原文。','Random Walk brings back one highlight, story or episode at a time. Press ⌘K to search your collection.')]
+    [t('重读旧收藏','Rediscover a favorite'),t('打开随机漫步，一次重读一句划线、一篇收藏或一段播客。用 ⌘K 随时搜回原文。','Random Walk brings back one highlight, story or episode at a time. Press ⌘K to search your collection.')]
   ];
   return `
     <section class="sky">
       <div class="wrap opening">
         <div class="intro">
-          <a class="edition" href="${RELEASE.releaseUrl}"><i></i>Sip v${RELEASE.version}<span>${t('新版发布','What’s new')}</span> ↗</a>
-          <h1>${t('少一点刷屏，','Scroll less.')}<br>${t('多一点<em>细品。</em>','<em>Sip slowly.</em>')}</h1>
-          <p>${t('在 Mac 上读文章、刷动态、听播客、翻电子书。<br>让 AI 陪你精读，把喜欢的段落变成知识卡片。','One Mac app for feeds, social posts, podcasts and books. Ask AI about a passage or turn it into cards to keep.')}</p>
+          <a class="edition" href="${RELEASE.releaseUrl}"><i></i>Sip ${RELEASE.tag}<span>${t('更新记录','What’s new')}</span> ↗</a>
+          <h1>${t('像读书一样','Read your')}<br>${t('<em>读播客。</em>','<em>podcasts.</em>')}</h1>
+          <p>${t('点一句双语字幕，回到访谈的那一秒。<br>在 Mac 上，把播客、文章和电子书放在一起读。','Click a line in a bilingual transcript to hear it again. Keep podcasts, articles and books together on your Mac.')}</p>
           <div class="actions">
             <a class="btn btn-ink" href="${RELEASE.dmgVersionedUrl}" data-track-click="download-dmg-hero">${apple}${t('免费下载 Mac 版','Download for Mac')}</a>
             <a class="btn btn-outline" href="#evidence">${t('探索功能','Take a tour')}<span>↓</span></a>
@@ -57,13 +57,13 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
       </div>
     </section>
     <section class="wrap tour" id="modules">
-      <h2>${t('从发现好内容，到记住它。','From discovery to recall.')}</h2>
+      <h2>${t('在 Sip 里，你可以这样读。','Six ways to read with Sip.')}</h2>
       <div class="topics">${COPY[lang].features.sections.map(({id,icon:symbol},i)=>`
         <a href="${link}#${id}"><b>${icon(symbol)}</b>${icon('arrow_up_right')}<h3>${entries[i][0]}</h3><p>${entries[i][1]}</p></a>`).join('')}</div>
     </section>
     <section class="finale wrap" id="release">
       <div class="fan">${['forest','verse','ticket','vermilion'].map(id=>`<img width="162" height="216" decoding="async" alt="" src="${assetUrl('/img/'+id+'.jpg')}">`).join('')}</div>
-      <h2>${t('下一句，值得细品。','Keep the words that matter.')}</h2>
+      <h2>${t('把喜欢的那句，做成海报。','Make a poster from a favorite line.')}</h2>
       <a class="btn btn-ink" href="${download}">${apple}${t('下载 Sip','Get Sip')} v${RELEASE.version}</a>
       <a class="source" href="${LINKS.repo}">${icon('github')} GitHub</a>
     </section>`;

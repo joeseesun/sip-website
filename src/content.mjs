@@ -1,27 +1,21 @@
 /**
- * [INPUT]: 官网双语文案与当前发布包的校验值。
+ * [INPUT]: release.json 发布元数据与官网双语文案。
  * [OUTPUT]: RELEASE、FACTS、COPY、LINKS 与 ORIGIN。
  * [POS]: 构建器和分享图共用发布信息与事实数字。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
-// Bilingual content & release facts for Sip (细品) — sip.qiaomu.ai
+import {readFileSync} from 'node:fs';
+const release = JSON.parse(readFileSync(new URL('./release.json', import.meta.url)));
 export const ORIGIN = 'https://sip.qiaomu.ai';
 
 export const RELEASE = {
-  version: '0.3.4',
-  build: 13,
-  date: '2026-12-15',
+  ...release,
   get dmgFilename() { return `Sip-${this.version}-macos-arm64.dmg`; },
   get intelFilename() { return this.dmgFilename.replace('arm64','x86_64'); },
   get intelUrl() { return this.dmgVersionedUrl.replace(this.dmgFilename,this.intelFilename); },
-  intelSize: '41.1 MB',
-  intelSha: 'c5a33e3a15f1bd12b5b5bc755fc513606017427330f7b5291b94adc3e1338ef6',
-  dmgLatestUrl: 'https://github.com/joeseesun/sip/releases/latest/download/Sip-macos-arm64.dmg',
   get dmgVersionedUrl() { return `https://github.com/joeseesun/sip/releases/download/v${this.version}/${this.dmgFilename}`; },
-  dmgSha256: '7d7c3d845d1077a75f544292052ee024174de3568395eb96656210400282bbf5',
-  dmgSize: '38.2 MB',
   tarSha256: 'eef10c82aab87ffa8de67d80c4c2653d6e6f33086ce701400241c436d958100f',
-  get releaseUrl() { return `${this.releasesUrl}/tag/v${this.version}`; },
+  get releaseUrl() { return `${this.releasesUrl}/tag/${this.tag}`; },
   releasesUrl: 'https://github.com/joeseesun/sip/releases',
   minMacOS: 'macOS 14+ (Apple Silicon / Intel)',
 };
@@ -88,12 +82,12 @@ export const COPY = {
       ],
     },
     home: {
-      title: 'Sip 细品 — macOS AI 信息学习客户端',
-      description: 'Sip（细品）是 macOS 原生 AI 信息学习工作台：RSS 与全网精选、视频播客双语精读、离线电子书、本机 AI Agent 与图文知识卡片。',
+      title: 'Sip 细品 — 在 Mac 上读文章、听播客、看电子书',
+      description: '在 Mac 上订阅文章和播客，离线读书。点一句双语字幕回听原声，选中一段原文向 AI 提问。',
       primaryCta: `下载 Sip v${RELEASE.version}`,
       agentEyebrow: 'AGENT / 自动安装',
-      agentTitle: '直接交给你的 AI Agent 安装并配置 Sip。',
-      agentLead: '把下面这段提示词复制给 Claude Code、Codex、Antigravity 或任何具备终端能力的代理，它会自动校验 SHA-256 并完成安装，不需要 sudo，也不会关闭系统安全机制。',
+      agentTitle: '让 AI 助手安装 Sip',
+      agentLead: '复制下面的步骤给 Codex 或 Claude Code。安装前，助手会核对 Mac 芯片和安装包的 SHA-256。',
       agentCopy: '复制给 Agent',
       agentCopied: '已复制提示词',
       agentLlmsLabel: '查看机器可读说明 /llms.txt',
@@ -107,24 +101,24 @@ export const COPY = {
     },
     features: {
       title: '全部功能 — Sip 细品',
-      description: 'Sip（细品）的六大模块：RSS 与全网精选、视频播客双语精读、本地书架与微信读书、本机 AI Agent、知识卡片工坊、为你推荐与随机漫步。',
-      eyebrow: 'FEATURE ARCHITECTURE · 06 MODULES',
-      h1: '在一个窗口里，读、听、记。',
+      description: 'Sip（细品）的六大模块：RSS 与作者订阅、视频播客双语精读、本地书架与微信读书、本机 AI Agent、知识卡片工坊、为你推荐与随机漫步。',
+      eyebrow: 'SIP FOR MAC',
+      h1: '从一句字幕，回到那段对话。',
       lead: '从订阅一个作者开始，试着点一句字幕，或把书里的划线做成海报。',
       sections: [
         {
           index: '01',
           id: 'rss',
           icon: 'rss',
-          title: 'RSS 与全网精选',
+          title: 'RSS 与作者订阅',
           nameEn: 'RSS & CURATED FEEDS',
-          subtitle: '从每日信息噪音中挑出真正值得细读的长文',
+          subtitle: '把常看的博客和作者放在同一份阅读列表里',
           points: [
             `开箱内置乔木精选（含中文翻译与乔木改写版）、微信公众号、SubStack、36氪、Product Hunt 等 ${FACTS.sources} 优质源。`,
             '订阅 X、微博、即刻、知乎和 Bluesky 上的作者。Hacker News 的讨论支持中英对照。',
             '导入 RSS、Atom 或 OPML，也可以直接选择本地 Markdown 文件夹。点击订阅旁的文件夹按钮即可整理分组和调整顺序。',
-            '英文列表标题支持自动双语翻译；正文内置阅读净化、可调字体/字号/行高/栏宽与快捷键翻阅。',
-            '侧边栏可一键收起至极简图标态，把最大视野留给正文与批注。',
+            '英文标题下可以显示中文译文。打开正文后，按自己的习惯调整字号、行距和栏宽。',
+            '收起侧栏，只保留图标，给正文和批注多留一点空间。',
           ],
           img: '/img/workspace.webp',
           alt: 'Sip 三栏 RSS 与精选文章阅读界面',
@@ -139,10 +133,10 @@ export const COPY = {
           icon: 'headphones',
           title: '视频与播客双语精读',
           nameEn: 'VIDEO & PODCAST',
-          subtitle: '无缝互通 SubCast 双语字幕与社区共享',
+          subtitle: '点一句字幕，从这里开始听',
           points: [
             '直接搜索与预览 YouTube 频道、Apple Podcasts 与小宇宙单集，无需离开客户端。',
-            '打通 SubCast 社区双语字幕共享：热门英文技术访谈与播客秒级加载精准双语字幕，也支持将新转写回馈社区。',
+            '如果 SubCast 社区已有这期节目的字幕，打开就能读。也可以把自己的转写分享给其他听众。',
             '从「频道与播客」打开「全部音视频」。双击原生视频全屏，按频道记住播放倍速，精读可以逐句朗读。',
             '更换引擎或语言重新识别，随时切回上一版字幕和译文。本机 Cohere Nano 支持暂停和继续。',
           ],
@@ -154,10 +148,10 @@ export const COPY = {
           icon: 'book_open',
           title: '本地书架与微信读书',
           nameEn: 'LOCAL BOOKS & WEREAD',
-          subtitle: 'EPUB · PDF · Markdown · TXT · AZW3 一站精读',
+          subtitle: '从本地书架翻到上次读的那一页',
           points: [
-            '内置离线编译的 Foliate.js 与 PDF.js（含 44 份 CMap 与 WASM），断网也能流畅翻阅中英文排印书籍与论文。',
-            '选中文字即在划线位置弹出轻量浮条：一键高亮摘录、查词典、发送到右侧 AI 深入解读或同步至 AnkiConnect。',
+            '把 EPUB、PDF、Markdown、TXT 或 AZW3 文件拖到书架上。断网后也能继续读。',
+            '选中一个词查词典，或把它送到 Anki。选中一段话，可以划线、摘录，也可以在旁边向 AI 提问。',
             `同步微信读书的书架、阅读进度、划线与想法。按章浏览热门划线，复制金句，或从 ${FACTS.posterStyles} 款海报样式里选择喜欢的一款。`,
           ],
           faqRefs: ['privacy', 'offline'],
@@ -166,13 +160,13 @@ export const COPY = {
           index: '04',
           id: 'ai',
           icon: 'cpu',
-          title: '本机 AI Agent 与全模型引擎',
+          title: 'AI 伴读',
           nameEn: 'LOCAL AGENTS & MODELS',
-          subtitle: '流式响应 · 对话持久化 · 模型随手切换',
+          subtitle: '选中一个陌生概念，问问它在这里是什么意思',
           points: [
             `自动扫描本机已安装的 Claude Code、Codex、Antigravity CLI、Gemini CLI、Qwen Code、Kimi Code 与 OpenCode，免 API Key 复用现有订阅（工具权限严格关闭）。`,
             '内置 DeepSeek、OpenRouter（支持远程拉取模型目录、关键词搜索与一键钉选常用模型）以及任意 OpenAI 兼容接口。',
-            'AI 对话、精读与导读全部支持毫秒级流式输出，所有问答记录自动持久化至本地 SQLite，随时续聊。',
+            '回答逐行显示。对话保存在这台 Mac 上，下次打开还可以接着问。',
           ],
           img: '/img/ai-companion.webp',
           alt: 'Sip AI',
@@ -185,13 +179,13 @@ export const COPY = {
           index: '05',
           id: 'cards',
           icon: 'layers',
-          title: '小红书知识卡片工坊',
+          title: '图文卡片',
           nameEn: 'QUOTE POSTERS & CARDS',
-          subtitle: '好内容不止读完，更能变成可收藏、可分享的视觉笔记',
+          subtitle: '一张卡片，放下一条观点和一句原话',
           points: [
-            '自动依据文章或播客内容拆解为多张 1080×1440 图文卡片，智能保留关键图表并自适应竖图/高图排版。',
+            '把一篇文章或一期播客整理成一组竖版卡片，每张 1080 × 1440 像素。',
             `内置大刊封面、晨曦桃霞、建筑蓝图、远山墨韵等 ${FACTS.cardThemes} 套风格，搭配霞鹜文楷、思源宋体、思源黑体、得意黑 4 款开源中文字体。`,
-            '支持键盘左右翻页、全屏 Lightbox 检视（点击背景即可退出）以及一键批量导出全部高清图片到自定义目录。',
+            '用方向键逐张预览，点开图片查看细节。确认后，把整组图片导出到同一个文件夹。',
           ],
           img: '/img/card-sample.webp',
           alt: 'Sip 生成的小红书图文卡片样张',
@@ -208,9 +202,9 @@ export const COPY = {
           nameEn: 'FOR YOU & RANDOM WALK',
           subtitle: '从订阅里发现新内容，或随手翻回读过的好句。',
           points: [
-            `融合个人订阅、${FACTS.sources} 全网精选博客与精选好书三大内容池，支持按文章、视听、电子书筛选，毫秒级本地重排与无限「换一批」。`,
+            `从订阅、${FACTS.sources} 个精选来源和书单里找下一篇。只想听播客时，切到「视听」。`,
             '随机漫步一次展示一条书摘、文章、播客或生词。英文文章和播客可切换原文与译文。',
-            '后台「自动化偏好」提供 6 项独立开关，完全掌控字幕、卡片、导读与自动缓存行为。',
+            '在「自动化偏好」里，分别决定是否自动生成字幕、卡片和导读。',
           ],
           img: '/img/for-you.webp',
           alt: 'Sip 纯本地为你推荐内容流',
@@ -252,7 +246,7 @@ export const COPY = {
       cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', '已通过 Apple 公证', RELEASE.dmgSize],
       primaryAction: `下载 ${RELEASE.dmgFilename}`,
       allReleases: 'GitHub 全部版本',
-      changelogLabel: `查看 v${RELEASE.version} 更新说明`,
+      changelogLabel: `查看 ${RELEASE.tag} 更新说明`,
       shaLabel: 'SHA-256 校验值',
       copySha: '复制 SHA-256',
       copyBusy: '复制中…',
@@ -345,7 +339,7 @@ export const COPY = {
           id: 'subcast',
           short: '与 SubCast 的关系',
           q: 'Sip 和 声渡（SubCast）是什么关系？',
-          a: '两者同为向阳乔木（joeseesun）打造的 AI 信息学习工具。SubCast 专注音视频播客的深度双语精听与转写；Sip 则将 RSS 长文、电子书、AI 卡片工坊与 SubCast 的双语字幕共享生态融合在一张安静的桌面学习工作台上，实现字幕互通。',
+          a: 'SubCast 专注音视频转写和双语精听。Sip 也能阅读文章和电子书。两款应用默认共用这台 Mac 上的音视频订阅和字幕。',
         },
         {
           id: 'auto-gen',
@@ -394,7 +388,7 @@ export const COPY = {
       col2Title: '开源与发布',
       col2Links: [
         ['Sip 版本发布', LINKS.releases],
-        [`v${RELEASE.version} 更新说明`, RELEASE.releaseUrl],
+        [`${RELEASE.tag} 更新说明`, RELEASE.releaseUrl],
         ['官网源码 (MIT)', LINKS.websiteRepo],
         ['反馈与建议', LINKS.issues],
       ],
@@ -407,7 +401,7 @@ export const COPY = {
         ['X @vista8', LINKS.x],
       ],
       colophon: 'Sip (细品) 由向阳乔木（joeseesun）设计开发 · 官网以 MIT 协议开源。',
-      tagline: '少刷信息流，多品好内容。',
+      tagline: '文章、播客和书，放在一起读。',
     },
     notFound: {
       title: '页面未找到 — Sip 细品',
@@ -456,8 +450,8 @@ export const COPY = {
       ],
     },
     home: {
-      title: 'Sip — Native macOS AI Learning Client',
-      description: 'Sip is a native macOS learning workstation: RSS curation, bilingual video and podcast study, offline ebooks, local AI agents, and knowledge cards.',
+      title: 'Sip — A Mac reader for articles, podcasts and books',
+      description: 'Read your feeds and books on Mac. Follow podcasts with bilingual transcripts, replay a sentence or ask a question beside the text.',
       primaryCta: `Download Sip v${RELEASE.version}`,
       agentEyebrow: 'AGENT / HANDOFF',
       agentTitle: 'Let your AI coding agent install Sip for you.',
@@ -476,9 +470,9 @@ export const COPY = {
     features: {
       title: 'Features — Sip',
       description: 'The six native modules in Sip: RSS & curated feeds, bilingual video and podcast study, local books and WeRead, local AI agents, knowledge card studio, For You and Random Walk.',
-      eyebrow: 'FEATURE ARCHITECTURE · 06 MODULES',
-      h1: 'Six native modules\nbuilt for deep learning.',
-      lead: 'Designed around one complete loop — intake, comprehension, synthesis, and retention — with progressive disclosure and keyboard speed.',
+      eyebrow: 'SIP FOR MAC',
+      h1: 'Read, listen and take notes.',
+      lead: 'Follow a writer, replay a line from an interview or turn a book highlight into a poster.',
       sections: [
         {
           index: '01',
@@ -507,7 +501,7 @@ export const COPY = {
           icon: 'headphones',
           title: 'Video & Podcast Bilingual Study',
           nameEn: 'VIDEO & PODCAST',
-          subtitle: 'Shared transcript ecosystem with SubCast',
+          subtitle: 'Click a line to hear the original audio',
           points: [
             'Search and preview YouTube channels, Apple Podcasts, and Xiaoyuzhou shows directly inside Sip.',
             'Bidirectional compatibility with SubCast shared bilingual subtitles for instant study on popular shows.',
@@ -536,7 +530,7 @@ export const COPY = {
           icon: 'cpu',
           title: 'Local AI Agents & Multi-Model Engine',
           nameEn: 'LOCAL AGENTS & MODELS',
-          subtitle: 'Streaming replies · SQLite persistence · Instant model switch',
+          subtitle: 'Ask about a passage without leaving the page',
           points: [
             'Detects 7 local AI CLIs (Claude Code, Codex, Antigravity CLI, Gemini CLI, Qwen Code, Kimi Code, OpenCode) with tool execution strictly disabled.',
             'First-class DeepSeek, OpenRouter model catalog search and pinning, and custom OpenAI-compatible endpoints.',
@@ -578,7 +572,7 @@ export const COPY = {
           points: [
             `Ranks your subscriptions, ${FACTS.sources} curated blogs and curated books locally, with article, media and ebook filters plus infinite refresh.`,
             'Random Walk surfaces one quote, article, episode or saved word at a time. Switch between English previews and translations.',
-            'Six independent automation switches in Settings keep every AI action transparent and under your control.',
+            'Choose which tasks run automatically, including captions, cards and reading guides.',
           ],
           img: '/img/for-you.webp',
           alt: 'Sip local-first For You recommendation feed',
@@ -762,7 +756,7 @@ export const COPY = {
       col2Title: 'Open & Releases',
       col2Links: [
         ['Sip Releases', LINKS.releases],
-        [`Release notes v${RELEASE.version}`, RELEASE.releaseUrl],
+        [`Release notes ${RELEASE.tag}`, RELEASE.releaseUrl],
         ['Website Source (MIT)', LINKS.websiteRepo],
         ['Issues & Feedback', LINKS.issues],
       ],
@@ -775,7 +769,7 @@ export const COPY = {
         ['X @vista8', LINKS.x],
       ],
       colophon: 'Sip (细品) is crafted by Joe (向阳乔木 / joeseesun) · Website open-sourced under MIT.',
-      tagline: 'Scroll less. Sip every good idea.',
+      tagline: 'A Mac reader for articles, podcasts and books.',
     },
     notFound: {
       title: 'Page Not Found — Sip',

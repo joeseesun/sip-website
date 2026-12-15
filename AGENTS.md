@@ -16,4 +16,6 @@ Node.js 20+ 与 esbuild 0.25.12 静态构建。正式站为 https://sip.qiaomu.a
 推送或合并到 main 自动触发 GitHub Actions 发布（云端沙箱勿尝试直连 myvps SSH，勿提交 preview/、release/ 等临时产物）。
 上线后复核八条路由及下载文件。
 
+- src/release.json 由 Sip 的 scripts/sync-release.py 写入。安装包与热更新分开记录。
+
 [PROTOCOL]: Update this header on change, then check AGENTS.md

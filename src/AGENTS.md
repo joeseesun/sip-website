@@ -10,4 +10,6 @@ icons.mjs: 提供内联 SVG 操作图标。
 site.js: 控制弹窗、复制、截图切换和移动导航。
 styles.css: 定义页面排版、色板和响应式布局。
 
+release.json: 记录正式标签、构建号与双架构安装包摘要。由客户端发版脚本生成。
+
 [PROTOCOL]: Update this header on change, then check AGENTS.md

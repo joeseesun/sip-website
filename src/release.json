@@ -1,0 +1,12 @@
+{
+  "version": "0.3.4",
+  "tag": "v0.3.4",
+  "build": 13,
+  "installerBuild": 13,
+  "date": "2026-12-15",
+  "dmgSize": "38.2 MB",
+  "dmgSha256": "7d7c3d845d1077a75f544292052ee024174de3568395eb96656210400282bbf5",
+  "intelSize": "41.1 MB",
+  "intelSha": "c5a33e3a15f1bd12b5b5bc755fc513606017427330f7b5291b94adc3e1338ef6",
+  "tarSha256": "eef10c82aab87ffa8de67d80c4c2653d6e6f33086ce701400241c436d958100f"
+}

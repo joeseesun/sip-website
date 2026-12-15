@@ -117,7 +117,7 @@ function softwareApplicationLd() {
     applicationCategory: 'EducationApplication',
     operatingSystem: RELEASE.minMacOS,
     softwareVersion: RELEASE.version,
-    downloadUrl: RELEASE.dmgLatestUrl,
+    downloadUrl: RELEASE.dmgVersionedUrl,
     fileSize: RELEASE.dmgSize,
     datePublished: RELEASE.date,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -339,7 +339,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
       </div>
       <div class="footer-bottom">
         <span>${esc(c.footer.colophon)}</span>
-        <span class="footer-meta">sip.qiaomu.ai · v${RELEASE.version} · 2026</span>
+        <span class="footer-meta">sip.qiaomu.ai · ${RELEASE.tag} · 2026</span>
       </div>
     </div>
   </footer>
@@ -472,7 +472,7 @@ function renderDownload(lang) {
   const faqById = new Map(q.items.map((item, idx) => [item.id, { ...item, n: idx + 1 }]));
 
   const specRows = [
-    [d.spec.labels.version, lang === 'zh' ? `v${RELEASE.version}（build ${RELEASE.build}）· ${RELEASE.date}` : `v${RELEASE.version} (build ${RELEASE.build}) · ${RELEASE.date}`],
+    [d.spec.labels.version, lang === 'zh' ? `v${RELEASE.version}（安装包 ${RELEASE.installerBuild}）` : `v${RELEASE.version} (installer build ${RELEASE.installerBuild})`],
     ['Apple Silicon', RELEASE.dmgFilename + ' · ' + RELEASE.dmgSize],
     ['Intel', RELEASE.intelFilename + ' · ' + RELEASE.intelSize],
     [d.spec.labels.platform, RELEASE.minMacOS],
@@ -489,7 +489,7 @@ function renderDownload(lang) {
 
   <section class="dl-section wrap" aria-labelledby="release-title">
     <div class="dl-meta">
-      <p class="rail-k">RELEASE V${RELEASE.version}</p>
+      <p class="rail-k">RELEASE ${RELEASE.tag}</p>
       <h2 id="release-title">${esc(d.otaTitle)}</h2>
       <p>${esc(d.otaLead)}</p>
       <ul class="ticks">

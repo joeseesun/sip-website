@@ -20,8 +20,8 @@ try {
   span{color:#ed5703}
   footer{font-size:24px;margin-left:74px;color:#664f3a}
   aside{position:absolute;right:0;top:34px;filter:drop-shadow(0 25px 16px #b0612638)}
-  </style><header><img width="52" src="${data('brand/mark.png')}">Sip 细品 <small>v${RELEASE.version}</small></header>
-  <h1>少一点刷屏，<br>多一点<span>细品。</span></h1><footer>文章 · 播客 · 电子书　/　macOS</footer>
+  </style><header><img width="52" src="${data('brand/mark.png')}">Sip 细品 <small>${RELEASE.tag}</small></header>
+  <h1>像读书一样<br><span>读播客。</span></h1><footer>文章 · 播客 · 电子书　/　macOS</footer>
   <aside><img width="690" src="${data('img/book.webp')}"></aside></html>`);
   await page.screenshot({path:'public/og.png'});
 }finally{await browser.close()}
