@@ -18,10 +18,10 @@ try {
   small{font:500 20px system-ui;color:#9e410b}
   h1{margin:55px 0 54px 70px;font-size:76px;line-height:1.22;letter-spacing:-5px}
   span{color:#ed5703}
-  footer{font-size:24px;margin-left:74px;color:#664f3a}
+  footer{font-size:20px;margin-left:74px;color:#664f3a}
   aside{position:absolute;right:0;top:34px;filter:drop-shadow(0 25px 16px #b0612638)}
   </style><header><img width="52" src="${data('brand/mark.png')}">Sip 细品 <small>${RELEASE.tag}</small></header>
-  <h1>像读书一样<br><span>读播客。</span></h1><footer>文章 · 播客 · 电子书　/　macOS</footer>
+  <h1>全网信息，<br><span>一处细品。</span></h1><footer>全模态精读 · 本机 AI · MCP　/　macOS</footer>
   <aside><img width="690" src="${data('img/book.webp')}"></aside></html>`);
   await page.screenshot({path:'public/og.png'});
 }finally{await browser.close()}
