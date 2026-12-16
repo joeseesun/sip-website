@@ -40,7 +40,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
   const craftFacts=[
     ['Rust + Native Shell',t('原生 macOS 架构','Native macOS Craft'),t('启动轻快、滚屏顺滑，告别 Electron 内存臃肿','Fast startup and crisp native rendering — no Electron bloat')],
     ['SQLite WAL + FTS5',t('本地优先，断网可用','Local-First & Offline'),t('笔记、划线、词库与偏好全部留在你的 Mac 上','Notes, highlights, vocab and tastes stay on your Mac')],
-    [t('Apple 公证 · 双架构','Apple Notarized · Universal'),t('签名公证 + 增量热更','Notarized + Delta OTA'),t('支持 Apple Silicon 与 Intel，应用内极速差分升级','Apple Silicon & Intel notarized DMGs with delta updates')],
+    [t('macOS & Windows','macOS & Windows'),t('双平台原生构建','Cross-Platform Native'),t('macOS 经 Apple 公证支持增量热更，Windows 提供 64 位绿色包','Notarized macOS DMGs with delta OTA + 64-bit Windows zip')],
     [t('AGPL-3.0 · 免费使用','AGPL-3.0 · Free'),t('开源透明，社区共建','Open Source & Free'),t('客户端免费下载，不绑订阅，AI 额度完全由你掌控','Free to download, no lock-in, full control over AI spend')]
   ];
 
@@ -55,7 +55,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
             <a class="btn btn-ink" href="${RELEASE.dmgVersionedUrl}" data-track-click="download-dmg-hero">${apple}${t('免费下载 Mac 版','Download for Mac')}</a>
             <a class="btn btn-outline" href="#evidence">${t('探索核心能力','Explore Sip')}<span>↓</span></a>
           </div>
-          <small>macOS 14+ · Apple Silicon <span>/</span> <a href="${RELEASE.intelUrl}" data-track-click="download-intel-hero">${t('下载 Intel 版','Intel download')} ↓</a> <span>·</span> ${t('Apple 公证 · 开源免费','Apple Notarized · Free & Open Source')}</small>
+          <small>macOS 14+ (Apple Silicon <span>/</span> <a href="${RELEASE.intelUrl}" data-track-click="download-intel-hero">${t('Intel 版','Intel')} ↓</a>) <span>·</span> <a href="${RELEASE.winUrl}" data-track-click="download-win-hero">${t('Windows x64 版','Windows x64')} ↓</a> <span>·</span> ${t('开源免费','Free & Open Source')}</small>
         </div>
         <div class="stage" aria-hidden="true">
           <div class="orbit"></div>
@@ -169,7 +169,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
     <section class="finale wrap" id="release">
       <div class="fan">${['forest','verse','ticket','vermilion'].map(id=>`<img width="162" height="216" decoding="async" alt="" src="${assetUrl('/img/'+id+'.jpg')}">`).join('')}</div>
       <h2>${t('让每一次阅读，都有回响。','Turn every good read into lasting craft.')}</h2>
-      <p class="finale-sub">${t('免费下载 macOS 原生客户端，内置 6 本离线经典，不配 AI 也能立刻开始细品。','Free native macOS app with 6 bundled offline classics — start reading immediately, with or without AI.')}</p>
+      <p class="finale-sub">${t('免费下载 macOS / Windows 原生客户端，内置 6 本离线经典，不配 AI 也能立刻开始细品。','Free native macOS & Windows desktop app with 6 bundled offline classics — start reading immediately, with or without AI.')}</p>
       <div class="finale-actions">
         <a class="btn btn-ink" href="${download}">${apple}${t('下载 Sip','Get Sip')} v${RELEASE.version}</a>
         <a class="btn btn-outline" href="${link}">${t('查看完整功能','See all features')}</a>

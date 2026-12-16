@@ -21,7 +21,7 @@ try {
   footer{font-size:20px;margin-left:74px;color:#664f3a}
   aside{position:absolute;right:0;top:34px;filter:drop-shadow(0 25px 16px #b0612638)}
   </style><header><img width="52" src="${data('brand/mark.png')}">Sip 细品 <small>${RELEASE.tag}</small></header>
-  <h1>全网信息，<br><span>一处细品。</span></h1><footer>全模态精读 · 本机 AI · MCP　/　macOS</footer>
+  <h1>全网信息，<br><span>一处细品。</span></h1><footer>全模态精读 · 本机 AI · MCP　/　macOS &amp; Win</footer>
   <aside><img width="690" src="${data('img/book.webp')}"></aside></html>`);
   await page.screenshot({path:'public/og.png'});
 }finally{await browser.close()}

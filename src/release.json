@@ -8,5 +8,7 @@
   "dmgSha256": "66ab9a987187e874a94db3a9fae10e1a5d4e01e1e6eb6e72390a60cc92905d28",
   "intelSize": "43.8 MB",
   "intelSha": "7ec91b2646c42633bb95c28eb446a9936880b928ef09e57838efc8ba1e8e3225",
+  "winSize": "52.9 MB",
+  "winSha": "550725259d5d005bfcdeee01a4fd6f4618864cd39da85d02fecdac6171924bd9",
   "tarSha256": "d56536254b7cacf10f35a38345de92a4165416dd67dead2e192a9bbd0954c8d3"
 }

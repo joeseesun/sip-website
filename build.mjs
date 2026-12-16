@@ -115,7 +115,7 @@ function softwareApplicationLd() {
     '@type': 'SoftwareApplication',
     name: 'Sip (细品)',
     applicationCategory: 'EducationApplication',
-    operatingSystem: RELEASE.minMacOS,
+    operatingSystem: `${RELEASE.minMacOS}, ${RELEASE.minWinOS}`,
     softwareVersion: RELEASE.version,
     downloadUrl: RELEASE.dmgVersionedUrl,
     fileSize: RELEASE.dmgSize,
@@ -474,8 +474,9 @@ function renderDownload(lang) {
   const specRows = [
     [d.spec.labels.version, lang === 'zh' ? `v${RELEASE.version}（安装包 ${RELEASE.installerBuild}）` : `v${RELEASE.version} (installer build ${RELEASE.installerBuild})`],
     ['Apple Silicon', RELEASE.dmgFilename + ' · ' + RELEASE.dmgSize],
-    ['Intel', RELEASE.intelFilename + ' · ' + RELEASE.intelSize],
-    [d.spec.labels.platform, RELEASE.minMacOS],
+    ['Intel Mac', RELEASE.intelFilename + ' · ' + RELEASE.intelSize],
+    ['Windows x64', RELEASE.winFilename + (RELEASE.winSize ? ' · ' + RELEASE.winSize : '')],
+    [d.spec.labels.platform, `${RELEASE.minMacOS} / ${RELEASE.minWinOS}`],
     [d.spec.labels.signing, h.signingValue],
   ];
 
@@ -484,7 +485,7 @@ function renderDownload(lang) {
     ${renderCrumb(lang, 'download')}
     <p class="kicker">${esc(d.eyebrow)}</p>
     <h1>${esc(d.h1)}</h1>
-    <p class="lead">${esc(d.lead)}</p><a class="editorial-link" href="#intel">Intel Mac ↓</a>
+    <p class="lead">${esc(d.lead)}</p><div class="dl-jumps"><a class="editorial-link" href="#intel">Intel Mac ↓</a><a class="editorial-link" href="#windows">Windows x64 ↓</a></div>
   </section>
 
   <section class="dl-section wrap" aria-labelledby="release-title">
@@ -539,6 +540,19 @@ function renderDownload(lang) {
           </div>
           <p class="notice" data-copy-status role="status" hidden></p>
           <div class="verify-cmd"><code>shasum -a 256 ~/Downloads/${RELEASE.intelFilename}</code></div>
+        </section>
+        <section class="intel copy-scope" id="windows">
+          <h3>Windows 10 / 11 (x64)${RELEASE.winSize ? ` · ${RELEASE.winSize}` : ''}</h3>
+          <a class="btn btn-ink" href="${RELEASE.winUrl}" data-track-click="download-win-page">${icon('download')}${lang==='zh'?'下载 Windows x64 压缩包 (.zip)':'Download for Windows x64 (.zip)'}</a>
+          ${RELEASE.winSha ? `<div class="sha-row">
+            <code class="sha-code" id="win-sha">${RELEASE.winSha}</code>
+            ${copyButton({ target:'win-sha',label:d.copySha,copied:d.copied,busy:d.copyBusy,ok:d.copyShaOk,fail:d.copyShaFail,track:'copy-win-sha' })}
+          </div>
+          <p class="notice" data-copy-status role="status" hidden></p>
+          <div class="verify-cmd"><code>Get-FileHash ~\\Downloads\\${RELEASE.winFilename} -Algorithm SHA256</code></div>` : ''}
+          <p class="dl-win-note">${lang==='zh'
+            ? '绿色便携版：解压到任意目录后运行 Sip.exe 即可，数据保存在本地用户目录。Windows 版暂未购买商业代码签名证书，如 SmartScreen 提示未知发布者，请先核对上方 SHA-256 校验值后点击「更多信息 → 仍要运行」。'
+            : 'Portable build: unzip to any folder and launch Sip.exe. Windows builds are currently unsigned community releases; if Windows SmartScreen prompts, verify the SHA-256 checksum above and choose “More info → Run anyway”.'}</p>
         </section>
         <div class="honest">
           <h4>${esc(d.honestNoticeTitle)}</h4>

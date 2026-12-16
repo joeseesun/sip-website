@@ -13,11 +13,14 @@ export const RELEASE = {
   get dmgFilename() { return `Sip-${this.version}-macos-arm64.dmg`; },
   get intelFilename() { return this.dmgFilename.replace('arm64','x86_64'); },
   get intelUrl() { return this.dmgVersionedUrl.replace(this.dmgFilename,this.intelFilename); },
+  get winFilename() { return `Sip-${this.version}-windows-x86_64.zip`; },
+  get winUrl() { return `https://github.com/joeseesun/sip/releases/download/v${this.version}/${this.winFilename}`; },
   get dmgVersionedUrl() { return `https://github.com/joeseesun/sip/releases/download/v${this.version}/${this.dmgFilename}`; },
   tarSha256: 'eef10c82aab87ffa8de67d80c4c2653d6e6f33086ce701400241c436d958100f',
   get releaseUrl() { return `${this.releasesUrl}/tag/${this.tag}`; },
   releasesUrl: 'https://github.com/joeseesun/sip/releases',
   minMacOS: 'macOS 14+ (Apple Silicon / Intel)',
+  minWinOS: 'Windows 10 / 11 (x64)',
 };
 
 // 全站唯一的事实数字口径。改数字只改这里。
@@ -59,7 +62,7 @@ export const COPY = {
     actions: {
       reward: '打赏',
       follow: '关注',
-      download: '下载 macOS 版',
+      download: '下载客户端',
       changelog: '更新日志',
       github: 'GitHub',
       menu: '打开导航菜单',
@@ -254,11 +257,11 @@ export const COPY = {
       closingSecondaryCta: '先看常见问题',
     },
     download: {
-      title: `下载 Sip 细品 — macOS v${RELEASE.version}`,
-      description: `下载 Sip（细品）v${RELEASE.version} macOS DMG 镜像，附官方 SHA-256 校验值、首次打开指引与 AI Agent 自动安装提示词。`,
+      title: `下载 Sip 细品 — macOS & Windows v${RELEASE.version}`,
+      description: `下载 Sip（细品）v${RELEASE.version} macOS DMG（Apple Silicon / Intel）与 Windows x64 压缩包，附官方 SHA-256 校验值与安装指引。`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: '下载 Sip 细品',
-      lead: '适用于搭载 Apple 芯片或 Intel 处理器、运行 macOS 14 或更新版本的 Mac。已安装 Sip 的用户也可以在「设置 → 关于」检查更新。',
+      lead: '支持 macOS 14+（Apple 芯片 / Intel）与 Windows 10/11（64 位）。已安装 macOS 版的用户也可直接在「设置 → 关于」检查增量更新。',
       cardTitle: 'macOS Apple Silicon 正式镜像 (.dmg)',
       cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', '已通过 Apple 公证', RELEASE.dmgSize],
       primaryAction: `下载 ${RELEASE.dmgFilename}`,
@@ -330,9 +333,9 @@ export const COPY = {
         },
         {
           id: 'platform',
-          short: '支持哪些 Mac',
-          q: '目前支持哪些系统与芯片？',
-          a: '支持搭载 Apple 芯片或 Intel 处理器并运行 macOS 14 或更高版本的 Mac。',
+          short: '支持哪些系统',
+          q: '目前支持哪些操作系统与芯片？',
+          a: '支持 macOS 14 或更高版本（Apple 芯片与 Intel 双架构，均已 Developer ID 签名并通过 Apple 公证），以及 Windows 10 / 11（64 位 x86_64 绿色压缩包，解压后直接运行）。',
         },
         {
           id: 'gatekeeper',
@@ -410,7 +413,7 @@ export const COPY = {
       col1Title: '产品',
       col1Links: [
         ['功能全览', 'features'],
-        ['下载 macOS 版', 'download'],
+        ['下载客户端', 'download'],
         ['常见问题', 'faq'],
         ['AI 代理说明 /llms.txt', LINKS.llms],
       ],
@@ -456,7 +459,7 @@ export const COPY = {
     actions: {
       reward: 'Support',
       follow: 'Follow',
-      download: 'Download for macOS',
+      download: 'Download Sip',
       changelog: 'Release notes',
       github: 'GitHub',
       menu: 'Toggle navigation menu',
@@ -651,11 +654,11 @@ export const COPY = {
       closingSecondaryCta: 'Read the FAQ',
     },
     download: {
-      title: `Download Sip — macOS v${RELEASE.version}`,
-      description: `Download Sip v${RELEASE.version} for macOS (.dmg) with verified SHA-256 checksum, first-launch notes, and AI agent handoff prompt.`,
+      title: `Download Sip — macOS & Windows v${RELEASE.version}`,
+      description: `Download Sip v${RELEASE.version} for macOS (Apple Silicon / Intel .dmg) and Windows x64 (.zip) with verified SHA-256 checksums and install notes.`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: 'Download Sip',
-      lead: 'For Apple silicon and Intel Macs running macOS 14 or later. Already have Sip? Check for updates in Settings → About.',
+      lead: 'Available for Apple silicon & Intel Macs (macOS 14+) and 64-bit Windows 10 / 11. Already have Sip on Mac? Check for updates in Settings → About.',
       cardTitle: 'macOS Apple Silicon Disk Image (.dmg)',
       cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', 'Notarized by Apple', RELEASE.dmgSize],
       primaryAction: `Download ${RELEASE.dmgFilename}`,
@@ -727,9 +730,9 @@ export const COPY = {
         },
         {
           id: 'platform',
-          short: 'Macs',
+          short: 'Platforms',
           q: 'Which systems are supported?',
-          a: 'Sip runs on Apple silicon and Intel Macs with macOS 14 or later.',
+          a: 'Sip supports macOS 14 or later (Apple silicon and Intel, Developer ID signed and Apple notarized) as well as Windows 10 / 11 (64-bit x86_64 portable zip).',
         },
         {
           id: 'gatekeeper',

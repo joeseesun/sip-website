@@ -21,9 +21,10 @@ export function buildLlmsTxt() {
 
 ## Latest Release
 - Version: ${RELEASE.tag} (build ${RELEASE.build}, released ${RELEASE.date})
-- Supported OS: ${RELEASE.minMacOS}
-- Signing Status: Developer ID signed and notarized by Apple (app and DMG)
+- Supported OS: ${RELEASE.minMacOS} / ${RELEASE.minWinOS}
+- Signing Status: macOS Developer ID signed and notarized by Apple (app and DMG); Windows x64 portable zip (unsigned community build)
 - Intel DMG: ${RELEASE.intelUrl} (SHA-256: ${RELEASE.intelSha})
+- Windows x64 ZIP: ${RELEASE.winUrl}${RELEASE.winSha ? ` (SHA-256: ${RELEASE.winSha})` : ''}
 - Release notes: ${RELEASE.releaseUrl}
 - Installer build: ${RELEASE.installerBuild}
 - Versioned DMG: ${RELEASE.dmgVersionedUrl}
