@@ -1,12 +1,12 @@
 {
-  "version": "0.3.8",
-  "tag": "v0.3.8",
-  "build": 18,
-  "installerBuild": 18,
-  "date": "2026-12-17",
-  "dmgSize": "51.5 MB",
-  "dmgSha256": "5b0a76bf8db3815e9b077febf2205a37544a53d97c5600ce663a519635f0a1d2",
-  "intelSize": "54.6 MB",
-  "intelSha": "945159f8a87fd7c1a2447866d75adfe2f2e2d4cd7739cc454b84ab96ac2b2701",
-  "tarSha256": "bd575482acf96a98f3e1db4fbff1616a6199633b72101476e877c0caba12c5e3"
+  "version": "0.3.9",
+  "tag": "v0.3.9",
+  "build": 19,
+  "installerBuild": 19,
+  "date": "2026-12-18",
+  "dmgSize": "51.8 MB",
+  "dmgSha256": "3f5127b752961e847925b256ba97607c275dcf1543a2299da5845cfa3e7cd729",
+  "intelSize": "55.2 MB",
+  "intelSha": "bb8738821785731275d8abf0050545702a2e631e70d8fd74371e84920a01f587",
+  "tarSha256": "d9701d51f9f4b7a7cf6eec3334f2712dae962bbe40d62c15b8132e7e5329fdc2"
 }
