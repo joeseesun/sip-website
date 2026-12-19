@@ -1,12 +1,16 @@
 {
-  "version": "0.4.0",
-  "tag": "v0.4.0",
-  "build": 20,
-  "installerBuild": 20,
-  "date": "2026-12-18",
+  "version": "0.4.1",
+  "tag": "v0.4.1",
+  "build": 21,
+  "installerBuild": 21,
+  "date": "2026-12-19",
   "dmgSize": "52.4 MB",
-  "dmgSha256": "ddd8b1aba1aef171d41a274ba982cbf3a594c8726dacdc3c26c97dcf5f736829",
-  "intelSize": "55.7 MB",
-  "intelSha": "660b00fa0505f0ec50d87137bde3fcaef8b7d8a8db67f76dd092be75333b6206",
-  "tarSha256": "b7318867cc68981ed6826b7d2a409502e4798f9a896f7307f9d121c48eac247c"
+  "dmgSha256": "579f489ce9fd6aae8b96c51ccbcbcd37dbfcfbdf2fe97638899cfb638cd50450",
+  "intelSize": "55.9 MB",
+  "intelSha": "effba854b869c519f2996d174e5dc3fc17c040ac1009fbc76331601726ffba49",
+  "tarSha256": "a62ea5e6b5408d82a6c3e8d5e3a3a2ab3708fea2608a2983dc898f86cd02f927",
+  "winSha": "dab413dda2205ed2db5281a910a9649d47626219ca412d9ab893b8c9a08bd95a",
+  "winSize": "60.0 MB",
+  "linuxSha": "c22f26580e6c1b89d9fb7cac97ff0954a43a70324be3adb25a7eb76f321da25e",
+  "linuxSize": "46.8 MB"
 }

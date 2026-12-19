@@ -1,7 +1,7 @@
 /**
  * [INPUT]: content.mjs 的版本、链接和功能数据。
  * [OUTPUT]: buildLlmsTxt 生成 /llms.txt。
- * [POS]: 供安装助手读取双架构校验值和安装步骤。
+ * [POS]: 供安装助手读取各平台校验值和安装步骤。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {FACTS, LINKS, ORIGIN, RELEASE} from './content.mjs';
@@ -9,7 +9,7 @@ import {FACTS, LINKS, ORIGIN, RELEASE} from './content.mjs';
 export function buildLlmsTxt() {
   return `# Sip (细品)
 
-> Native all-in-one AI information learning and knowledge workstation for macOS — unifying RSS, social feeds, YouTube, Bilibili, podcasts, offline ebooks, and Obsidian with zero-key local AI agents, explainer video & card generation, and an embedded local MCP knowledge brain.
+> Native all-in-one AI information learning and knowledge desktop workstation — unifying RSS, social feeds, YouTube, Bilibili, podcasts, offline ebooks, and Obsidian with zero-key local AI agents, explainer video & card generation, and an embedded local MCP knowledge brain.
 
 - Official Website: ${ORIGIN}/
 - English Website: ${ORIGIN}/en/
@@ -24,6 +24,8 @@ export function buildLlmsTxt() {
 - Supported OS: ${RELEASE.minMacOS} / ${RELEASE.minWinOS}
 - Signing Status: macOS Developer ID signed and notarized by Apple (app and DMG); Windows x64 portable zip (unsigned community build)
 - Intel DMG: ${RELEASE.intelUrl} (SHA-256: ${RELEASE.intelSha})
+- macOS Homebrew: ${RELEASE.brew}
+${RELEASE.linuxSha ? `- Ubuntu 24.04 x64 preview: ${RELEASE.linuxUrl} (SHA-256: ${RELEASE.linuxSha})` : ''}
 - Windows x64 ZIP: ${RELEASE.winUrl}${RELEASE.winSha ? ` (SHA-256: ${RELEASE.winSha})` : ''}
 - Release notes: ${RELEASE.releaseUrl}
 - Installer build: ${RELEASE.installerBuild}

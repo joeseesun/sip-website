@@ -40,7 +40,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
   const craftFacts=[
     ['Rust + Native Shell',t('原生 macOS 架构','Native macOS Craft'),t('启动轻快、滚屏顺滑，告别 Electron 内存臃肿','Fast startup and crisp native rendering — no Electron bloat')],
     ['SQLite WAL + FTS5',t('本地优先，断网可用','Local-First & Offline'),t('笔记、划线、词库与偏好全部留在你的 Mac 上','Notes, highlights, vocab and tastes stay on your Mac')],
-    [t('macOS & Windows','macOS & Windows'),t('双平台原生构建','Cross-Platform Native'),t('macOS 经 Apple 公证支持增量热更，Windows 提供 64 位绿色包','Notarized macOS DMGs with delta OTA + 64-bit Windows zip')],
+    [RELEASE.linuxSha ? 'Mac · Windows · Linux' : 'macOS & Windows',t('桌面客户端','Desktop apps'),t('macOS 经 Apple 公证支持增量热更，Windows 提供 64 位绿色包','Notarized macOS DMGs with delta OTA + 64-bit Windows zip')],
     [t('AGPL-3.0 · 免费使用','AGPL-3.0 · Free'),t('开源透明，社区共建','Open Source & Free'),t('客户端免费下载，不绑订阅，AI 额度完全由你掌控','Free to download, no lock-in, full control over AI spend')]
   ];
 
@@ -50,12 +50,13 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
         <div class="intro">
           <a class="edition" href="${RELEASE.releaseUrl}"><i></i>Sip ${RELEASE.tag}<span>${t('更新记录','What’s new')}</span> ↗</a>
           <h1>${t('全网信息，','Read, listen,')}<br>${t('<em>一处细品。</em>','<em>keep what lasts.</em>')}</h1>
-          <p>${t('把文章、社交动态、YouTube / B站、播客与电子书收进同一张安静的 Mac 桌面。<br>免 API Key 接入本机 AI 伴读，一键生成图文卡片与讲解视频，沉淀为你的本地知识大脑。','One native Mac workstation for RSS, social feeds, YouTube, Bilibili, podcasts, books and Markdown. Study with zero-key local AI agents, craft cards and explainer videos, and query your library via MCP.')}</p>
+          <p>${t('把文章、社交动态、YouTube / B站、播客与电子书收进同一张安静的桌面。<br>免 API Key 接入本机 AI 伴读，一键生成图文卡片与讲解视频，沉淀为你的本地知识大脑。','One desktop app for RSS, social feeds, YouTube, Bilibili, podcasts, books and Markdown. Study with zero-key local AI agents, craft cards and explainer videos, and query your library via MCP.')}</p>
           <div class="actions">
             <a class="btn btn-ink" href="${RELEASE.dmgVersionedUrl}" data-track-click="download-dmg-hero">${apple}${t('免费下载 Mac 版','Download for Mac')}</a>
             <a class="btn btn-outline" href="#evidence">${t('探索核心能力','Explore Sip')}<span>↓</span></a>
           </div>
-          <small>macOS 14+ (Apple Silicon <span>/</span> <a href="${RELEASE.intelUrl}" data-track-click="download-intel-hero">${t('Intel 版','Intel')} ↓</a>) <span>·</span> <a href="${RELEASE.winUrl}" data-track-click="download-win-hero">${t('Windows x64 版','Windows x64')} ↓</a> <span>·</span> ${t('开源免费','Free & Open Source')}</small>
+          <small>macOS 14+ (Apple Silicon <span>/</span> <a href="${RELEASE.intelUrl}" data-track-click="download-intel-hero">${t('Intel 版','Intel')} ↓</a>) <span>·</span> <a href="${RELEASE.winUrl}" data-track-click="download-win-hero">${t('Windows x64 版','Windows x64')} ↓</a>
+          ${RELEASE.linuxSha ? `<span>·</span> <a href="${download}#linux">Linux ${t('预览版','preview')}</a>` : ''} <span>·</span> <a href="${download}#homebrew">Homebrew</a></small>
         </div>
         <div class="stage" aria-hidden="true">
           <div class="orbit"></div>
@@ -169,7 +170,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
     <section class="finale wrap" id="release">
       <div class="fan">${['forest','verse','ticket','vermilion'].map(id=>`<img width="162" height="216" decoding="async" alt="" src="${assetUrl('/img/'+id+'.jpg')}">`).join('')}</div>
       <h2>${t('让每一次阅读，都有回响。','Turn every good read into lasting craft.')}</h2>
-      <p class="finale-sub">${t('免费下载 macOS / Windows 原生客户端，内置 6 本离线经典，不配 AI 也能立刻开始细品。','Free native macOS & Windows desktop app with 6 bundled offline classics — start reading immediately, with or without AI.')}</p>
+      <p class="finale-sub">${t('免费下载桌面客户端，内置 6 本离线经典，不配 AI 也能立刻开始细品。','Free desktop app with 6 bundled offline classics — start reading immediately, with or without AI.')}</p>
       <div class="finale-actions">
         <a class="btn btn-ink" href="${download}">${apple}${t('下载 Sip','Get Sip')} v${RELEASE.version}</a>
         <a class="btn btn-outline" href="${link}">${t('查看完整功能','See all features')}</a>

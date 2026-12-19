@@ -84,7 +84,14 @@ export function buildPublicReleaseJson() {
           notarized: true,
           minOs: 'macOS 14+',
         },
+        homebrew: { command: RELEASE.brew },
+        ...(RELEASE.linuxSha ? { linuxX64: {
+          url: RELEASE.linuxUrl, filename: RELEASE.linuxFilename,
+          size: RELEASE.linuxSize, sha256: RELEASE.linuxSha, preview: true,
+          testedOn: 'Ubuntu 24.04 x64',
+        }} : {}),
         windowsX64: {
+          size: RELEASE.winSize, sha256: RELEASE.winSha,
           url: RELEASE.winUrl,
           filename: RELEASE.winFilename,
           minOs: RELEASE.minWinOS,
@@ -129,6 +136,8 @@ export function buildPageMarkdown(lang, page) {
       `- **Latest Release**: ${RELEASE.tag} (build ${RELEASE.build}, ${RELEASE.date})\n` +
       `- **macOS Apple Silicon DMG**: ${RELEASE.dmgVersionedUrl} (${RELEASE.dmgSize}, SHA-256: \`${RELEASE.dmgSha256}\`)\n` +
       `- **macOS Intel DMG**: ${RELEASE.intelUrl} (${RELEASE.intelSize}, SHA-256: \`${RELEASE.intelSha}\`)\n` +
+      `- **Homebrew**: ${RELEASE.brew}\n` +
+      (RELEASE.linuxSha ? `- **Linux x64 preview**: ${RELEASE.linuxUrl} (SHA-256: ${RELEASE.linuxSha})\n` : '') +
       `- **Windows x64 ZIP**: ${RELEASE.winUrl}\n` +
       `- **Release Notes**: ${RELEASE.releaseUrl}\n` +
       `- **Machine-Readable Metadata**: ${ORIGIN}/release.json\n` +
@@ -178,6 +187,7 @@ export function buildPageMarkdown(lang, page) {
       `| --- | --- | --- | --- | --- |\n` +
       `| macOS Apple Silicon | \`${RELEASE.dmgFilename}\` | ${RELEASE.dmgSize} | \`${RELEASE.dmgSha256}\` | ${RELEASE.dmgVersionedUrl} |\n` +
       `| macOS Intel | \`${RELEASE.intelFilename}\` | ${RELEASE.intelSize} | \`${RELEASE.intelSha}\` | ${RELEASE.intelUrl} |\n` +
+      (RELEASE.linuxSha ? `| Ubuntu 24.04 x64 preview | ${RELEASE.linuxFilename} | ${RELEASE.linuxSize} | ${RELEASE.linuxSha} | ${RELEASE.linuxUrl} |\n` : '') +
       `| Windows 10/11 x64 | \`${RELEASE.winFilename}\` | Portable ZIP | See release .sha256 | ${RELEASE.winUrl} |\n\n` +
       `## Automated Agent Installation Prompt\n\n` +
       '```text\n' +
