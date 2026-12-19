@@ -186,4 +186,43 @@
       track(el.getAttribute('data-track-click'));
     });
   });
+
+  // 6. WebMCP progressive enhancement (read-only agent tools when navigator.modelContext is available)
+  if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+    try {
+      navigator.modelContext.registerTool({
+        name: 'get_sip_release',
+        description: 'Return structured JSON metadata for the latest Sip (细品) desktop release including macOS arm64/Intel DMG URLs, Windows x64 ZIP URL, and SHA-256 checksums.',
+        inputSchema: { type: 'object', properties: {} },
+        annotations: { readOnlyHint: true },
+        execute: async function () {
+          var res = await fetch('/release.json');
+          return await res.json();
+        },
+      });
+      navigator.modelContext.registerTool({
+        name: 'get_sip_markdown_doc',
+        description: 'Fetch the clean Markdown version of the current Sip website page or /llms.txt for low-token agent reading.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            target: {
+              type: 'string',
+              enum: ['current', 'llms', 'llms-full'],
+              description: 'Which Markdown document to retrieve (default: current page).',
+            },
+          },
+        },
+        annotations: { readOnlyHint: true },
+        execute: async function (args) {
+          var t = (args && args.target) || 'current';
+          var url = t === 'llms' ? '/llms.txt' : t === 'llms-full' ? '/llms-full.txt' : location.pathname.replace(/\/?$/, '/') + 'index.md';
+          var res = await fetch(url);
+          return { url: url, markdown: await res.text() };
+        },
+      });
+    } catch (_) {
+      // Ignore WebMCP registration errors on partial implementations
+    }
+  }
 })();

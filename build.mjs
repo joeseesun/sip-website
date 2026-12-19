@@ -12,6 +12,16 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COPY, LINKS, ORIGIN, RELEASE } from './src/content.mjs';
 import {buildLlmsTxt} from './src/llms.mjs';
+import {
+  buildAgentSkillsIndex,
+  buildApiCatalog,
+  buildInstallSkillMd,
+  buildLlmsFullTxt,
+  buildMcpServerCard,
+  buildPageMarkdown,
+  buildPublicReleaseJson,
+  buildRobotsTxt,
+} from './src/agent-ready.mjs';
 import { buildSync } from 'esbuild';
 import { renderHomeBody } from './src/home.mjs';
 import { ICONS } from './src/icons.mjs';
@@ -245,6 +255,9 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   <link rel="alternate" hreflang="zh-Hans" href="${esc(zhUrl)}">
   <link rel="alternate" hreflang="en" href="${esc(enUrl)}">
   <link rel="alternate" hreflang="x-default" href="${esc(zhUrl)}">
+  <link rel="alternate" type="text/markdown" href="${esc(`${currentUrl}index.md`)}">
+  <link rel="describedby" type="text/plain" href="${ORIGIN}/llms.txt">
+  <link rel="api-catalog" type="application/linkset+json" href="${ORIGIN}/.well-known/api-catalog">
   <link rel="icon" type="image/png" sizes="32x32" href="${assetUrl('/icons/icon-32.png')}">
   <link rel="apple-touch-icon" sizes="180x180" href="${assetUrl('/icons/apple-touch-icon.png')}">
   <link rel="manifest" href="/manifest.webmanifest?v=${hashBuf(buildManifest())}">
@@ -747,12 +760,23 @@ for (const lang of ['zh', 'en']) {
   writeOut(`${pre}features/index.html`, renderFeatures(lang));
   writeOut(`${pre}download/index.html`, renderDownload(lang));
   writeOut(`${pre}faq/index.html`, renderFaq(lang));
+  writeOut(`${pre}index.md`, buildPageMarkdown(lang, 'home'));
+  writeOut(`${pre}features/index.md`, buildPageMarkdown(lang, 'features'));
+  writeOut(`${pre}download/index.md`, buildPageMarkdown(lang, 'download'));
+  writeOut(`${pre}faq/index.md`, buildPageMarkdown(lang, 'faq'));
 }
 
+const installSkillMd = buildInstallSkillMd();
 writeOut('404.html', renderNotFound());
 writeOut('llms.txt', buildLlmsTxt());
-writeOut('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+writeOut('llms-full.txt', buildLlmsFullTxt());
+writeOut('release.json', buildPublicReleaseJson());
+writeOut('robots.txt', buildRobotsTxt());
 writeOut('sitemap.xml', buildSitemap());
 writeOut('manifest.webmanifest', buildManifest());
+writeOut('skills/install-sip/SKILL.md', installSkillMd);
+writeOut('.well-known/agent-skills/index.json', buildAgentSkillsIndex(installSkillMd));
+writeOut('.well-known/api-catalog', buildApiCatalog());
+writeOut('.well-known/mcp/server-card.json', buildMcpServerCard());
 
 console.log(`Built sip.qiaomu.ai (Book · v${RELEASE.version}) -> dist/ | Umami: ${UMAMI_ID || 'NOT SET'}`);
