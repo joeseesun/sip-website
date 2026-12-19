@@ -13,28 +13,28 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
   const link=routePath(lang,'features'), download=routePath(lang,'download');
 
   const screens=[
-    ['workspace','book_open',t('沉浸阅读','Reader'),t('三栏统一工作台：RSS、社交动态与本地 Markdown 并排浏览，三层正文提纯去噪，外链右键一键剪藏。','Three-pane native workspace for RSS, social feeds and local Markdown — with 3-layer readability extraction and right-click web clipping.')],
-    ['for-you','compass',t('为你推荐','For You'),t('纯本地排序引擎：综合订阅、精选源与书单给出推荐理由，偏好绝不上传云端。','On-device recommendation engine across your feeds, curated sources and books — your tastes never leave your Mac.')],
-    ['ai-companion','message_circle',t('AI 伴读','Ask AI'),t('选中任意段落，在原文旁实时追问。免 API Key 直接复用本机 Claude Code、Codex 等 7 大 AI CLI。','Select any passage and ask beside the original text — powered by 7 zero-key local AI CLIs or your own API providers.')],
+    ['workspace','book_open',t('沉浸阅读','Reader'),t('三栏统一工作台：静默预热下两篇全文与首屏双语，按 J 0 毫秒秒开；全局 ⌥⇧S 随时后台剪藏任意网页与闪念。','Three-pane native workspace with Speculative Prefetch for 0ms article & bilingual switching, plus global ⌥⇧S silent clipping.')],
+    ['for-you','compass',t('今日细品','Daily Briefing'),t('每天 3 篇精读 + 10 条速览，支持播客化语音早报与全局常驻播控条，切页不断播、听到感兴趣一点直达原文。','Daily 3+10 magazine briefing with natural podcast-style voice narration and a persistent mini player that keeps playing across views.')],
+    ['ai-companion','message_circle',t('AI 伴读','Ask AI'),t('原文旁实时追问，[S1] 编号直跳原文并支持可编辑 AI 阅读记忆；免 API Key 直接复用本机 7 大 AI CLI。','Ask beside the text with traceable [S1] citations, editable AI memory, and 7 zero-key local AI CLIs.')],
     ['cards-progress','layers',t('知识卡片','Cards'),t('把长文或播客提炼成 1080×1440 竖版知识卡片，8 套编辑部模板与 4 款开源中文字体，逐页审阅后批量导出。','Distill articles and episodes into 1080×1440 visual cards across 8 editorial themes and 4 open-source CJK fonts.')]
   ];
 
   const loopSteps=[
-    ['01','rss',t('全模态收拢','Capture Everything'),t('把 RSS、X/微博/即刻/知乎/小红书/HN、YouTube/B站/播客、EPUB/PDF/微信读书与 Obsidian 收进同一张桌面；外链右键一键剪藏为图文 Markdown。','Unify RSS, X/Weibo/Jike/Zhihu/HN, YouTube, Bilibili, podcasts, EPUB/PDF/WeRead and Obsidian in one desk — plus right-click Markdown web clipping.')],
-    ['02','headphones',t('沉浸双语精读','Study Deeply'),t('外文文章与评论一键中英对照；视频播客点一句字幕回到那一秒，内置离线语音转写、难词标注、长难句拆解与跟读打分。','Toggle bilingual text on demand; click any subtitle line to replay audio, with local offline ASR, vocabulary hints, sentence analysis and shadowing.')],
-    ['03','network',t('本地知识大脑','Keep & Connect'),t('全部笔记、划线与对话存于本机 SQLite；⌘K 秒搜全模态内容，阅读时自动浮现语境关联，并经由内置 MCP Server 直连你的 AI Agent。','Everything stays in local SQLite. Search across every modality with ⌘K, surface Ambient Connections as you read, and expose your library over local MCP.')],
+    ['01','rss',t('全模态收拢','Capture Everything'),t('把 RSS、BestBlogs 公众号、X/微博/即刻/知乎/HN、YouTube/B站/TED/播客、EPUB/PDF 与 Obsidian 收进同一张桌面；任意应用按 ⌥⇧S 静默剪藏入库。','Unify RSS, WeChat, X/Weibo/Jike/Zhihu/HN, YouTube, Bilibili, TED, podcasts, EPUB/PDF and Obsidian — plus global ⌥⇧S silent clipping from any app.')],
+    ['02','headphones',t('零等待双语精读','Study Deeply'),t('后台静默预热下两篇正文与双语，按 J 秒开；PDF 支持四视图双语与无损批注；视频播客点句回听，内置离线转写与跟读打分。','Speculative Prefetch warms upcoming articles & translations for 0ms switching; 4-view bilingual PDF, click-to-replay transcripts, local ASR and shadowing.')],
+    ['03','network',t('记忆闪电与 MCP','Active Recall & MCP'),t('全部笔记与对话存于本机 SQLite；⌘K 秒搜全模态内容，阅读时顶栏浮现「记忆闪电」一键听旧播客原声或对照问 AI，并经 MCP 直连 AI Agent。','Everything stays in local SQLite. Search with ⌘K, resurface past podcast/book highlights via Active Recall with 1-click AI comparison, and query over local MCP.')],
     ['04','film',t('一键输出作品','Create & Share'),t('不止停留在「已读」——原地将洞见转化为 1080×1440 图文卡片、纯客户端 AI 讲解视频（MP4）、48 款金句海报或 A4 出版级 PDF。','Go beyond passive reading: turn insights into 1080×1440 visual cards, pure-client AI explainer MP4 videos, 48 quote posters or A4 PDFs.')]
   ];
 
   const cliAgents=['Claude Code','Codex','Antigravity','Gemini CLI','Qwen Code','Kimi Code','OpenCode'];
 
   const modules=[
-    ['rss','rss',t('RSS、社交与网页剪藏','RSS, Social & Clipper'),t(`内置 ${FACTS.sources} 精选源，直连 X 书签、微博、即刻、知乎、小红书与 HN 双语评论；三层正文提纯，外链右键一键抓取 Markdown。`,`${FACTS.sources} curated sources plus X Bookmarks, Weibo, Jike, Zhihu, Xiaohongshu & bilingual HN — with 3-layer extraction and right-click clipping.`)],
-    ['media','headphones',t('YouTube、B站与播客精听','YouTube, Bilibili & Podcasts'),t('原生登录并导入 YouTube / B站订阅，聚合播客单集；双语字幕点句回听，支持 Cohere Nano / Qwen3-ASR 离线转写与跟读打分。','Native YouTube & Bilibili login and subscription import alongside podcasts, with click-to-replay bilingual transcripts, local ASR and shadowing.')],
-    ['ebooks','book_open',t('离线书架、微信读书与云同步','Offline Shelf, WeRead & WebDAV'),t('内置 6 本离线经典，流畅阅读 EPUB/PDF/AZW3；支持微信读书逐书同步、WebDAV 双向同步、Calibre/Kindle 与 AnkiConnect。','Six bundled offline classics plus EPUB/PDF/AZW3, book-by-book WeRead sync, two-way WebDAV sync, Calibre/Kindle and AnkiConnect.')],
-    ['ai','cpu',t('免 Key AI 伴读与多模型路由','Zero-Key AI & Model Routing'),t('原文旁实时追问，自动发现本机 7 大 AI CLI 免额外 API Key；对话、翻译、卡片与视频按场景自由指派不同模型。','Ask beside the text using 7 zero-key local AI CLIs or DeepSeek/OpenRouter/Magpie, routing each task to the model that fits best.')],
+    ['rss','rss',t('RSS、社交与全局剪藏','RSS, Social & Global Clipper'),t(`内置 ${FACTS.sources} 精选源与 BestBlogs 公众号；零等待预热下两篇正文与双语，全局 ⌥⇧S 随时后台静默剪藏网页、音视频与闪念。`,`${FACTS.sources} curated sources plus Speculative Prefetch for 0ms switching and a global ⌥⇧S silent clipper from any app.`)],
+    ['media','headphones',t('YouTube、B站、TED 与播客','YouTube, Bilibili, TED & Podcasts'),t('原生登录导入 YouTube / B站订阅，内置 TED 演讲与本地音视频直拖转写；双语字幕点句回听，支持 Cohere Nano / Qwen3-ASR 离线转写与跟读。','Native YouTube & Bilibili import, TED Talks, podcasts and local audio/video transcription with click-to-replay bilingual transcripts and shadowing.')],
+    ['ebooks','book_open',t('电子书架、PDF 双语与云同步','Books, Bilingual PDF & Sync'),t('内置 6 本离线经典，支持 PDF 四视图双语与无损批注导出、原地轻量词卡、微信读书逐书同步与 7 大数据域全站云同步。','Six bundled offline classics, 4-view bilingual PDF with lossless annotations, inline lookup, WeRead sync and 7-domain full-app cloud sync.')],
+    ['ai','cpu',t('免 Key AI 伴读与记忆闪电','Zero-Key AI & Active Recall'),t('原文旁追问并支持 [S1] 溯源与可编辑 AI 记忆；自动发现本机 7 大 AI CLI，阅读时浮现跨模态「记忆闪电」一键对照追问。','Ask beside the text with traceable [S1] citations, editable AI memory, 7 zero-key local CLIs, and Active Recall cross-modal comparisons.')],
     ['cards','film',t('AI 讲解视频、卡片与海报','Explainer Videos, Cards & Posters'),t(`纯客户端生成配音双语讲解 MP4；一键制作 ${FACTS.cardThemes} 套风格知识卡片、${FACTS.posterStyles} 款金句海报与 A4 出版级 PDF。`,`Pure-client narrated bilingual MP4 explainer videos, ${FACTS.cardThemes}-theme 1080×1440 knowledge cards, ${FACTS.posterStyles} quote posters and A4 PDFs.`)],
-    ['foryou','compass',t('为你推荐与随机漫步','For You & Random Walk'),t('纯本地排序推荐，偏好不上云；打开随机漫步，一次重逢一句旧书摘、一期播客或一个生词，用 ⌘K 随时穿透全库。','On-device recommendations with zero cloud profiling, plus Random Walk to resurface highlights, episodes and vocabulary anytime.')]
+    ['foryou','compass',t('今日早报、推荐与随机漫步','Daily Briefing & Random Walk'),t('每日 3+10 杂志简报支持播客化语音早报与常驻迷你播控条；纯本地为你推荐、随机漫步与离线 30 秒初见体验。','Daily 3+10 magazine briefing with persistent podcast-style voice playback, on-device recommendations, Random Walk and offline First-Touch tour.')]
   ];
 
   const craftFacts=[
