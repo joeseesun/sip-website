@@ -98,7 +98,7 @@ jobs:
         run: |
           set -euo pipefail
           rsync -rlptDz --delete \
-            --exclude='.well-known/' \
+            --exclude='.well-known/acme-challenge/' \
             --chown=www:www \
             dist/ myvps:/www/wwwroot/sip.qiaomu.ai/
           echo "DEPLOY_SYNCED=true" >> "$GITHUB_ENV"
@@ -109,7 +109,7 @@ jobs:
           set -euo pipefail
           node scripts/check-analytics.mjs --live
 
-          for p in / /features/ /download/ /faq/ /en/ /en/features/ /en/download/ /en/faq/ /sitemap.xml /robots.txt /llms.txt; do
+          for p in / /features/ /download/ /faq/ /en/ /en/features/ /en/download/ /en/faq/ /sitemap.xml /robots.txt /llms.txt /llms-full.txt /release.json /index.md /.well-known/agent-skills/index.json /.well-known/api-catalog /.well-known/mcp/server-card.json; do
             code=$(curl --retry 2 --retry-delay 2 -sS -o /dev/null -w "%{http_code}" "https://sip.qiaomu.ai${p}")
             echo "${code}  ${p}"
             if [ "$code" != "200" ]; then
