@@ -616,10 +616,29 @@ function renderDownload(lang) {
 
   const body = `
   <section class="subhero dl-subhero wrap">
-    ${renderCrumb(lang, 'download')}
-    <p class="kicker">${esc(d.eyebrow)}</p>
-    <h1>${esc(d.h1)}</h1>
-    <p class="lead">${esc(d.lead)}</p>
+    <div class="dl-subhero-grid">
+      <div class="dl-subhero-copy">
+        ${renderCrumb(lang, 'download')}
+        <p class="kicker">${esc(d.eyebrow)}</p>
+        <h1>${esc(d.h1)}</h1>
+        <p class="lead">${esc(d.lead)}</p>
+      </div>
+      <aside class="dl-hero-brew copy-scope" id="homebrew" aria-label="Homebrew">
+        <div class="dl-hero-brew-head">
+          <span class="dl-hero-brew-title">${icon('terminal')}<span>${esc(d.homebrewTitle)}</span></span>
+          <span class="dl-hero-brew-badge">${esc(d.homebrewAuto)}</span>
+        </div>
+        <div class="dl-brew-cmdbox">
+          <code id="brew-cmd">${esc(RELEASE.brew)}</code>
+          ${copyButton({ target: 'brew-cmd', label: d.homebrewCopy, copied: d.copied, busy: d.copyBusy, ok: d.copied, fail: d.copyShaFail, track: 'copy-homebrew', cls: 'btn btn-brew-copy btn-sm copy-btn' })}
+        </div>
+        <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
+        <div class="dl-hero-brew-links">
+          <a class="editorial-link" href="${esc(RELEASE.releaseUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(d.changelogLabel)}</span>${icon('arrow_up_right')}</a>
+          <a class="editorial-link" href="${esc(RELEASE.releasesUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(d.allVersionsLink)}</span>${icon('arrow_up_right')}</a>
+        </div>
+      </aside>
+    </div>
   </section>
 
   <section class="dl-matrix wrap" aria-label="${lang === 'zh' ? '全平台客户端下载' : 'Downloads for all platforms'}">
@@ -628,21 +647,6 @@ function renderDownload(lang) {
     </div>
 
     <p class="dl-chip-tip">${esc(d.chipTip)}</p>
-
-    <div class="dl-aux-bar copy-scope" id="homebrew">
-      <div class="dl-brew">
-        <span class="dl-brew-k">${esc(d.homebrewTitle)}</span>
-        <div class="dl-brew-row">
-          <code class="sha-code" id="brew-cmd">${esc(RELEASE.brew)}</code>
-          ${copyButton({ target: 'brew-cmd', label: d.homebrewCopy, copied: d.copied, busy: d.copyBusy, ok: d.copied, fail: d.copyShaFail, track: 'copy-homebrew' })}
-        </div>
-        <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
-      </div>
-      <div class="dl-aux-links">
-        <a class="btn btn-outline btn-sm" href="${esc(RELEASE.releaseUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(d.changelogLabel)}</span>${icon('arrow_up_right')}</a>
-        <a class="btn btn-outline btn-sm" href="${esc(RELEASE.releasesUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(d.allVersionsLink)}</span>${icon('arrow_up_right')}</a>
-      </div>
-    </div>
 
     <p class="dl-clipper-banner">${lang === 'zh' ? '打开 Sip，安装或更新 ' : 'Open Sip and install or update '}<a class="editorial-link" href="https://chromewebstore.google.com/detail/jniolfihillilkoajpnonlbkhfkiicoo">${lang === 'zh' ? '乔木剪藏' : 'Qiaomu Clipper'}</a>${lang === 'zh' ? ' 至 1.20.0 或更高版本。在扩展设置中配对并开启 X 书签同步，即可收藏推文到 Sip。若商店仍显示旧版，请等新版上线。' : ' to 1.20.0 or later. Pair in extension settings and enable X bookmark sync. If the store shows an earlier version, wait for the update.'}</p>
   </section>

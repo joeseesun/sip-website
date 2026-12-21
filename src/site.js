@@ -107,6 +107,7 @@
 
       clearTimeout(btn._copyTimer);
       btn.disabled = true;
+      btn.classList.remove('is-copied');
       if (labelEl) labelEl.textContent = busyLabel;
       if (status) status.hidden = true;
 
@@ -120,9 +121,11 @@
         }
 
         if (ok) {
+          btn.classList.add('is-copied');
           if (labelEl) labelEl.textContent = copiedLabel;
           track(btn.getAttribute('data-track') || 'copy-snippet');
           btn._copyTimer = setTimeout(function () {
+            btn.classList.remove('is-copied');
             if (labelEl) labelEl.textContent = idleLabel;
             if (status) status.hidden = true;
           }, 2600);
@@ -168,9 +171,9 @@
     });
   }
 
-  // 4. Deep-linked FAQ items open and download platform cards highlight
+  // 4. Deep-linked FAQ items open and download platform cards / Homebrew highlight
   function openHashTarget() {
-    document.querySelectorAll('.dl-card.is-target').forEach(function (card) {
+    document.querySelectorAll('.dl-card.is-target, .dl-hero-brew.is-target').forEach(function (card) {
       card.classList.remove('is-target');
     });
     if (!location.hash) return;
@@ -181,7 +184,7 @@
       el.scrollIntoView({ block: 'start' });
       return;
     }
-    if (el.classList && el.classList.contains('dl-card')) {
+    if (el.classList && (el.classList.contains('dl-card') || el.classList.contains('dl-hero-brew'))) {
       el.classList.add('is-target');
     }
   }

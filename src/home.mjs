@@ -59,7 +59,14 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
             <a class="platform-pill" href="${RELEASE.intelUrl}" data-platform="macos-intel" data-hero-label="${t('免费下载 Intel Mac 版','Download for Intel Mac')}" data-hero-track="download-intel-hero" data-track-click="download-intel-pill">${PLATFORM_ICONS.apple}<span>Intel Mac</span></a>
             <a class="platform-pill" href="${RELEASE.winUrl}" data-platform="windows" data-hero-label="${t('免费下载 Windows 版','Download for Windows')}" data-hero-track="download-win-hero" data-track-click="download-win-pill">${PLATFORM_ICONS.windows}<span>Windows x64</span></a>
             ${RELEASE.linuxSha ? `<a class="platform-pill" href="${RELEASE.linuxUrl}" data-platform="linux" data-hero-label="${t('免费下载 Linux 版','Download for Linux')}" data-hero-track="download-linux-hero" data-track-click="download-linux-pill">${PLATFORM_ICONS.linux}<span>Linux x64</span></a>` : ''}
-            <a class="platform-pill platform-pill-all" href="${download}">${t('全部下载与校验 →','All downloads & SHA-256 →')}</a>
+          </div>
+          <div class="hero-brew-row copy-scope">
+            <div class="hero-brew-bar">
+              ${icon('terminal')}
+              <code id="hero-brew-cmd">${esc(RELEASE.brew)}</code>
+              <button type="button" class="hero-copy-btn" data-copy-target="hero-brew-cmd" data-copy-idle="${t('复制','Copy')}" data-copied-label="${t('已复制','Copied')}" data-copy-busy="${t('复制中…','Copying…')}" data-copy-ok="${t('已复制 Homebrew 命令。','Homebrew command copied.')}" data-copy-fail="${t('复制失败，请手动选中命令复制。','Copy failed. Please select and copy the command.')}" data-track="copy-homebrew-hero">${icon('copy')}<span data-copy-label>${t('复制','Copy')}</span></button>
+            </div>
+            <a class="hero-all-link" href="${download}">${t('全部下载与校验 →','All downloads & SHA-256 →')}</a>
           </div>
         </div>
         <div class="stage" aria-hidden="true">
