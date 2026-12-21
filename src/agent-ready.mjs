@@ -383,6 +383,7 @@ export function buildMcpServerCard() {
       facts: {
         curatedSources: FACTS.sources,
         supportedLocalAgents: Number(FACTS.localAgents),
+        mcpTools: Number(FACTS.mcpTools),
       },
     },
     null,

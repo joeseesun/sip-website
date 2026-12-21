@@ -133,7 +133,7 @@ function softwareApplicationLd() {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Person', name: 'Joe (向阳乔木)', url: LINKS.blog },
     sameAs: LINKS.repo,
-    screenshot: `${ORIGIN}${assetUrl('/img/workspace.webp')}`,
+    screenshot: `${ORIGIN}${assetUrl('/img/hero-workspace.webp')}`,
   };
 }
 
