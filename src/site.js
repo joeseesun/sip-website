@@ -168,24 +168,98 @@
     });
   }
 
-  // 4. Deep-linked FAQ items open before the browser scrolls to them
+  // 4. Deep-linked FAQ items open and download platform cards highlight
   function openHashTarget() {
+    document.querySelectorAll('.dl-card.is-target').forEach(function (card) {
+      card.classList.remove('is-target');
+    });
     if (!location.hash) return;
     var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (!el || el.tagName !== 'DETAILS') return;
-    if (!el.open) el.open = true;
-    el.scrollIntoView({ block: 'start' });
+    if (!el) return;
+    if (el.tagName === 'DETAILS') {
+      if (!el.open) el.open = true;
+      el.scrollIntoView({ block: 'start' });
+      return;
+    }
+    if (el.classList && el.classList.contains('dl-card')) {
+      el.classList.add('is-target');
+    }
   }
   window.addEventListener('hashchange', openHashTarget);
   window.addEventListener('load', openHashTarget);
   openHashTarget();
 
-  // 5. Primary DMG download clicks
-  document.querySelectorAll('[data-track-click]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      track(el.getAttribute('data-track-click'));
-    });
+  // 5. Download click tracking (delegated so dynamically updated hero CTA tracks its live platform)
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('[data-track-click]') : null;
+    if (!el) return;
+    track(el.getAttribute('data-track-click'));
   });
+
+  // 5b. Progressive desktop OS detection for hero CTA & download page matrix
+  function detectPlatform() {
+    var ua = (navigator.userAgent || '').toLowerCase();
+    var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+    if (/android|iphone|ipad|ipod|mobile/.test(ua)) return null;
+    if (/win/.test(plat) || /windows/.test(ua)) return 'windows';
+    if (/linux/.test(plat) || /linux/.test(ua)) return 'linux';
+    if (/mac/.test(plat) || /macintosh|mac os x/.test(ua)) return 'macos-arm64';
+    return null;
+  }
+
+  function applyPlatform(plat) {
+    if (!plat) return;
+    var heroDl = document.querySelector('[data-hero-dl]');
+    var pills = document.querySelectorAll('.platform-pill[data-platform]');
+    if (heroDl && pills.length) {
+      var match = document.querySelector('.platform-pill[data-platform="' + plat + '"]');
+      if (match) {
+        pills.forEach(function (pill) {
+          pill.classList.toggle('is-active', pill === match);
+        });
+        heroDl.setAttribute('href', match.getAttribute('href'));
+        var heroTrack = match.getAttribute('data-hero-track');
+        if (heroTrack) heroDl.setAttribute('data-track-click', heroTrack);
+        var labelEl = heroDl.querySelector('[data-hero-dl-label]');
+        var heroLabel = match.getAttribute('data-hero-label');
+        if (labelEl && heroLabel) labelEl.textContent = heroLabel;
+        var iconEl = heroDl.querySelector('[data-hero-dl-icon]');
+        var pillSvg = match.querySelector('svg');
+        if (iconEl && pillSvg) iconEl.innerHTML = pillSvg.outerHTML;
+      }
+    }
+
+    var cards = document.querySelectorAll('[data-platform-card]');
+    if (cards.length) {
+      var targetCard = document.querySelector('[data-platform-card="' + plat + '"]');
+      if (targetCard) {
+        cards.forEach(function (card) {
+          var isRec = card === targetCard;
+          card.classList.toggle('is-recommended', isRec);
+          var btn = card.querySelector('.dl-card-cta .btn');
+          if (btn) {
+            btn.classList.toggle('btn-ink', isRec);
+            btn.classList.toggle('btn-plat', !isRec);
+          }
+        });
+      }
+    }
+  }
+
+  var initialPlatform = detectPlatform();
+  applyPlatform(initialPlatform);
+  if (
+    initialPlatform === 'macos-arm64' &&
+    navigator.userAgentData &&
+    typeof navigator.userAgentData.getHighEntropyValues === 'function'
+  ) {
+    navigator.userAgentData
+      .getHighEntropyValues(['architecture'])
+      .then(function (values) {
+        if (values && values.architecture === 'x86') applyPlatform('macos-intel');
+      })
+      .catch(function () {});
+  }
 
   // 6. WebMCP progressive enhancement (read-only agent tools when navigator.modelContext is available)
   if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {

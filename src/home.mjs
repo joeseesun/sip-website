@@ -5,8 +5,7 @@
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {COPY,FACTS,RELEASE,LINKS} from './content.mjs';
-
-const apple = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.1 12.6c0-2.8 2.3-4.2 2.4-4.3a5.2 5.2 0 0 0-4.1-2.2c-1.8-.2-3.4 1-4.3 1S8.8 6 7.3 6.1C4.1 6.2 2 9 2 12.6c0 2.3.9 5 2.3 7 1 1.5 2 3.1 3.7 3 1.5 0 2-1 3.8-1s2.2 1 3.8 1c1.6 0 2.6-1.5 3.6-3a14 14 0 0 0 1.6-3.3 4.1 4.1 0 0 1-3.7-3.7ZM15.9 1a5.5 5.5 0 0 0-3.5 1.8A5 5 0 0 0 11.1 6a4.6 4.6 0 0 0 3.5-1.7A5 5 0 0 0 15.9 1Z"/></svg>';
+import {PLATFORM_ICONS} from './icons.mjs';
 
 export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
   const zh=lang==='zh', t=(cn,en)=>zh?cn:en;
@@ -40,7 +39,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
   const craftFacts=[
     ['Rust + Native Shell',t('原生 macOS 架构','Native macOS Craft'),t('启动轻快、滚屏顺滑，告别 Electron 内存臃肿','Fast startup and crisp native rendering — no Electron bloat')],
     ['SQLite WAL + FTS5',t('本地优先，断网可用','Local-First & Offline'),t('笔记、划线、词库与偏好全部留在你的 Mac 上','Notes, highlights, vocab and tastes stay on your Mac')],
-    [RELEASE.linuxSha ? 'Mac · Windows · Linux' : 'macOS & Windows',t('桌面客户端','Desktop apps'),t('macOS 经 Apple 公证支持增量热更，Windows 提供 64 位绿色包','Notarized macOS DMGs with delta OTA + 64-bit Windows zip')],
+    [RELEASE.linuxSha ? 'Mac · Windows · Linux' : 'macOS & Windows',t('桌面客户端','Desktop apps'),t('macOS（Apple Silicon / Intel）已通过 Apple 公证并支持增量热更，同步提供 Windows x64 与 Linux x64 安装包','Notarized macOS (Apple Silicon & Intel) with delta OTA, plus Windows x64 and Linux x64 builds')],
     [t('AGPL-3.0 · 免费使用','AGPL-3.0 · Free'),t('开源透明，社区共建','Open Source & Free'),t('客户端免费下载，不绑订阅，AI 额度完全由你掌控','Free to download, no lock-in, full control over AI spend')]
   ];
 
@@ -52,11 +51,16 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
           <h1>${t('全网信息，','Read, listen,')}<br>${t('<em>一处细品。</em>','<em>keep what lasts.</em>')}</h1>
           <p>${t('把文章、社交动态、YouTube / B站、播客与电子书收进同一张安静的桌面。<br>免 API Key 接入本机 AI 伴读，一键生成图文卡片与讲解视频，沉淀为你的本地知识大脑。','One desktop app for RSS, social feeds, YouTube, Bilibili, podcasts, books and Markdown. Study with zero-key local AI agents, craft cards and explainer videos, and query your library via MCP.')}</p>
           <div class="actions">
-            <a class="btn btn-ink" href="${RELEASE.dmgVersionedUrl}" data-track-click="download-dmg-hero">${apple}${t('免费下载 Mac 版','Download for Mac')}</a>
+            <a class="btn btn-ink" href="${RELEASE.dmgVersionedUrl}" data-hero-dl data-track-click="download-dmg-hero"><span class="hero-dl-icon" data-hero-dl-icon>${PLATFORM_ICONS.apple}</span><span data-hero-dl-label>${t('免费下载 Mac 版','Download for Mac')}</span></a>
             <a class="btn btn-outline" href="#evidence">${t('探索核心能力','Explore Sip')}<span>↓</span></a>
           </div>
-          <small>macOS 14+ (Apple Silicon <span>/</span> <a href="${RELEASE.intelUrl}" data-track-click="download-intel-hero">${t('Intel 版','Intel')} ↓</a>) <span>·</span> <a href="${RELEASE.winUrl}" data-track-click="download-win-hero">${t('Windows x64 版','Windows x64')} ↓</a>
-          ${RELEASE.linuxSha ? `<span>·</span> <a href="${download}#linux">Linux ${t('预览版','preview')}</a>` : ''} <span>·</span> <a href="${download}#homebrew">Homebrew</a></small>
+          <div class="platform-strip" role="group" aria-label="${t('全部平台直接下载','Direct downloads for all platforms')}">
+            <a class="platform-pill is-active" href="${RELEASE.dmgVersionedUrl}" data-platform="macos-arm64" data-hero-label="${t('免费下载 Mac 版','Download for Mac')}" data-hero-track="download-dmg-hero" data-track-click="download-dmg-pill">${PLATFORM_ICONS.apple}<span>Apple Silicon</span></a>
+            <a class="platform-pill" href="${RELEASE.intelUrl}" data-platform="macos-intel" data-hero-label="${t('免费下载 Intel Mac 版','Download for Intel Mac')}" data-hero-track="download-intel-hero" data-track-click="download-intel-pill">${PLATFORM_ICONS.apple}<span>Intel Mac</span></a>
+            <a class="platform-pill" href="${RELEASE.winUrl}" data-platform="windows" data-hero-label="${t('免费下载 Windows 版','Download for Windows')}" data-hero-track="download-win-hero" data-track-click="download-win-pill">${PLATFORM_ICONS.windows}<span>Windows x64</span></a>
+            ${RELEASE.linuxSha ? `<a class="platform-pill" href="${RELEASE.linuxUrl}" data-platform="linux" data-hero-label="${t('免费下载 Linux 版','Download for Linux')}" data-hero-track="download-linux-hero" data-track-click="download-linux-pill">${PLATFORM_ICONS.linux}<span>Linux x64</span></a>` : ''}
+            <a class="platform-pill platform-pill-all" href="${download}">${t('全部下载与校验 →','All downloads & SHA-256 →')}</a>
+          </div>
         </div>
         <div class="stage" aria-hidden="true">
           <div class="orbit"></div>
@@ -172,9 +176,16 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
       <h2>${t('让每一次阅读，都有回响。','Turn every good read into lasting craft.')}</h2>
       <p class="finale-sub">${t('免费下载桌面客户端，内置 6 本离线经典，不配 AI 也能立刻开始细品。','Free desktop app with 6 bundled offline classics — start reading immediately, with or without AI.')}</p>
       <div class="finale-actions">
-        <a class="btn btn-ink" href="${download}">${apple}${t('下载 Sip','Get Sip')} v${RELEASE.version}</a>
+        <a class="btn btn-ink" href="${download}">${icon('download')}<span>${t('下载 Sip','Get Sip')} v${RELEASE.version}</span></a>
         <a class="btn btn-outline" href="${link}">${t('查看完整功能','See all features')}</a>
         <a class="source" href="${LINKS.repo}">${icon('github')} GitHub</a>
+      </div>
+      <div class="finale-platforms" aria-label="${t('直达各平台安装包','Direct links by platform')}">
+        <a href="${RELEASE.dmgVersionedUrl}" data-track-click="download-dmg-finale">${PLATFORM_ICONS.apple}<span>Apple Silicon</span></a>
+        <a href="${RELEASE.intelUrl}" data-track-click="download-intel-finale">${PLATFORM_ICONS.apple}<span>Intel Mac</span></a>
+        <a href="${RELEASE.winUrl}" data-track-click="download-win-finale">${PLATFORM_ICONS.windows}<span>Windows x64</span></a>
+        ${RELEASE.linuxSha ? `<a href="${RELEASE.linuxUrl}" data-track-click="download-linux-finale">${PLATFORM_ICONS.linux}<span>Linux x64</span></a>` : ''}
+        <a href="${download}#homebrew">Homebrew</a>
       </div>
     </section>`;
 }

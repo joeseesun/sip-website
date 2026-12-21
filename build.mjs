@@ -24,7 +24,7 @@ import {
 } from './src/agent-ready.mjs';
 import { buildSync } from 'esbuild';
 import { renderHomeBody } from './src/home.mjs';
-import { ICONS } from './src/icons.mjs';
+import { ICONS, PLATFORM_ICONS } from './src/icons.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
@@ -494,18 +494,157 @@ function renderDownload(lang) {
     [d.spec.labels.signing, h.signingValue],
   ];
 
+  const platforms = [
+    {
+      id: 'apple-silicon',
+      key: 'macos-arm64',
+      recommended: true,
+      icon: PLATFORM_ICONS.apple,
+      title: 'macOS · Apple Silicon',
+      subtitle: lang === 'zh' ? 'M1 / M2 / M3 / M4 芯片' : 'Apple M1 / M2 / M3 / M4',
+      badges: ['macOS 14+', 'arm64', lang === 'zh' ? '已通过 Apple 公证' : 'Notarized by Apple', RELEASE.dmgSize],
+      href: RELEASE.dmgVersionedUrl,
+      track: 'download-dmg-page',
+      cta: lang === 'zh' ? '下载 Apple Silicon 版 (.dmg)' : 'Download for Apple Silicon (.dmg)',
+      note: lang === 'zh'
+        ? '双击打开 .dmg 拖入「应用程序」即可，支持应用内增量热更新。'
+        : 'Open the .dmg and drag Sip.app to Applications. Supports in-app delta updates.',
+      shaId: 'dmg-sha256',
+      sha: RELEASE.dmgSha256,
+      shaTrack: 'copy-sha256',
+      cmds: [d.verifyCmd],
+      extraLink: null,
+    },
+    {
+      id: 'intel',
+      key: 'macos-intel',
+      recommended: false,
+      icon: PLATFORM_ICONS.apple,
+      title: lang === 'zh' ? 'macOS · Intel 芯片' : 'macOS · Intel',
+      subtitle: lang === 'zh' ? 'x86_64 处理器 Mac' : 'Intel x86_64 Macs',
+      badges: ['macOS 14+', 'x86_64', lang === 'zh' ? '已通过 Apple 公证' : 'Notarized by Apple', RELEASE.intelSize],
+      href: RELEASE.intelUrl,
+      track: 'download-intel-page',
+      cta: lang === 'zh' ? '下载 Intel Mac 版 (.dmg)' : 'Download for Intel Mac (.dmg)',
+      note: lang === 'zh'
+        ? '适用于 Intel 处理器 Mac，与 Apple Silicon 版同样经过 Developer ID 签名与 Apple 公证。'
+        : 'For Intel-based Macs. Developer ID signed and Apple notarized, identical features to Apple silicon.',
+      shaId: 'intel-sha',
+      sha: RELEASE.intelSha,
+      shaTrack: 'copy-intel-sha',
+      cmds: [`shasum -a 256 ~/Downloads/${RELEASE.intelFilename}`],
+      extraLink: null,
+    },
+    {
+      id: 'windows',
+      key: 'windows',
+      recommended: false,
+      icon: PLATFORM_ICONS.windows,
+      title: 'Windows 10 / 11',
+      subtitle: lang === 'zh' ? '64 位绿色便携版 (.zip)' : '64-bit portable archive (.zip)',
+      badges: ['Windows 10 / 11', 'x64', lang === 'zh' ? '绿色免安装' : 'Portable', RELEASE.winSize || '.zip'],
+      href: RELEASE.winUrl,
+      track: 'download-win-page',
+      cta: lang === 'zh' ? '下载 Windows x64 版 (.zip)' : 'Download for Windows x64 (.zip)',
+      note: lang === 'zh'
+        ? '解压到任意目录后运行 Sip.exe 即可。暂未购商业代码签名，如遇 SmartScreen 请先核对校验值再点击「更多信息 → 仍要运行」。'
+        : 'Unzip anywhere and launch Sip.exe. Unsigned community build — if SmartScreen prompts, verify SHA-256 then choose “More info → Run anyway”.',
+      shaId: 'win-sha',
+      sha: RELEASE.winSha,
+      shaTrack: 'copy-win-sha',
+      cmds: [`Get-FileHash ~\\Downloads\\${RELEASE.winFilename} -Algorithm SHA256`],
+      extraLink: null,
+    },
+    ...(RELEASE.linuxSha
+      ? [{
+          id: 'linux',
+          key: 'linux',
+          recommended: false,
+          icon: PLATFORM_ICONS.linux,
+          title: 'Linux x64',
+          subtitle: lang === 'zh' ? 'Ubuntu 24.04 预览版 (.tar.gz)' : 'Ubuntu 24.04 preview (.tar.gz)',
+          badges: ['Ubuntu 24.04 x64', lang === 'zh' ? '预览版' : 'Preview', 'GTK 4 + WebKitGTK 6.0', RELEASE.linuxSize],
+          href: RELEASE.linuxUrl,
+          track: 'download-linux-page',
+          cta: lang === 'zh' ? '下载 Linux x64 版 (.tar.gz)' : 'Download for Linux x64 (.tar.gz)',
+          note: lang === 'zh'
+            ? '已在 Ubuntu 24.04 x64 验证启动。解压后在应用目录运行 ./Sip；请手动更新，部分 Mac 专属功能不可用。'
+            : 'Launch-tested on Ubuntu 24.04 x64. Extract and run ./Sip in the app folder. Update manually; Mac-only features are unavailable.',
+          shaId: 'linux-sha',
+          sha: RELEASE.linuxSha,
+          shaTrack: 'copy-linux-sha',
+          cmds: [`sha256sum ${RELEASE.linuxFilename}`, `tar -xzf ${RELEASE.linuxFilename} && cd Sip && ./Sip`],
+          extraLink: { href: `${RELEASE.linuxUrl}.sha256`, label: lang === 'zh' ? '下载 .sha256 校验文件' : 'Download .sha256 file' },
+        }]
+      : []),
+  ];
+
+  const renderPlatformCard = (p) => `
+      <article class="dl-card copy-scope${p.recommended ? ' is-recommended' : ''}" id="${esc(p.id)}" data-platform-card="${esc(p.key)}">
+        <div class="dl-card-head">
+          <div class="dl-card-title">
+            <span class="dl-plat-ico" aria-hidden="true">${p.icon}</span>
+            <div>
+              <h2>${esc(p.title)}</h2>
+              <p class="dl-card-sub">${esc(p.subtitle)}</p>
+            </div>
+          </div>
+          <span class="dl-rec-badge">${esc(d.recommendedBadge)}</span>
+        </div>
+        <div class="dl-badges">
+          ${p.badges.map((b) => `<span class="dl-badge">${esc(b)}</span>`).join('')}
+        </div>
+        <p class="dl-card-note">${esc(p.note)}</p>
+        <div class="dl-card-cta">
+          <a class="btn ${p.recommended ? 'btn-ink' : 'btn-plat'} btn-block" href="${esc(p.href)}" data-track-click="${esc(p.track)}">
+            ${icon('download')}<span>${esc(p.cta)}</span>
+          </a>
+        </div>
+        ${p.sha ? `<details class="dl-checksum">
+          <summary><span>${esc(d.checksumToggle)}</span>${icon('chevron_down')}</summary>
+          <div class="dl-checksum-body">
+            <div class="sha-row">
+              <code class="sha-code" id="${esc(p.shaId)}">${esc(p.sha)}</code>
+              ${copyButton({ target: p.shaId, label: d.copySha, copied: d.copied, busy: d.copyBusy, ok: d.copyShaOk, fail: d.copyShaFail, track: p.shaTrack })}
+            </div>
+            <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
+            ${p.cmds.map((cmd) => `<div class="verify-cmd"><code>${esc(cmd)}</code></div>`).join('')}
+            ${p.extraLink ? `<p class="dl-extra-link"><a class="editorial-link" href="${esc(p.extraLink.href)}">${esc(p.extraLink.label)}</a></p>` : ''}
+          </div>
+        </details>` : ''}
+      </article>`;
+
   const body = `
-  <section class="subhero wrap">
+  <section class="subhero dl-subhero wrap">
     ${renderCrumb(lang, 'download')}
     <p class="kicker">${esc(d.eyebrow)}</p>
     <h1>${esc(d.h1)}</h1>
-    <p class="lead">${esc(d.lead)}</p><div class="dl-jumps"><a class="editorial-link" href="#intel">Intel Mac ↓</a><a class="editorial-link" href="#windows">Windows x64 ↓</a>
-      ${RELEASE.linuxSha ? '<a class="editorial-link" href="#linux">Linux x64 ↓</a>' : ''}
-      <a class="editorial-link" href="#homebrew">Homebrew ↓</a></div>
-    <p class="dl-note">${lang==='zh'?'打开 Sip，安装或更新':'Open Sip and install or update '}
-      <a class="editorial-link" href="https://chromewebstore.google.com/detail/jniolfihillilkoajpnonlbkhfkiicoo">${lang==='zh'?'乔木剪藏':'Qiaomu Clipper'}</a>
-      ${lang==='zh'?'至 1.20.0 或更高版本。在扩展设置中配对并开启 X 书签同步，即可收藏推文到 Sip。若商店仍显示旧版，请等新版上线。':'to 1.20.0 or later. Pair in extension settings and enable X bookmark sync. If the store shows an earlier version, wait for the update.'}
-    </p>
+    <p class="lead">${esc(d.lead)}</p>
+  </section>
+
+  <section class="dl-matrix wrap" aria-label="${lang === 'zh' ? '全平台客户端下载' : 'Downloads for all platforms'}">
+    <div class="dl-grid">
+      ${platforms.map(renderPlatformCard).join('')}
+    </div>
+
+    <p class="dl-chip-tip">${esc(d.chipTip)}</p>
+
+    <div class="dl-aux-bar copy-scope" id="homebrew">
+      <div class="dl-brew">
+        <span class="dl-brew-k">${esc(d.homebrewTitle)}</span>
+        <div class="dl-brew-row">
+          <code class="sha-code" id="brew-cmd">${esc(RELEASE.brew)}</code>
+          ${copyButton({ target: 'brew-cmd', label: d.homebrewCopy, copied: d.copied, busy: d.copyBusy, ok: d.copied, fail: d.copyShaFail, track: 'copy-homebrew' })}
+        </div>
+        <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
+      </div>
+      <div class="dl-aux-links">
+        <a class="btn btn-outline btn-sm" href="${esc(RELEASE.releaseUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(d.changelogLabel)}</span>${icon('arrow_up_right')}</a>
+        <a class="btn btn-outline btn-sm" href="${esc(RELEASE.releasesUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(d.allVersionsLink)}</span>${icon('arrow_up_right')}</a>
+      </div>
+    </div>
+
+    <p class="dl-clipper-banner">${lang === 'zh' ? '打开 Sip，安装或更新 ' : 'Open Sip and install or update '}<a class="editorial-link" href="https://chromewebstore.google.com/detail/jniolfihillilkoajpnonlbkhfkiicoo">${lang === 'zh' ? '乔木剪藏' : 'Qiaomu Clipper'}</a>${lang === 'zh' ? ' 至 1.20.0 或更高版本。在扩展设置中配对并开启 X 书签同步，即可收藏推文到 Sip。若商店仍显示旧版，请等新版上线。' : ' to 1.20.0 or later. Pair in extension settings and enable X bookmark sync. If the store shows an earlier version, wait for the update.'}</p>
   </section>
 
   <section class="dl-section wrap" aria-labelledby="release-title">
@@ -517,84 +656,14 @@ function renderDownload(lang) {
         ${d.otaPoints.map((pt) => `<li>${esc(pt)}</li>`).join('')}
       </ul>
       <p class="dl-note">${esc(d.otaNote)}</p>
-
-      <p class="rail-k spec-kicker">${esc(d.spec.title)}</p>
-      <dl class="release-list dl-spec">
-        ${specRows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
-      </dl>
     </div>
 
-    <div class="copy-scope">
+    <div>
       <div class="dl-panel">
-        <h3>${esc(d.cardTitle)}</h3>
-        <div class="dl-badges">
-          ${d.cardBadges.map((b) => `<span class="dl-badge">${esc(b)}</span>`).join('')}
-        </div>
-        <div class="dl-actions">
-          <a class="btn btn-ink" href="${esc(RELEASE.dmgVersionedUrl)}" data-track-click="download-dmg-page">
-            ${icon('download')}<span>${esc(d.primaryAction)}</span>
-          </a>
-          <a class="btn btn-outline" href="${esc(RELEASE.releaseUrl)}" target="_blank" rel="noopener noreferrer">
-            <span>${esc(d.changelogLabel)}</span>${icon('arrow_up_right')}
-          </a>
-        </div>
-
-        <div class="sha-panel">
-          <p class="meta">${esc(d.shaLabel)}</p>
-          <div class="sha-row">
-            <code class="sha-code" id="dmg-sha256">${esc(RELEASE.dmgSha256)}</code>
-            ${copyButton({ target: 'dmg-sha256', label: d.copySha, copied: d.copied, busy: d.copyBusy, ok: d.copyShaOk, fail: d.copyShaFail, track: 'copy-sha256' })}
-          </div>
-          <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
-
-          <p class="meta verify-label">${esc(d.verifyCmdLabel)}</p>
-          <div class="verify-cmd"><code>${esc(d.verifyCmd)}</code></div>
-        </div>
-
-        <section class="intel copy-scope" id="homebrew">
-          <h3>Homebrew · macOS 14+</h3>
-          <div class="sha-row">
-            <code class="sha-code" id="brew-cmd">${RELEASE.brew}</code>
-            ${copyButton({ target:'brew-cmd',label:lang==='zh'?'复制命令':'Copy command',copied:d.copied,busy:d.copyBusy,ok:d.copied,fail:d.copyShaFail,track:'copy-homebrew' })}
-          </div>
-          <p class="notice" data-copy-status role="status" hidden></p>
-        </section>
-        <section class="intel copy-scope" id="intel">
-          <h3>Intel Mac · ${RELEASE.intelSize}</h3>
-          <a class="btn btn-ink" href="${RELEASE.intelUrl}" data-track-click="download-intel-page">${icon('download')}${lang==='zh'?'下载 Intel 版':'Download for Intel'}</a>
-          <div class="sha-row">
-            <code class="sha-code" id="intel-sha">${RELEASE.intelSha}</code>
-            ${copyButton({ target:'intel-sha',label:d.copySha,copied:d.copied,busy:d.copyBusy,ok:d.copyShaOk,fail:d.copyShaFail,track:'copy-intel-sha' })}
-          </div>
-          <p class="notice" data-copy-status role="status" hidden></p>
-          <div class="verify-cmd"><code>shasum -a 256 ~/Downloads/${RELEASE.intelFilename}</code></div>
-        </section>
-        <section class="intel copy-scope" id="windows">
-          <h3>Windows 10 / 11 (x64)${RELEASE.winSize ? ` · ${RELEASE.winSize}` : ''}</h3>
-          <a class="btn btn-ink" href="${RELEASE.winUrl}" data-track-click="download-win-page">${icon('download')}${lang==='zh'?'下载 Windows x64 压缩包 (.zip)':'Download for Windows x64 (.zip)'}</a>
-          ${RELEASE.winSha ? `<div class="sha-row">
-            <code class="sha-code" id="win-sha">${RELEASE.winSha}</code>
-            ${copyButton({ target:'win-sha',label:d.copySha,copied:d.copied,busy:d.copyBusy,ok:d.copyShaOk,fail:d.copyShaFail,track:'copy-win-sha' })}
-          </div>
-          <p class="notice" data-copy-status role="status" hidden></p>
-          <div class="verify-cmd"><code>Get-FileHash ~\\Downloads\\${RELEASE.winFilename} -Algorithm SHA256</code></div>` : ''}
-          <p class="dl-win-note">${lang==='zh'
-            ? '绿色便携版：解压到任意目录后运行 Sip.exe 即可，数据保存在本地用户目录。Windows 版暂未购买商业代码签名证书，如 SmartScreen 提示未知发布者，请先核对上方 SHA-256 校验值后点击「更多信息 → 仍要运行」。'
-            : 'Portable build: unzip to any folder and launch Sip.exe. Windows builds are currently unsigned community releases; if Windows SmartScreen prompts, verify the SHA-256 checksum above and choose “More info → Run anyway”.'}</p>
-        </section>
-        ${RELEASE.linuxSha ? `<section class="intel copy-scope" id="linux">
-          <h3>Linux x64 · ${lang==='zh'?'预览版':'Preview'} · ${RELEASE.linuxSize}</h3>
-          <a class="btn btn-ink" href="${RELEASE.linuxUrl}" data-track-click="download-linux-page">${icon('download')}${lang==='zh'?'下载 Linux 版':'Download for Linux'} (.tar.gz)</a>
-          <p class="dl-win-note">${lang==='zh'?'已在 Ubuntu 24.04 x64 验证启动。需要 GTK 4 和 WebKitGTK 6.0。解压后在应用目录运行 ./Sip。请手动更新，部分 Mac 专属功能不可用。':'Launch tested on Ubuntu 24.04 x64 with GTK 4 and WebKitGTK 6.0. Extract and run ./Sip in the app folder. Update manually. Mac-only features are unavailable.'}</p>
-          <div class="sha-row">
-            <code class="sha-code" id="linux-sha">${RELEASE.linuxSha}</code>
-            ${copyButton({target:'linux-sha',label:d.copySha,copied:d.copied,busy:d.copyBusy,ok:d.copyShaOk,fail:d.copyShaFail,track:'copy-linux-sha'})}
-          </div>
-          <p class="notice" data-copy-status role="status" hidden></p>
-          <div class="verify-cmd"><code>sha256sum ${RELEASE.linuxFilename}</code></div>
-          <a class="editorial-link" href="${RELEASE.linuxUrl}.sha256">${lang==='zh'?'下载校验文件':'Download checksum'}</a>
-          <div class="verify-cmd"><code>tar -xzf ${RELEASE.linuxFilename} &amp;&amp; cd Sip &amp;&amp; ./Sip</code></div>
-        </section>` : ''}
+        <p class="rail-k">${esc(d.spec.title)}</p>
+        <dl class="release-list dl-spec">
+          ${specRows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+        </dl>
         <div class="honest">
           <h4>${esc(d.honestNoticeTitle)}</h4>
           <p>${esc(d.honestNoticeText)}</p>

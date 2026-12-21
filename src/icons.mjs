@@ -27,4 +27,11 @@ export const ICONS = {
   database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
   link_2: '<path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  chevron_down: '<path d="m6 9 6 6 6-6"/>',
+};
+
+export const PLATFORM_ICONS = {
+  apple: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.1 12.6c0-2.8 2.3-4.2 2.4-4.3a5.2 5.2 0 0 0-4.1-2.2c-1.8-.2-3.4 1-4.3 1S8.8 6 7.3 6.1C4.1 6.2 2 9 2 12.6c0 2.3.9 5 2.3 7 1 1.5 2 3.1 3.7 3 1.5 0 2-1 3.8-1s2.2 1 3.8 1c1.6 0 2.6-1.5 3.6-3a14 14 0 0 0 1.6-3.3 4.1 4.1 0 0 1-3.7-3.7ZM15.9 1a5.5 5.5 0 0 0-3.5 1.8A5 5 0 0 0 11.1 6a4.6 4.6 0 0 0 3.5-1.7A5 5 0 0 0 15.9 1Z"/></svg>',
+  windows: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.8 4.4v7.1H3V5.5Zm8.9-1.2L21 3v8.5h-9.1V4.3ZM3 12.5h7.8v7.1L3 18.5v-6Zm8.9 0H21V21l-9.1-1.3v-7.2Z"/></svg>',
+  linux: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><polyline points="7 15 10 12 7 9"/><line x1="12" x2="17" y1="15" y2="15"/></svg>',
 };
