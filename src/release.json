@@ -1,7 +1,7 @@
 {
   "version": "0.4.8",
-  "tag": "v0.4.8",
-  "build": 28,
+  "tag": "v0.4.8-ota.29",
+  "build": 29,
   "installerBuild": 28,
   "date": "2026-12-21",
   "dmgSize": "95.4 MB",
