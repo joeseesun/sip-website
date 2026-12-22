@@ -6,7 +6,7 @@ Node.js 20+ 与 esbuild 0.25.12 静态构建。正式站为 https://sip.qiaomu.a
 - scripts/ 生成资源、验证统计并同步到站点。
 - deploy/ 记录 Nginx 站点与证书部署。
 - .github/workflows/ 提供推送 main 自动构建、备份、同步 myvps 与线上验收工作流。
-- build.mjs 用资源摘要生成带版本的链接。
+- build.mjs 按公开元数据为下载页生成 Linux 双格式入口。用资源摘要生成带版本的链接。
 - package.json 定义构建、验证和部署命令。
 - umami-id.txt 标识本站的独立统计项目。
 

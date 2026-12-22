@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: src/content.mjs 与 public 品牌资源。
- * [OUTPUT]: 生成八个双语页面、404 与图标清单。图标按内容更新缓存。
+ * [OUTPUT]: 生成八个双语页面、404 与图标清单。Linux 单卡按已验版本提供两种格式。图标按内容更新缓存。
  * [POS]: 官网静态资源构建，含首页 Three.js 打包。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -490,6 +490,7 @@ function renderDownload(lang) {
     ['Intel Mac', RELEASE.intelFilename + ' · ' + RELEASE.intelSize],
     ['Windows x64', RELEASE.winFilename + (RELEASE.winSize ? ' · ' + RELEASE.winSize : '')],
     ...(RELEASE.linuxSha ? [['Linux x64', RELEASE.linuxFilename + ' · ' + RELEASE.linuxSize]] : []),
+    ...(RELEASE.appImageUrl ? [['Linux AppImage', RELEASE.appImageAsset + ' · ' + RELEASE.appImageSize]] : []),
     [d.spec.labels.platform, `${RELEASE.minMacOS} / ${RELEASE.minWinOS}${RELEASE.linuxSha ? " / Ubuntu 24.04 x64" : ""}`],
     [d.spec.labels.signing, h.signingValue],
   ];
@@ -562,14 +563,28 @@ function renderDownload(lang) {
           recommended: false,
           icon: PLATFORM_ICONS.linux,
           title: 'Linux x64',
-          subtitle: lang === 'zh' ? 'Ubuntu 24.04 预览版 (.tar.gz)' : 'Ubuntu 24.04 preview (.tar.gz)',
-          badges: ['Ubuntu 24.04 x64', lang === 'zh' ? '预览版' : 'Preview', 'GTK 4 + WebKitGTK 6.0', RELEASE.linuxSize],
+          subtitle: lang === 'zh' ? 'Ubuntu 24.04 预览版' : 'Ubuntu 24.04 preview',
+          badges: ['Ubuntu 24.04 x64', lang === 'zh' ? '预览版' : 'Preview', 'GTK 4 + WebKitGTK 6.0', `tar.gz · ${RELEASE.linuxSize}`],
           href: RELEASE.linuxUrl,
           track: 'download-linux-page',
           cta: lang === 'zh' ? '下载 Linux x64 版 (.tar.gz)' : 'Download for Linux x64 (.tar.gz)',
           note: lang === 'zh'
-            ? '已在 Ubuntu 24.04 x64 验证启动。解压后在应用目录运行 ./Sip；请手动更新，部分 Mac 专属功能不可用。'
-            : 'Launch-tested on Ubuntu 24.04 x64. Extract and run ./Sip in the app folder. Update manually; Mac-only features are unavailable.',
+            ? (RELEASE.appImageUrl
+                ? '压缩包解压后运行 ./Sip。AppImage 请先赋予执行权限。下方提供免 FUSE 启动命令。两种格式都需手动更新。'
+                : '压缩包解压后运行 ./Sip。请手动更新，部分 Mac 专属功能不可用。')
+            : (RELEASE.appImageUrl
+                ? 'Extract the archive and run ./Sip, or make the AppImage executable. See the commands below to run without FUSE. Update either format manually.'
+                : 'Extract and run ./Sip in the app folder. Update manually. Mac-only features are unavailable.'),
+          alternate: RELEASE.appImageUrl ? {
+            href: RELEASE.appImageUrl,
+            cta: `${lang === 'zh' ? '下载' : 'Download'} AppImage · ${RELEASE.appImageSize}`,
+            track: 'download-linux-appimage',
+            shaId: 'appimage-sha',
+            sha: RELEASE.appImageSha,
+            shaTrack: 'copy-linux-appimage-sha',
+            cmds: [`sha256sum ${RELEASE.appImageAsset}`, `chmod +x ${RELEASE.appImageAsset}`, `./${RELEASE.appImageAsset} --appimage-extract-and-run`],
+            extraLink: { href: `${RELEASE.appImageUrl}.sha256`, label: lang === 'zh' ? '下载 AppImage 校验文件' : 'Download AppImage checksum' },
+          } : null,
           shaId: 'linux-sha',
           sha: RELEASE.linuxSha,
           shaTrack: 'copy-linux-sha',
@@ -578,6 +593,25 @@ function renderDownload(lang) {
         }]
       : []),
   ];
+
+  const renderPackage = (p, format) => `
+        <div class="dl-card-cta">
+          <a class="btn ${p.recommended ? 'btn-ink' : 'btn-plat'} btn-block" href="${esc(p.href)}" data-track-click="${esc(p.track)}">
+            ${icon('download')}<span>${esc(p.cta)}</span>
+          </a>
+        </div>
+        ${p.sha ? `<details class="dl-checksum copy-scope">
+          <summary><span>${esc(format ? format + (lang === 'zh' ? ' · 校验与运行' : ' · Verify and run') : d.checksumToggle)}</span>${icon('chevron_down')}</summary>
+          <div class="dl-checksum-body">
+            <div class="sha-row">
+              <code class="sha-code" id="${esc(p.shaId)}">${esc(p.sha)}</code>
+              ${copyButton({ target: p.shaId, label: d.copySha, copied: d.copied, busy: d.copyBusy, ok: d.copyShaOk, fail: d.copyShaFail, track: p.shaTrack })}
+            </div>
+            <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
+            ${p.cmds.map((cmd) => `<div class="verify-cmd"><code>${esc(cmd)}</code></div>`).join('')}
+            ${p.extraLink ? `<p class="dl-extra-link"><a class="editorial-link" href="${esc(p.extraLink.href)}">${esc(p.extraLink.label)}</a></p>` : ''}
+          </div>
+        </details>` : ''}`;
 
   const renderPlatformCard = (p) => `
       <article class="dl-card copy-scope${p.recommended ? ' is-recommended' : ''}" id="${esc(p.id)}" data-platform-card="${esc(p.key)}">
@@ -595,23 +629,8 @@ function renderDownload(lang) {
           ${p.badges.map((b) => `<span class="dl-badge">${esc(b)}</span>`).join('')}
         </div>
         <p class="dl-card-note">${esc(p.note)}</p>
-        <div class="dl-card-cta">
-          <a class="btn ${p.recommended ? 'btn-ink' : 'btn-plat'} btn-block" href="${esc(p.href)}" data-track-click="${esc(p.track)}">
-            ${icon('download')}<span>${esc(p.cta)}</span>
-          </a>
-        </div>
-        ${p.sha ? `<details class="dl-checksum">
-          <summary><span>${esc(d.checksumToggle)}</span>${icon('chevron_down')}</summary>
-          <div class="dl-checksum-body">
-            <div class="sha-row">
-              <code class="sha-code" id="${esc(p.shaId)}">${esc(p.sha)}</code>
-              ${copyButton({ target: p.shaId, label: d.copySha, copied: d.copied, busy: d.copyBusy, ok: d.copyShaOk, fail: d.copyShaFail, track: p.shaTrack })}
-            </div>
-            <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
-            ${p.cmds.map((cmd) => `<div class="verify-cmd"><code>${esc(cmd)}</code></div>`).join('')}
-            ${p.extraLink ? `<p class="dl-extra-link"><a class="editorial-link" href="${esc(p.extraLink.href)}">${esc(p.extraLink.label)}</a></p>` : ''}
-          </div>
-        </details>` : ''}
+        ${renderPackage(p, p.alternate ? 'tar.gz' : '')}
+        ${p.alternate ? renderPackage(p.alternate, 'AppImage') : ''}
       </article>`;
 
   const body = `
