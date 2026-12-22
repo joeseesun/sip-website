@@ -1,6 +1,6 @@
 /**
  * [INPUT]: src/content.mjs 的双语文案、事实数字与发布元数据，以及 src/llms.mjs。
- * [OUTPUT]: 生成 AgentReady 全套静态资产（/llms-full.txt、8 路由独立 Markdown、/release.json、/skills/install-sip/SKILL.md、/.well-known/agent-skills/index.json、/.well-known/api-catalog、/.well-known/mcp/server-card.json 与含 Content-Signal 的 /robots.txt）。
+ * [OUTPUT]: 包含已验的 Linux AppImage。生成 AgentReady 全套静态资产（/llms-full.txt、8 路由独立 Markdown、/release.json、/skills/install-sip/SKILL.md、/.well-known/agent-skills/index.json、/.well-known/api-catalog、/.well-known/mcp/server-card.json 与含 Content-Signal 的 /robots.txt）。
  * [POS]: 官网 AgentReady 协议与机器可读发现层生成器，由 build.mjs 调用。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -90,6 +90,11 @@ export function buildPublicReleaseJson() {
           size: RELEASE.linuxSize, sha256: RELEASE.linuxSha, preview: true,
           testedOn: 'Ubuntu 24.04 x64',
         }} : {}),
+        ...(RELEASE.appImageUrl ? { linuxAppImageX64: {
+          url: RELEASE.appImageUrl, filename: RELEASE.appImageAsset,
+          size: RELEASE.appImageSize, sha256: RELEASE.appImageSha, preview: true,
+          testedOn: 'Ubuntu 24.04 x64',
+        }} : {}),
         windowsX64: {
           size: RELEASE.winSize, sha256: RELEASE.winSha,
           url: RELEASE.winUrl,
@@ -138,6 +143,7 @@ export function buildPageMarkdown(lang, page) {
       `- **macOS Intel DMG**: ${RELEASE.intelUrl} (${RELEASE.intelSize}, SHA-256: \`${RELEASE.intelSha}\`)\n` +
       `- **Homebrew**: ${RELEASE.brew}\n` +
       (RELEASE.linuxSha ? `- **Linux x64 preview**: ${RELEASE.linuxUrl} (SHA-256: ${RELEASE.linuxSha})\n` : '') +
+      (RELEASE.appImageUrl ? `- **Linux x64 AppImage preview**: ${RELEASE.appImageUrl} (SHA-256: ${RELEASE.appImageSha})\n` : '') +
       `- **Windows x64 ZIP**: ${RELEASE.winUrl}\n` +
       `- **Release Notes**: ${RELEASE.releaseUrl}\n` +
       `- **Machine-Readable Metadata**: ${ORIGIN}/release.json\n` +
@@ -188,6 +194,7 @@ export function buildPageMarkdown(lang, page) {
       `| macOS Apple Silicon | \`${RELEASE.dmgFilename}\` | ${RELEASE.dmgSize} | \`${RELEASE.dmgSha256}\` | ${RELEASE.dmgVersionedUrl} |\n` +
       `| macOS Intel | \`${RELEASE.intelFilename}\` | ${RELEASE.intelSize} | \`${RELEASE.intelSha}\` | ${RELEASE.intelUrl} |\n` +
       (RELEASE.linuxSha ? `| Ubuntu 24.04 x64 preview | ${RELEASE.linuxFilename} | ${RELEASE.linuxSize} | ${RELEASE.linuxSha} | ${RELEASE.linuxUrl} |\n` : '') +
+      (RELEASE.appImageUrl ? `| Ubuntu 24.04 x64 AppImage preview | ${RELEASE.appImageAsset} | ${RELEASE.appImageSize} | ${RELEASE.appImageSha} | ${RELEASE.appImageUrl} |\n` : '') +
       `| Windows 10/11 x64 | \`${RELEASE.winFilename}\` | Portable ZIP | See release .sha256 | ${RELEASE.winUrl} |\n\n` +
       `## Automated Agent Installation Prompt\n\n` +
       '```text\n' +

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: content.mjs 的版本、链接和功能数据。
  * [OUTPUT]: buildLlmsTxt 生成 /llms.txt。
- * [POS]: 供安装助手读取各平台校验值和安装步骤。
+ * [POS]: 供安装助手读取各平台校验值和安装步骤。Linux 区分压缩包和 AppImage。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {FACTS, LINKS, ORIGIN, RELEASE} from './content.mjs';
@@ -26,6 +26,7 @@ export function buildLlmsTxt() {
 - Intel DMG: ${RELEASE.intelUrl} (SHA-256: ${RELEASE.intelSha})
 - macOS Homebrew: ${RELEASE.brew}
 ${RELEASE.linuxSha ? `- Ubuntu 24.04 x64 preview: ${RELEASE.linuxUrl} (SHA-256: ${RELEASE.linuxSha})` : ''}
+${RELEASE.appImageUrl ? `- Ubuntu 24.04 x64 AppImage preview: ${RELEASE.appImageUrl} (SHA-256: ${RELEASE.appImageSha})` : ''}
 - Windows x64 ZIP: ${RELEASE.winUrl}${RELEASE.winSha ? ` (SHA-256: ${RELEASE.winSha})` : ''}
 - Release notes: ${RELEASE.releaseUrl}
 - Installer build: ${RELEASE.installerBuild}

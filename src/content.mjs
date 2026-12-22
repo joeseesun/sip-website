@@ -1,5 +1,5 @@
 /**
- * [INPUT]: release.json 发布元数据与官网双语文案。
+ * [INPUT]: release.json 发布元数据与官网双语文案。校验 AppImage 版本、文件名、大小和摘要。
  * [OUTPUT]: RELEASE、FACTS、COPY、LINKS 与 ORIGIN。
  * [POS]: 构建器和分享图共用发布信息与事实数字。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -16,6 +16,11 @@ export const RELEASE = {
   brew: 'brew install --cask joeseesun/tap/sip',
   get linuxFilename() { return `Sip-${this.version}-linux-x86_64.tar.gz`; },
   get linuxUrl() { return `${this.releasesUrl}/download/v${this.version}/${this.linuxFilename}`; },
+  get appImageUrl() {
+    if (!this.linuxSha || this.appImageAsset !== `Sip-${this.version}-linux-x86_64.AppImage` ||
+        !/^[a-f0-9]{64}$/.test(this.appImageSha ?? '') || !this.appImageSize) return '';
+    return `${this.releasesUrl}/download/v${this.version}/${this.appImageAsset}`;
+  },
   get winFilename() { return `Sip-${this.version}-windows-x86_64.zip`; },
   get winUrl() { return this.winSha ? `https://github.com/joeseesun/sip/releases/download/v${this.version}/${this.winFilename}` : this.releaseUrl; },
   get dmgVersionedUrl() { return `https://github.com/joeseesun/sip/releases/download/v${this.version}/${this.dmgFilename}`; },
