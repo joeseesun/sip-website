@@ -1,0 +1,57 @@
+<!doctype html>
+<!--
+[INPUT]: Sip 浏览器扩展的配对、阅读与语音数据流。
+[OUTPUT]: 公开隐私说明，不加载脚本和第三方资源。
+[POS]: build.mjs 原样复制到网站根目录，供商店直接链接。
+[PROTOCOL]: Update this header on change, then check AGENTS.md
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sip · 细品浏览器扩展隐私政策</title>
+<link rel="icon" href="/icons/icon-32.png">
+<link rel="canonical" href="https://sip.qiaomu.ai/extension-privacy.html">
+<style>
+:root{color-scheme:light dark;--paper:#fffcf6;--ink:#26201a;--muted:#6c6057;--rule:#ded5c6;--accent:#a43f09}
+@media(prefers-color-scheme:dark){:root{--paper:#211e1a;--ink:#fcf7ed;--muted:#c4b8aa;--rule:#4f4942;--accent:#ffad73}}
+body{max-width:44rem;padding:0 clamp(20px,5vw,56px) 4rem;margin:auto;background:var(--paper);color:var(--ink);font:17px/1.85 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px 0;font-size:.91rem;color:var(--muted)}
+header{border-bottom:1px solid var(--rule)}footer{border-top:1px solid var(--rule);margin-top:3rem}
+header a{display:flex;gap:12px;align-items:center;font-size:1.2rem;font-weight:700;color:var(--ink);text-decoration:none}
+h1{font-size:clamp(1.75rem,5vw,2.5rem);line-height:1.35;letter-spacing:-.04em;margin:2.7rem 0 1.3rem}
+h2{font-size:1.32rem;line-height:1.5;margin:2.2rem 0 .6rem}
+a{color:var(--accent);text-underline-offset:4px}p{margin:.75rem 0}li{margin:.65rem 0}ul{padding-left:1.3rem}
+</style>
+</head>
+<body id="top">
+<header><a href="/"><img src="/brand/mark.png" width="34" height="34" alt="">Sip · 细品</a><span>更新于 2026 年 12 月 24 日</span></header>
+<main>
+<h1>浏览器扩展隐私政策</h1>
+<p>本政策适用于向阳乔木提供的 Sip · 细品浏览器扩展。扩展与同一台电脑上的 Sip 桌面端配合，帮助你阅读网页、学习外语、整理摘录和复习。</p>
+<p><strong>本机语音识别和朗读在你的电脑上运行。</strong>使用在线翻译、AI 服务、浏览器语音识别或在线视频时，相应服务会收到完成功能所需的数据。请先核对设置，再处理私密材料。</p>
+<h2>连接桌面端</h2>
+<p>扩展可以自动查找运行中的 Sip，也可使用你输入的连接码。配对后，扩展把本机地址、访问令牌、翻译与语音偏好、站点规则和界面设置保存在浏览器的扩展本地存储中。令牌用于授权扩展访问 Sip 的本机接口。请勿分享令牌或连接码。</p>
+<h2>在网页上阅读和保存</h2>
+<ul>
+<li><strong>网页与活动。</strong>在获准访问的网站上，扩展读取当前地址、标题、页面内容、选区和操作位置。开启划线回显后，扩展会把当前网址发给本机 Sip 来查找已存摘录。生词高亮会读取本机词表并匹配正文。快捷键与鼠标操作用于触发相应的阅读工具。</li>
+<li><strong>查词和翻译。</strong>选择文字、使用段落翻译、主动译图或在可编辑区域连续按三次空格时，相关词句、上下文、图片或其地址、输入文字会交给 Sip 处理。在开启自动双语或双语字幕的页面，扩展会自动处理相应正文或字幕。</li>
+<li><strong>伴读与检索。</strong>扩展根据当前网页提取原文，按需向 Sip 提交搜索词、问题、上下文和对话记录，返回书库结果、关联资料或回答。侧栏按网页暂存草稿和对话。使用在线模型时，相关材料会发送给所选服务商。</li>
+<li><strong>剪藏与复习。</strong>保存时，文章正文、来源链接、作者、媒体引用、划线位置、译文、批注和生词等会写入本机 Sip。选择导入文档或导出文件时，Sip 会读取相应文档地址或将结果写到你选择的位置。</li>
+</ul>
+<h2>麦克风、音视频和字幕</h2>
+<p>听写需要麦克风权限。开始听写后，扩展把录音交给本机 Sip 识别，文字先回填草稿，由你决定是否发送。你可以随时取消。只有主动选择并确认浏览器语音服务后，浏览器才会通过该模式处理录音，可能将音频发送至其识别服务。</p>
+<p>朗读时，扩展把所选文字、正文或已有译文交给本机语音模型。打开本地音视频后，浏览器解码音频并分段交给本机 Sip。听写和本地文件转写使用临时音频数据，不自动存入媒体库。你可以自行保存或复制结果。</p>
+<p>观看视频时，扩展可读取播放器的字幕、播放位置和媒体地址，并使用浏览器在原站的登录状态请求字幕。选择链接转写时，Sip 会向原站获取媒体，并把节目和结果保存到桌面媒体库。扩展发起的本机转写不自动上传共享字幕。首次下载模型会连接模型分发服务。</p>
+<h2>哪些数据会离开设备</h2>
+<p>使用外部翻译、图片理解或 AI 功能时，Sip 根据配置将相关文本、图片、提问或上下文交给服务商。访问原站、下载模型及使用在线服务时，服务方也会收到 IP 地址等网络请求信息。具体留存时间、费用和处理方式由相应服务条款决定。桌面端的同步、文件写回和社区共享有独立设置，请在使用前核对。</p>
+<p>我们仅为提供或改进上述用户可见功能使用或传输扩展数据，不出售用户数据，不将其用于个性化广告、信用评估或贷款决策。</p>
+<h2>暂停、保留与删除</h2>
+<p>可在扩展中暂停当前网站、关闭自动翻译或听写，并在浏览器设置里撤销网站访问和麦克风权限。移除扩展会清除其本地设置和配对信息。关闭侧栏或结束会话可能丢失未保存的草稿。</p>
+<p>已经保存的文章、词条、批注与媒体会留在 Sip，直至你在桌面端删除。卸载扩展不会删除这些资料。已导出文件、同步副本和第三方服务中的数据需要分别删除，或按对应服务的流程申请删除。</p>
+<h2>联系与更新</h2>
+<p>如需咨询隐私或请求删除数据，请通过 <a href="https://x.com/vista8">@vista8</a> 私信联系维护者。请勿公开发送连接码、录音、私人网页或完整日志。政策变更会在本页更新，并注明更新日期。</p>
+</main>
+<footer><a href="/">返回 Sip 官网</a><a href="#top">回到顶部</a></footer>
+</body></html>

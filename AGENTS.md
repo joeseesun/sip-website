@@ -3,6 +3,7 @@ Node.js 20+ 与 esbuild 0.25.12 静态构建。正式站为 https://sip.qiaomu.a
 - src/ 提供中英文文案、样式与页面交互。首页单独加载 Three.js 0.180.0。
 - assets/ 保存客户端标志和示例窗口截图。
 - public/ 存放发布用图标、截图与分享图。
+- public/extension-privacy.html 单独披露扩展的网页、配对与语音数据流。无统计脚本。
 - scripts/ 生成资源、验证统计并同步到站点。
 - deploy/ 记录 Nginx 站点与证书部署。
 - .github/workflows/ 提供推送 main 自动构建、备份、同步 myvps 与线上验收工作流。
