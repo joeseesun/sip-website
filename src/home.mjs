@@ -1,32 +1,19 @@
 /**
  * [INPUT]: 客户端发布信息、书桌插画、平台下载和双语功能目录。
- * [OUTPUT]: renderHomeBody 生成首页、互动书桌、四步阅读、截图切换、原图入口与功能索引。
- * [POS]: 构建期生成首屏、价值主张展示、截图切换和功能索引。
+ * [OUTPUT]: renderHomeBody 生成首页、互动书桌、六章导览、功能全景和安装入口。
+ * [POS]: 构建期生成首屏、价值主张展示、导览和下载区。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
-import {companion,readingRoom} from './cat.mjs';
-import {RELEASE,LINKS} from './content.mjs';
+import {journey} from './journey.mjs';
+import {readingRoom} from './cat.mjs';
+import {RELEASE,LINKS,COPY} from './content.mjs';
 import {downloads} from './downloads.mjs';
 
 export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
   const zh=lang==='zh', t=(cn,en)=>zh?cn:en;
   const link=routePath(lang,'features'), download=routePath(lang,'download');
 
-  const screens=[
-    ['daily-briefing','sun',t('今日简报','Daily briefing'),t('先读三篇精选，再扫一眼十条速览。通勤时也可以听早报。','Start with three picks and ten quick reads, or listen to the briefing on your commute.')],
-    ['media-studio','audio_lines',t('播客精听','Podcasts'),t('点一句双语字幕，回到播客里那一秒。还可以跟读，听听自己的发音。','Click a line of the bilingual transcript to replay it, then practise speaking along.')],
-    ['hero-workspace','message_circle',t('AI 伴读','AI companion'),t('选中没读懂的一段，在旁边追问。顺着回答里的引用回到原文。','Ask about a passage right beside the text. Follow a citation back to the source.')],
-    ['ai-cards','layers',t('知识卡片','Cards'),t('把读到的好点子排成卡片，存到本地或分享给朋友。','Turn ideas into a set of cards to keep or share with a friend.')],
-    ['ebook-reader','book_open',t('双语书架','Ebooks'),t('打开 EPUB 或 PDF，原文和译文一起读。遇到生词，留在这一页就能查。','Read an EPUB or PDF in two languages and look up words without leaving the page.')],
-    ['learning-stats','bar_chart',t('阅读足迹','Reading stats'),t('回顾这周读过的书、听过的节目和记下的新词。','Look back at the books, episodes and new words that filled your week.')]
-  ];
-  const loopSteps=[
-    ['read','rss',t('收下想读的','Save a story'),t('订阅 RSS，剪藏网页，或把一本 EPUB 放进书架。','Follow an RSS feed, clip a page or add an EPUB to your shelf.')],
-    ['listen','media',t('听懂这一句','Replay a line'),t('让 Sip 转写播客，点一句字幕，再听一遍原声。','Transcribe a podcast, then click any sentence to hear it again.')],
-    ['save','ai',t('问问这一段','Ask a question'),t('划下难懂的句子，请 AI 结合上下文讲一讲。','Highlight a tricky sentence and ask AI to explain it in context.')],
-    ['love','cards',t('留住好点子','Keep an idea'),t('把想记住的话做成卡片、海报或一段讲解视频。','Make a card, a poster or a short video from a thought worth keeping.')]
-  ];
-
+  const agent=COPY[lang].home;
   const craftFacts=[
     ['Rust + Native Shell',t('原生桌面体验','Native desktop app'),t('用键盘切换文章，接着上次的位置读下去。','Move between articles with the keyboard and resume where you left off.')],
     ['SQLite WAL + FTS5',t('本地优先，断网可用','Local-First & Offline'),t('笔记、划线、词库与偏好保存在本机','Notes, highlights, vocab and tastes stay on your device')],
@@ -45,7 +32,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
           <div class="quick-links">
             <a href="${download}">${t('安装指南与校验','Setup & SHA-256')}</a>
             <a href="${download}#history">${t('历史版本','Older versions')}</a>
-            <a href="#evidence">${t('看看怎么用 ↓','Explore Sip ↓')}</a>
+            <a href="#evidence">${t('跟小猫往下逛 ↓','Follow the cat ↓')}</a>
           </div>
         </div>
         <div class="cat-stage">
@@ -54,39 +41,9 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
           <span class="pet-text" role="status" data-start="${t('摸摸我','Pet me')}" data-on="${t('一起听播客吧','Podcast time!')}" data-off="${t('再读一页吧','One more page!')}">${t('摸摸我','Pet me')}</span>
         </div>
       </div>
-      <div class="wrap showcase" id="evidence">
-        <div class="switches" role="group" aria-label="${t('切换产品截图','Choose a screenshot')}">
-          ${screens.map(([id,symbol,label],i)=>`<button type="button" aria-pressed="${!i}" aria-controls="${id}" data-shot="${id}">${icon(symbol)}${label}</button>`).join('')}
-        </div>
-        <div aria-live="polite">${screens.map(([id,,label,desc],i)=>`
-          <figure id="${id}" class="screen" ${i?'hidden':''}>
-            <div><a class="shot-link" href="${assetUrl('/img/'+id+'.webp')}" target="_blank" rel="noopener" aria-label="${t('新标签页查看大图','Open full screenshot in a new tab')} · ${label}">
-              <img src="${assetUrl('/img/'+id+'.webp')}" width="2400" height="1543" alt="${label}" ${i?'loading="lazy"':''}>
-            </a></div>
-            <figcaption>${desc}</figcaption>
-          </figure>`).join('')}</div>
-      </div>
     </section>
 
-    <section class="wrap loop-band" id="workflow">
-      <div class="band-head">
-        <h2>${t('今天，想从哪里开始？','Where shall we start?')}</h2>
-      </div>
-      <div class="loop-grid">
-        ${loopSteps.map(([mode,id,title,desc])=>`
-          <a href="${link}#${id}" class="loop-card">
-            ${companion(mode)}
-            <h3>${title} ${icon('arrow_up_right')}</h3>
-            <p>${desc}</p>
-          </a>`).join('')}
-      </div>
-      <div class="more-links" id="modules">
-        <a href="${link}#ebooks">${t('电子书与 PDF','Ebooks & PDFs')}</a>
-        <a href="${link}#brain">${t('本地知识库与 MCP','Library & MCP')}</a>
-        <a href="${link}#foryou">${t('每日简报与推荐','Daily picks')}</a>
-        <a href="${link}">${t('查看全部功能 →','All features →')}</a>
-      </div>
-    </section>
+    ${journey(lang,{assetUrl,icon,link,esc})}
 
     <section class="wrap craft-band" aria-label="${t('原生工艺与本地优先保障','Native craft and local-first architecture')}">
       <div class="craft-grid">
@@ -120,5 +77,14 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
           <button type="button" class="hero-copy-btn" data-copy-target="hero-brew-cmd" data-copy-idle="${t('复制','Copy')}" data-copied-label="${t('已复制','Copied')}" data-copy-busy="…" data-copy-ok="${t('已复制 Homebrew 命令。','Homebrew command copied.')}" data-copy-fail="${t('请手动复制命令。','Please copy the command manually.')}" data-track="copy-homebrew-hero">${icon('copy')}<span data-copy-label>${t('复制','Copy')}</span></button>
         </div>
       </div>
+      <details class="agent-shortcut copy-scope">
+        <summary>${t('让 AI 助手安装 Mac 版','Install on Mac with an AI assistant')}</summary>
+        <p>${esc(agent.agentLead)}</p>
+        <button class="btn btn-outline" type="button" data-copy="mac-agent" data-copy-target="mac-agent" data-copied-label="${esc(agent.agentCopied)}" data-track="copy-agent-prompt">
+          ${icon('copy')}<span data-copy-label>${esc(agent.agentCopy)}</span>
+        </button>
+        <a href="${LINKS.llms}">${esc(agent.agentLlmsLabel)}</a>
+        <pre id="mac-agent" tabindex="0">${esc(agent.agentPrompt)}</pre>
+      </details>
     </section>`;
 }

@@ -1,6 +1,6 @@
 /**
- * [INPUT]: 子页面、companion 插画和安装事件。
- * [OUTPUT]: 功能导览、下载推荐、搜索书架和安装入口。
+ * [INPUT]: 语言菜单、子页面、companion 插画和安装事件。
+ * [OUTPUT]: 语言菜单、功能导览、下载推荐、搜索书架和安装入口。
  * [POS]: 使用 book.css 的配色与 styles.css 的导航、焦点规则。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -190,4 +190,37 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
 }
 @media(prefers-reduced-motion:reduce){
  .os-row a,.pupil,.companion{transition:none}
+}
+
+/* ---- 同一语言菜单供键盘、鼠标和触屏操作。 ---- */
+.language-picker{position:relative;flex:none;font-size:14px}
+.language-picker summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font-weight:600;min-width:42px;min-height:42px;border-radius:22px;padding:0 8px}
+.language-picker summary::-webkit-details-marker{display:none}
+.language-picker summary svg:last-child{width:13px;height:13px}
+.language-picker[open] summary,.language-picker summary:hover{background:#ffeedb;color:#a64211}
+.language-picker [role=group]{position:absolute;top:calc(100% + 8px);right:0;padding:7px;min-width:244px;background:#fffdf9;border:1px solid var(--rule);border-radius:20px;box-shadow:0 12px 38px #51290121}
+.language-picker button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;background:transparent;padding:10px 12px;min-height:44px;border-radius:13px;white-space:nowrap}
+.language-picker button svg{width:17px;height:17px;visibility:hidden}
+.language-picker [aria-pressed=true]{background:#ffebd2;color:#963309;font-weight:650}
+.language-picker [aria-pressed=true] svg{visibility:visible}
+.language-picker button:hover{background:#fff1de}
+.language-picker small{display:block;border-top:1px solid var(--rule);color:var(--ink-muted);margin:5px 7px 0;padding:9px 2px 4px;font-size:12px}
+@media(max-width:1170px){
+ .nav-right>.hide-sm{display:none}
+ .nav-links{left:44%;gap:18px}
+}
+@media(max-width:760px){
+ .language-picker [role=group]{right:auto;left:50%;transform:translateX(-50%)}
+ .language-picker summary{padding:0 5px}
+}
+@media(max-width:520px){
+ .language-picker summary span,.language-picker summary svg:last-child,.nav-version{display:none}
+ .language-picker{position:static}
+ .language-picker [role=group]{top:100%;right:0;left:auto;transform:none}
+ .nav-right{gap:3px}
+ .nav-bar{gap:5px}
+}
+@media(max-width:365px){
+ .nav-right>.btn-ink svg{display:none}
+ .nav-right>.btn-ink{padding-inline:10px}
 }

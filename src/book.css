@@ -1,6 +1,6 @@
 /**
  * [INPUT]: build.mjs 与 home.mjs 的页面结构。
- * [OUTPUT]: 猫咪书桌与暖色首屏、截图选择与放大入口、功能入口及站点共用控件。
+ * [OUTPUT]: 猫咪书桌与暖色首屏、实拍放大入口及站点共用控件。
  * [POS]: 在基础排版上统一桌面与移动端。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -23,7 +23,7 @@
 .btn,.menu-toggle{border-radius:99px;font-weight:600}
 .btn-sm{font-size:14px;height:40px;padding:0 18px}
 .btn-ink{color:white}
-.sky{overflow:clip;background:linear-gradient(#fffcf7 2%,#fff7e8 375px,#ffe2b8 840px,#fffcf7 94%)}
+.sky{overflow:clip;background:linear-gradient(#fffcf7,#fff0da 80%,#ffebd1)}
 .opening{display:grid;grid-template-columns:47% 53%;align-items:center;padding:54px 0 72px;min-height:602px}
 .intro{position:relative;z-index:2}
 .edition{display:inline-flex;gap:9px;align-items:center;color:#a63a08;background:#fff7eaca;border:1px solid #ffcfab;border-radius:24px;font-size:13px;line-height:1.4;font-weight:600;padding:7px 13px}
@@ -43,28 +43,8 @@
 .hero-copy-btn:hover{border-color:var(--accent);color:var(--accent)}
 .hero-copy-btn.is-copied,.copy-btn.is-copied{color:var(--ok);border-color:#9dc4ae;background:var(--ok-bg)}
 .hero-copy-btn[disabled]{opacity:.6;pointer-events:none}
-.showcase{max-width:1110px;padding-bottom:32px}
-.switches{margin:0 auto 24px;width:fit-content;max-width:100%;border:1px solid #fff9ef;border-radius:32px;background:#fffaf2ba;padding:5px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;box-shadow:0 6px 18px #af48040d}
-.switches button{border:0;background:none;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 16px;line-height:1.45;font-weight:550;font-size:14px;border-radius:40px;color:#664c35;white-space:nowrap}
-.switches button[aria-pressed=true]{background:white;color:#c84100;box-shadow:0 3px 8px #8e450c21}
-.switches button:hover{color:var(--accent)}
-.switches svg{width:17px;height:17px}
-.screen>div{border:8px solid #ffffff8a;overflow:hidden;background:linear-gradient(130deg,#fff5ec,#ffe3c4);border-radius:23px;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px -28px #79380955,0 4px 16px #87481412}
 .shot-link{cursor:zoom-in;display:block;border-radius:inherit}
 .shot-link:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-.screen .shot-link{width:100%;min-width:0}
-.screen img{display:block;height:auto;width:100%;min-width:0;border-radius:14px}
-.screen figcaption{text-align:center;color:var(--ink-muted);font-size:15px;margin-top:26px;max-width:780px;margin-inline:auto;line-height:1.7}
-.band-head{text-align:center;max-width:720px;margin:0 auto 48px}
-.band-kicker{margin:0 0 12px;font:600 12px/1.4 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.band-head h2{font-size:clamp(28px,3.6vw,50px);letter-spacing:-.04em;line-height:1.2;margin:0}
-.band-head p:not(.band-kicker){margin:16px auto 0;font-size:17px;line-height:1.75;color:var(--ink-soft);text-wrap:pretty}
-.loop-band{padding:84px 0 36px}
-.loop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.loop-card{background:#fff;border:1px solid #ede2d3;border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;transition:border-color .2s,background-color .2s}
-.loop-card:hover{border-color:#dfa67b;background:#fffbf6}
-.loop-card h3{font-size:19px;line-height:1.35;margin:0 0 10px;letter-spacing:-.02em}
-.loop-card p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
 .craft-band{padding:12px 0 76px}
 .craft-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;background:#faf4ec;border:1px solid #ebe0d1;border-radius:26px;padding:28px}
 .craft-item{padding:6px 8px}
@@ -82,9 +62,10 @@
 .fan img:hover{box-shadow:0 24px 42px -10px #59311f59}
 .finale h2{margin-bottom:14px}
 .source{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-weight:600;color:var(--ink-soft);transition:color .16s}
+.source svg{width:18px;height:18px}.source{white-space:nowrap}
 .source:hover{color:var(--ink)}
 .finale a{vertical-align:middle}
-.subhero,.tour,.finale,.loop-band,.pillars-band,.craft-band{overflow-wrap:anywhere}
+.subhero,.tour,.finale,.pillars-band,.craft-band{overflow-wrap:anywhere}
 body:not(.home) main{background:linear-gradient(#fffcf7,#fff0db 240px,#fffcf7 620px)}
 .subhero .lead{font-size:17px}
 .dl-panel,.prompt-wrap,.faq-item,.feature-plate .mat{border-radius:20px}
@@ -153,7 +134,7 @@ body:not(.home) main{background:linear-gradient(#fffcf7,#fff0db 240px,#fffcf7 62
 @media(max-width:1100px){
  .nav-links{left:46%;gap:20px}
  .opening{min-height:500px;padding:50px 0;grid-template-columns:49% 51%}
- .loop-grid,.craft-grid{grid-template-columns:repeat(2,1fr)}
+ .craft-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:900px){
  .wrap{width:91%}.nav-bar{height:66px}.intro p br{display:none}
@@ -185,13 +166,6 @@ body:not(.home) main{background:linear-gradient(#fffcf7,#fff0db 240px,#fffcf7 62
  .dl-card-head{flex-wrap:wrap}
  .dl-section .dl-spec>div{grid-template-columns:92px minmax(0,1fr)}
 
- .switches{width:100%;margin-bottom:16px;padding:6px;border-radius:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
- .switches button{padding:8px 4px;font-size:11.5px;gap:4px;flex-direction:column;border-radius:14px}
- .screen>div{border-width:4px;border-radius:13px}
- .screen img{border-radius:9px}
- .screen figcaption{font-size:13px;margin-top:20px}
- .band-head{margin-bottom:28px}.band-head p:not(.band-kicker){font-size:15px}
- .loop-band{padding:44px 0 20px}.loop-grid{grid-template-columns:1fr;gap:12px}.loop-card{padding:22px 20px}
  .craft-band{padding:8px 0 44px}.craft-grid{grid-template-columns:1fr;padding:20px;gap:14px}
  .finale{padding:32px 16px 40px;margin-bottom:48px}.finale .btn{font-size:14px;height:46px;padding:0 16px}
  .finale-sub{font-size:14.5px;margin-bottom:22px}
@@ -200,7 +174,7 @@ body:not(.home) main{background:linear-gradient(#fffcf7,#fff0db 240px,#fffcf7 62
  .menu-toggle{width:38px;height:38px}
 }
 @media(max-width:380px){.source{margin-left:4px}.platform-pill{font-size:12px;padding:5px 10px}}
-@media(prefers-reduced-motion:reduce){.fan img,.topics a,.loop-card,.pillar,.dl-card,.dl-hero-brew,.dl-checksum summary svg,.platform-pill,.hero-copy-btn{transition:none}.fan img:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.fan img,.topics a,.pillar,.dl-card,.dl-hero-brew,.dl-checksum summary svg,.platform-pill,.hero-copy-btn{transition:none}.fan img:hover{transform:none}}
 
 /* -- 小猫书桌和分场景插画 -- */
 .cat-stage{width:108%;margin-left:-4%;position:relative;isolation:isolate;container-type:inline-size}
@@ -210,26 +184,15 @@ body:not(.home) main{background:linear-gradient(#fffcf7,#fff0db 240px,#fffcf7 62
 .pet-button:focus-visible{outline:3px dashed #692d11;outline-offset:12px}
 .pet-text{position:absolute;left:16%;top:10%;color:#70391a;background:white;border:1px solid #f7ca8a;padding:.5em 1em;font-size:clamp(12px,2.18cqw,16px);border-radius:30px 30px 3px 30px;box-shadow:0 4px 16px #a6541014;transform:translateX(-50%) rotate(-9deg);font-weight:600;pointer-events:none}
 .pupil{transform:translate(var(--dx,-3px),var(--dy,2px))}
-.happy .look,.loop-card:is(:hover,:focus-visible) .look,.buddy-love .look{display:none}
-.happy .grin,.loop-card:is(:hover,:focus-visible) .grin,.buddy-love .grin{display:inline!important}
+.happy .look,.buddy-love .look{display:none}
+.happy .grin,.buddy-love .grin{display:inline!important}
 .happy .love,.listening .phones{opacity:1}
 .listening .love{transform:translateY(-5px)}
 .companion{width:90px;height:auto;display:block;flex:none;margin:0 0 20px}
-.loop-card{border:0;border-radius:26px;background:#ffedcf}
-.loop-card:nth-child(2){background:#dfeee4}
-.loop-card:nth-child(3){background:#f9e5dd}
-.loop-card:nth-child(4){background:#eae7f7}
-.loop-card h3{display:flex;align-items:center;justify-content:space-between;gap:4px}
-.loop-card h3 svg{width:18px;height:18px}
-.loop-card:hover{box-shadow:0 15px 25px -22px #573c26a3;color:var(--ink)}
-.more-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;font-size:14px;margin-top:30px}
-.more-links a:hover{text-decoration:underline}
-.more-links a:last-child{color:var(--accent);font-weight:600}
 .subhero .companion{width:clamp(80px,10vw,130px);float:right;margin:0 4% 10px 24px}
 .dl-subhero .companion{width:84px;margin:0 0 0 12px}
 .subhero:after{content:"";display:block;clear:both}
 .site-header .brand-link img{transform-origin:50% 80%}
-#evidence{scroll-margin-top:100px}
 @media(prefers-reduced-motion:no-preference){
   .pet .ears,.companion,.pupil,.brand-link img,.phones{transition:transform .32s cubic-bezier(.2,.8,.25,1.4),opacity .28s}
   .pupil{transition-duration:.115s}
@@ -241,9 +204,7 @@ body:not(.home) main{background:linear-gradient(#fffcf7,#fff0db 240px,#fffcf7 62
   .flight{animation:glide 6s ease-in-out infinite}
   .clouds{animation:drift 14s ease-in-out infinite}
   .asleep *{animation-play-state:paused!important}
-  .loop-card:is(:hover,:focus-visible) .companion,.brand-link:hover img{transform:rotate(-7deg) translateY(-4px)}
-  .screen:not([hidden]){animation:page-in .32s ease-out}
-  @keyframes page-in{from{opacity:.45;transform:translateY(6px)}}
+  .brand-link:hover img{transform:rotate(-7deg) translateY(-4px)}
   @keyframes glide{50%{transform:translate(7px,-10px)}}
   @keyframes drift{50%{transform:translateX(24px)}}
   @keyframes love{from{opacity:0;transform:translateY(10px) scale(.5)}}
@@ -256,15 +217,7 @@ body:not(.home) main{background:linear-gradient(#fffcf7,#fff0db 240px,#fffcf7 62
   .opening .intro h1{font-size:clamp(41px,12.6vw,62px)}
   .opening .intro p{max-width:29em}
   .hero-brew-row .hero-brew-bar{width:auto}
-  .loop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .loop-card{padding:18px 14px}
-  .loop-card h3{font-size:16px}
-  .loop-card p{font-size:13px}
-  .loop-card .companion{width:72px}
   .subhero .companion{margin:0 0 0 10px;width:68px}
   .subhero h1{clear:both}
   .dl-subhero .companion{width:58px}
-}
-@media(max-width:390px){
-  .loop-card h3 svg{display:none}
 }

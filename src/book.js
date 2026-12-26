@@ -1,9 +1,11 @@
 /**
- * [INPUT]: readingRoom 的眼睛、猫爪与抚摸按钮。
+ * [INPUT]: journey.js 的章节交互。readingRoom 的眼睛、猫爪与抚摸按钮。
  * [OUTPUT]: 视线跟随。轻触在听播客和看书之间切换。
  * [POS]: 仅首页加载。减少动效时保留手动切换。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
+import './journey.js';
+
 const stage = document.querySelector('.cat-stage');
 if (stage) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');

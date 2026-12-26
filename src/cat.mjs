@@ -1,6 +1,6 @@
 /**
  * [INPUT]: Sip 扩展的歪头猫轮廓和书桌色板。
- * [OUTPUT]: readingRoom 绘制窗景，companion 绘制不同任务的猫。
+ * [OUTPUT]: readingRoom 绘制窗景，companion 绘制章节猫及道具。
  * [POS]: 无脚本也可见。页面与分享图共用同一组矢量图。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -28,7 +28,30 @@ const phones = `<g fill="none" stroke-linecap="round">
   <path d="M3 70v15m105-15v15" stroke="#ff9634" stroke-width="12"/>
   <path d="M1 71v5m105-5v5" stroke="#ffd494" stroke-width="3"/></g>`;
 
+const print = '<g fill="currentColor"><ellipse rx="5" ry="4"/><circle cx="-6" cy="-4" r="1.9"/><circle cx="-2" cy="-7" r="2.1"/><circle cx="3" cy="-7" r="2.1"/><circle cx="6.7" cy="-3" r="1.9"/></g>';
 const props = {
+  stretch:`<g class="stretches"><path d="M17 99Q-1 92-5 60M90 99Q109 94 118 63" fill="none" stroke="#211f29" stroke-width="17" stroke-linecap="round"/>
+    <g transform="translate(-15 55) scale(.86)">${paw}<g style="color:#f59280" transform="translate(13 2)">${print}</g></g>
+    <g transform="translate(106 58) scale(.86)">${paw}<g style="color:#f59280" transform="translate(13 2)">${print}</g></g></g>
+    <path d="M24 23l-5-9m15 10 3-12M9 30l-9-5" stroke="#eb8133" fill="none" stroke-linecap="round" stroke-width="4"/>`,
+  shelf:`<g stroke-linejoin="round" stroke-width="3.5">
+    <rect x="-5" y="92" width="77" height="14" rx="5" fill="#fff6dd" stroke="#c1502b"/>
+    <path d="M19 95v15l5-4 5 4V95" fill="#ee6632"/>
+    <rect x="-9" y="106" width="88" height="13" rx="5" fill="#fff6dd" stroke="#548576"/>
+    <path d="M4 112h49" stroke="#dec298" stroke-width="2"/></g>`,
+  ponder:`<path d="M4 36q-4-10-13-7t-2 16q8 5 17-2" fill="#fffaf1" stroke="#8b6bad" stroke-width="3"/>
+    <circle cx="8" cy="50" r="3" fill="#8b6bad"/>
+    <path d="M-5 10q-1-11 11-11t6 14q-6 3-6 9m0 8v1" stroke="#78499e" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+  artist:`<g transform="translate(53 107) rotate(-8)">
+    <rect x="-33" y="-19" width="66" height="40" rx="4" fill="#fffdf3" stroke="#bb5935" stroke-width="2.5"/>
+    <circle cx="14" cy="-7" r="6" fill="#ff8a35"/>
+    <path d="M-28 15V7L-12-8 4 5 12-1 28 11V15Z" fill="#589586"/>
+    <path d="M-28 15 0 0 19 15Z" fill="#265f58"/></g>`,
+  trail:`<g class="tracks" style="color:#bd5429">
+    <g transform="translate(109 39) rotate(30) scale(1.2)">${print}</g>
+    <g transform="translate(107 17) rotate(40) scale(1.3)">${print}</g>
+    <g transform="translate(131 6) rotate(57) scale(1.4)">${print}</g></g>`,
+
   read:'<path d="M6 101Q28 94 55 104Q77 94 106 101V120H6Z" fill="#fff1ce" stroke="#c9632e" stroke-width="3"/><path d="M55 104v16" stroke="#e2ab68" stroke-width="2"/>',
   listen: phones,
   save:'<g transform="rotate(8 54 28)"><path d="M20 36V14H89V36H62L55 43V36Z" fill="#659386"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M30 25h25m7 0h16"/></g>',

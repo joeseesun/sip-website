@@ -7,7 +7,7 @@ Official bilingual static website for **Sip (细品)**, a desktop reader for mac
 - Machine-readable guide: https://sip.qiaomu.ai/llms.txt
 
 ## Design & Architecture
-- **Style**: An interactive reading cat, real Sip screenshots and platform-specific download buttons. See [DESIGN.md](DESIGN.md).
+- **Style**: Six scrolling chapters, seven native screenshots, a feature directory and direct platform downloads. The language menu remembers a manual choice in the current browser. See [DESIGN.md](DESIGN.md).
 - **Stack**: Node.js 20+ and esbuild static generator (`build.mjs`) emitting 8 bilingual HTML routes (`zh` + `en`), `/404.html`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, and `/manifest.webmanifest`.
 
 ## Local Development

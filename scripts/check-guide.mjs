@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 本地 dist 静态站、playwright-core 和独立 Chrome 配置。
- * [OUTPUT]: 核对安装清单、八个页面、七张原图、平台直链、站内导航和离线加载。
+ * [OUTPUT]: 核对安装清单、八个页面、语言偏好、六章导览及动效、七张原图、平台直链、站内导航和离线加载。
  * [POS]: 使用回环端口。不触发安装、下载、部署和外部统计。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -32,7 +32,7 @@ const urls=[RELEASE.dmgVersionedUrl,RELEASE.intelUrl,RELEASE.winSha&&RELEASE.win
 const paths=['/','/en/'].flatMap(lang=>['','download/','features/','faq/'].map(r=>lang+r));
 let browser;
 try{
-  browser=await chromium.launchPersistentContext(tmp,{channel:'chrome',headless:true});
+  browser=await chromium.launchPersistentContext(tmp,{channel:'chrome',headless:true,locale:'zh-CN'});
   const page=browser.pages()[0],errors=[];
   page.setDefaultTimeout(9000);
   page.on('pageerror',e=>errors.push(e.message));
@@ -59,16 +59,36 @@ try{
       assert.ok(await page.locator('.cat-stage.listening .grin').isVisible());
       await page.locator('.pet-button').press('Enter');
       assert.equal(await page.locator('.cat-stage.listening').count(),0);
-      const tabs=await page.locator('[data-shot]').all();
-      assert.equal(tabs.length,6);
-      for (const tab of tabs) {
-        await tab.click();
-        const id=await tab.getAttribute('data-shot');
-        assert.ok(await page.locator('#'+id+' .shot-link').isVisible());
+      await page.emulateMedia({reducedMotion:'reduce'});
+      assert.equal(await page.locator('.stop:visible').count(),6);
+      assert.equal(await page.locator('.pan-group:visible').count(),7);
+      await page.locator('.demo-replay:visible').waitFor({state:'hidden'});
+      const links=await page.locator('.wayfinder a').all();
+      assert.equal(links.length,7);
+      for (const link of links) {
+        const id=await link.getAttribute('href');
+        await link.click();
+        await page.waitForFunction(id=>document.querySelector('.wayfinder [aria-current]')?.hash===id,id);
+        const section=page.locator(id);
+        const nav=await page.locator('.wayfinder').boundingBox();
+        const title=await section.locator('h2').boundingBox();
+        assert.ok(title.y>nav.y+nav.height && title.y<824,id);
+        if(id==='#modules')continue;
+        const cat=section.locator('.kitten button');
+        await cat.press('Enter');
+        assert.ok(await section.locator('[role=status]').textContent());
+      }
+      assert.equal(await page.locator('.stamped').count(),1);
+      assert.equal(await page.locator('.stop:visible').count(),6);
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      for(const kind of ['line','paper']){
+        const demo=page.locator('.'+kind+'-demo');
+        await demo.locator('.demo-replay').click();
+        assert.ok(await demo.evaluate(el=>el.getAnimations({subtree:true}).length>=3));
       }
     }
     const shots=await page.locator('a.shot-link').all();
-    const count=path.endsWith('/features/')?7:path==='/'||path==='/en/'?6:0;
+    const count=(path.endsWith('/features/')||path==='/'||path==='/en/')?7:0;
     assert.equal(shots.length,count);
     const sources=new Set();
     for(const link of shots){
@@ -103,7 +123,30 @@ try{
       assert.ok((await page.locator('#apple-silicon .dl-checksum').innerText()).includes(RELEASE.dmgSha256));
     }
   }
+  // ---- 全新浏览器语言、明确偏好和手动恢复。使用同源新标签页验证持久性。 ----
+  const locale=await browser.newPage();
+  await locale.addInitScript(()=>Object.defineProperty(navigator,'languages',{value:['ja-JP','en-US']}));
+  await locale.setViewportSize({width:390,height:844});
+  locale.setDefaultTimeout(9000);
+  const deepLink='features/?from=guide#ebooks';
+  const openPicker=async (page,mode)=>{
+    await page.locator('.language-picker summary').click();
+    await page.locator('[data-locale='+mode+']').click();
+  };
+  await locale.goto(origin+'/'+deepLink,{waitUntil:'commit'});
+  await locale.waitForURL(origin+'/en/'+deepLink);
+  await openPicker(locale,'zh');
+  await locale.waitForURL(origin+'/'+deepLink);
+  await page.goto(origin+'/en/download/?from=guide#history',{waitUntil:'commit'});
+  await page.waitForURL(origin+'/download/?from=guide#history');
+  await locale.reload();
+  assert.equal(await locale.locator('[data-locale=zh]').getAttribute('aria-pressed'),'true');
   await browser.setOffline(true);
+  await openPicker(locale,'auto');
+  await locale.waitForURL(origin+'/en/'+deepLink);
+  await locale.locator('.offline-note').waitFor();
+  assert.equal(await locale.locator('[data-locale=auto]').getAttribute('aria-pressed'),'true');
+  await locale.close();
   for(const path of paths){
     await page.goto(origin+path+'?test=offline');
     await page.locator('.offline-note').waitFor();
@@ -111,7 +154,7 @@ try{
     await page.waitForFunction(()=>document.styleSheets.length && Array.from(document.images).every(img=>img.naturalWidth>0));
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS · 8 routes · 4 widths · Chrome installability · offline assets · cat · screenshots · downloads · FAQ');
+  console.log('PASS · 8 routes · 4 widths · Chrome installability · language detection & persistence · offline assets · six chapters · seven screenshots · cat rewards · motion preferences · downloads · FAQ');
 } finally {
   await browser?.close();
   server.close();

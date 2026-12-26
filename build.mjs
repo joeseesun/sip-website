@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * [INPUT]: src/content.mjs 与 public 品牌资源。
+ * [INPUT]: src/content.mjs、语言选择、首页导览样式与 public 品牌资源。
  * [OUTPUT]: 生成八个双语页面、404 与图标清单。Linux 单卡按已验版本提供两种格式。截图链接与图标按内容更新缓存。
  * [POS]: 官网静态资源构建，嵌入小猫导览并生成离线清单。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -27,6 +27,7 @@ import {historyPicker,downloads} from './src/downloads.mjs';
 import {companion} from './src/cat.mjs';
 import {guide,searchBox,shelf} from './src/companion.mjs';
 import {manifest,emitWorker} from './src/offline.mjs';
+import {languageHead,languagePicker} from './src/language.mjs';
 import { renderHomeBody } from './src/home.mjs';
 import { ICONS, PLATFORM_ICONS } from './src/icons.mjs';
 
@@ -34,7 +35,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
 const PUB = join(ROOT, 'public');
 
-const CSS_SRC = ['styles.css','book.css','guide.css'].map(file=>readFileSync(join(ROOT,'src',file),'utf8')).join('\n');
+const CSS_SRC = ['styles.css','book.css','guide.css','journey.css'].map(file=>readFileSync(join(ROOT,'src',file),'utf8')).join('\n');
 const scene=buildSync({entryPoints:[join(ROOT,'src/book.js')],bundle:true,minify:true,write:false,format:'esm'}).outputFiles[0].contents;
 const JS_SRC = readFileSync(join(ROOT, 'src/site.js'), 'utf8');
 const hashBuf = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 8);
@@ -256,6 +257,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd, missing=fa
 <html lang="${esc(c.lang)}">
 <head>
   <meta charset="utf-8">
+  ${missing?'':languageHead(routePath('zh',page),routePath('en',page))}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
@@ -300,11 +302,11 @@ function renderLayout({ lang, page, title, description, body, jsonLd, missing=fa
       <div class="nav-right">
         <nav class="nav-links" aria-label="Main">
           ${navItems}
-          <a class="nav-lang" href="${otherHref}" hreflang="${otherLang}" title="${esc(c.otherLangFull)} site">${esc(c.otherLangLabel)}</a>
         </nav>
         <a class="btn btn-hairline btn-sm hide-sm" href="${LINKS.repo}" target="_blank" rel="noopener noreferrer">${icon("github")} GitHub</a>
+        ${missing?'<a href="'+otherHref+'">'+esc(c.otherLangLabel)+'</a>':languagePicker(lang,otherHref,icon)}
         <a class="btn btn-ink btn-sm" href="${routePath(lang, 'download')}">
-          ${icon('download')}<span>${lang === 'zh' ? `下载 v${RELEASE.version}` : `Download v${RELEASE.version}`}</span>
+          ${icon('download')}<span>${lang === 'zh' ? '下载' : 'Download'}<span class="nav-version"> v${RELEASE.version}</span></span>
         </a>
         <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="${esc(c.actions.menu)}" data-label-open="${esc(c.actions.menu)}" data-label-close="${esc(c.actions.close)}">
           ${icon('menu')}
@@ -315,7 +317,6 @@ function renderLayout({ lang, page, title, description, body, jsonLd, missing=fa
       <div class="wrap">
         <nav class="mobile-drawer-list" aria-label="Mobile">
           ${mobileNav}
-          <a class="nav-item nav-lang" href="${otherHref}" hreflang="${otherLang}">${esc(c.otherLangFull)} ↗</a>
         </nav>
         <div class="mobile-drawer-actions">
           <button type="button" class="btn btn-hairline btn-sm" data-modal-open="modal-reward">${esc(c.actions.reward)}</button>

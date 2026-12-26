@@ -1,19 +1,10 @@
 /**
- * [INPUT]: 截图、弹窗、问题目录、网络和安装事件。
- * [OUTPUT]: 同步选中状态、过滤问题、注册离线指南和安装入口。
+ * [INPUT]: 弹窗、问题目录、网络和安装事件。
+ * [OUTPUT]: 复制与弹窗、过滤问题、注册离线指南和安装入口。
  * [POS]: 全站交互。首页书桌由 book.js 增强。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 (function () {
-  const shots = document.querySelectorAll('[data-shot]');
-  shots.forEach(button => button.addEventListener('click', () => {
-    shots.forEach(item => {
-      item.setAttribute('aria-pressed', String(item === button));
-      document.getElementById(item.dataset.shot).hidden = item !== button;
-    });
-    track('view-screen', {screen: button.dataset.shot});
-  }));
-
   function track(eventName, payload) {
     try {
       if (window.umami && typeof window.umami.track === 'function') {
