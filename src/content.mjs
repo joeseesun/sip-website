@@ -95,8 +95,8 @@ export const COPY = {
       ],
     },
     home: {
-      title: 'Sip 细品 — macOS 原生全模态 AI 信息学习与创作工作台',
-      description: '把 RSS、社交动态、YouTube/B站、播客、电子书与 Obsidian 收进同一张安静的 Mac 桌面。免 API Key 接入本机 AI 伴读与双语精听，一键生成图文卡片与 AI 讲解视频，并通过内置 MCP Server 变成 AI Agent 可检索的本地知识大脑。',
+      title: 'Sip 细品｜双语阅读、播客转写与 AI 伴读',
+      description: 'Sip 是免费的开源桌面阅读器。订阅 RSS，剪藏文章，双语读 EPUB 和 PDF，转写播客与视频，边读边问 AI。支持 Mac、Windows 和 Linux。',
       primaryCta: `下载 Sip v${RELEASE.version}`,
       agentEyebrow: 'AGENT / 自动安装',
       agentTitle: '让 AI 助手安装 Sip',
@@ -115,9 +115,9 @@ export const COPY = {
     features: {
       title: '全部功能 — Sip 细品',
       description: 'Sip（细品）七大核心模块：全网 RSS/社交与网页剪藏、YouTube/B站/播客双语精听、离线电子书架与微信读书/WebDAV、免 Key 本机 AI 伴读、AI 讲解视频与图文卡片工坊、本地知识大脑与 MCP Server、为你推荐与随机漫步。',
-      eyebrow: 'SIP FOR MAC · 全模态 AI 信息学习工作台',
-      h1: '从全网输入，到你的知识大脑与作品。',
-      lead: '不只是阅读器——把文章、视频、播客、书籍与 Markdown 放进同一套闭环：沉浸读、双语听、AI 聊、自动沉淀，并一键变成可分享的图文卡片与讲解视频。',
+      eyebrow: 'Sip 使用导览',
+      h1: '和小猫一起逛逛 Sip',
+      lead: '从订阅第一篇文章，到把喜欢的一句话做成海报。选一个感兴趣的地方，看看真实的阅读窗口。',
       sections: [
         {
           index: '01',
@@ -284,7 +284,7 @@ export const COPY = {
     },
     download: {
       title: `下载 Sip 细品 — macOS、Windows${RELEASE.linuxSha ? "、Linux 预览版" : ""} v${RELEASE.version}`,
-      description: `下载 Sip（细品）v${RELEASE.version} macOS DMG（Apple Silicon / Intel）与 Windows x64 压缩包，附官方 SHA-256 校验值与安装指引。`,
+      description: `下载 Sip（细品）v${RELEASE.version}，提供 Mac 双架构 DMG、Windows x64 ZIP${RELEASE.linuxSha ? "、Linux x64 预览版" : ""}，附 SHA-256 校验值、安装指引与历史版本。`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: '下载 Sip 细品',
       lead: '支持 macOS 14+（Apple 芯片 / Intel）与 Windows 10/11（64 位）。Mac 也可用 Homebrew 安装。' + (RELEASE.linuxSha ? 'Linux x64 预览版已在 Ubuntu 24.04 验证启动。' : ''),
@@ -352,10 +352,10 @@ export const COPY = {
     },
     faq: {
       title: '常见问题 — Sip 细品',
-      description: '关于 Sip（细品）的常见问题：是否免费、支持哪些芯片、如何验证下载、AI 如何配置、隐私如何保障、离线可用性、卡片导出与安装提示。',
+      description: '查找 Sip 细品常见问题，了解各系统安装、离线阅读、AI 配置和数据隐私。',
       eyebrow: 'FREQUENTLY ASKED QUESTIONS',
       h1: '常见问题',
-      lead: '关于价格、平台、隐私、AI 成本与更新的常见问题。',
+      lead: '找找关于下载、离线阅读、隐私和 AI 的答案。',
       askBtn: '去 GitHub 提问',
       items: [
         {
@@ -472,7 +472,7 @@ export const COPY = {
         ['X @vista8', LINKS.x],
       ],
       colophon: 'Sip (细品) 由向阳乔木（joeseesun）设计开发 · 官网以 MIT 协议开源。',
-      tagline: '收拢全网信息，沉淀你的知识大脑。',
+      tagline: '读点喜欢的，慢慢细品。',
     },
     notFound: {
       title: '页面未找到 — Sip 细品',
@@ -521,8 +521,8 @@ export const COPY = {
       ],
     },
     home: {
-      title: 'Sip — Native All-in-One AI Learning & Knowledge Workstation for Mac',
-      description: 'Bring RSS, social feeds, YouTube, Bilibili, podcasts, ebooks, and Obsidian into one calm native Mac workstation. Study with zero-key local AI agents, generate visual cards and explainer videos, and query your library over local MCP.',
+      title: 'Sip | Bilingual reader, podcast transcription and AI companion',
+      description: 'Read RSS, web articles, EPUBs and PDFs side by side in two languages. Transcribe podcasts, replay videos and ask AI about a passage. Free on Mac, Windows and Linux.',
       primaryCta: `Download Sip v${RELEASE.version}`,
       agentEyebrow: 'AGENT / HANDOFF',
       agentTitle: 'Let your AI coding agent install Sip for you.',
@@ -541,9 +541,9 @@ export const COPY = {
     features: {
       title: 'Features — Sip',
       description: 'Seven native modules in Sip: RSS/social feeds & web clipper, YouTube/Bilibili/podcast bilingual study, offline ebooks/WeRead/WebDAV, zero-key local AI agents, AI explainer video & card studio, local knowledge brain & MCP server, For You & Random Walk.',
-      eyebrow: 'SIP FOR MAC · ALL-IN-ONE AI LEARNING WORKSTATION',
-      h1: 'From raw feeds to your personal brain and shareable craft.',
-      lead: 'More than a reader — unify articles, videos, podcasts, books, and Markdown into one loop: read cleanly, study bilingually, ask local AI, connect ideas over MCP, and publish cards or explainer videos.',
+      eyebrow: 'A tour of Sip',
+      h1: 'Follow the cat through Sip',
+      lead: 'From your first saved story to a poster for a favourite quote. Choose a stop to see the app in action.',
       sections: [
         {
           index: '01',
@@ -710,7 +710,7 @@ export const COPY = {
     },
     download: {
       title: `Download Sip — macOS, Windows${RELEASE.linuxSha ? ", Linux preview" : ""} v${RELEASE.version}`,
-      description: `Download Sip v${RELEASE.version} for macOS (Apple Silicon / Intel .dmg) and Windows x64 (.zip) with verified SHA-256 checksums and install notes.`,
+      description: `Download Sip v${RELEASE.version} for macOS (Apple Silicon and Intel), Windows x64${RELEASE.linuxSha ? " and Linux x64" : ""}. Find earlier releases, SHA-256 checksums and installation help.`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: 'Download Sip',
       lead: 'Available for Apple silicon & Intel Macs (macOS 14+) and 64-bit Windows 10 / 11. Homebrew is also available on macOS.' + (RELEASE.linuxSha ? ' The Linux x64 preview was launch-tested on Ubuntu 24.04.' : ''),
@@ -778,7 +778,7 @@ export const COPY = {
     },
     faq: {
       title: 'FAQ — Sip',
-      description: 'Frequently asked questions about Sip: pricing, supported Macs, download verification, zero-key local AI agents, privacy, offline reading, card export, and install prompts.',
+      description: 'Frequently asked questions about Sip: pricing, desktop platforms, download verification, zero-key local AI agents, privacy, offline reading, card export, and install prompts.',
       eyebrow: 'FREQUENTLY ASKED QUESTIONS',
       h1: 'Frequently Asked Questions',
       lead: 'Common questions about pricing, platforms, privacy, AI cost, and updates.',
@@ -898,7 +898,7 @@ export const COPY = {
         ['X @vista8', LINKS.x],
       ],
       colophon: 'Sip (细品) is crafted by Joe (向阳乔木 / joeseesun) · Website open-sourced under MIT.',
-      tagline: 'One native Mac workstation to read, study, and keep what lasts.',
+      tagline: 'Stay curious. Take a sip.',
     },
     notFound: {
       title: 'Page Not Found — Sip',

@@ -2,7 +2,7 @@
 /**
  * [INPUT]: src/content.mjs 与 public 品牌资源。
  * [OUTPUT]: 生成八个双语页面、404 与图标清单。Linux 单卡按已验版本提供两种格式。图标按内容更新缓存。
- * [POS]: 官网静态资源构建，含首页 Three.js 打包。
+ * [POS]: 官网静态资源构建，嵌入小猫导览并生成离线清单。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 // Sip · 双语静态站
@@ -23,6 +23,10 @@ import {
   buildRobotsTxt,
 } from './src/agent-ready.mjs';
 import { buildSync } from 'esbuild';
+import {historyPicker,downloads} from './src/downloads.mjs';
+import {companion} from './src/cat.mjs';
+import {guide,searchBox,shelf} from './src/companion.mjs';
+import {manifest,emitWorker} from './src/offline.mjs';
 import { renderHomeBody } from './src/home.mjs';
 import { ICONS, PLATFORM_ICONS } from './src/icons.mjs';
 
@@ -30,7 +34,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const DIST = join(ROOT, 'dist');
 const PUB = join(ROOT, 'public');
 
-const CSS_SRC = ['styles.css','book.css'].map(file=>readFileSync(join(ROOT,'src',file),'utf8')).join('\n');
+const CSS_SRC = ['styles.css','book.css','guide.css'].map(file=>readFileSync(join(ROOT,'src',file),'utf8')).join('\n');
 const scene=buildSync({entryPoints:[join(ROOT,'src/book.js')],bundle:true,minify:true,write:false,format:'esm'}).outputFiles[0].contents;
 const JS_SRC = readFileSync(join(ROOT, 'src/site.js'), 'utf8');
 const hashBuf = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 8);
@@ -119,16 +123,20 @@ function breadcrumbLd(lang, page) {
   };
 }
 
-function softwareApplicationLd() {
+function softwareApplicationLd(lang) {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: 'Sip (细品)',
     applicationCategory: 'EducationApplication',
-    operatingSystem: `${RELEASE.minMacOS}, ${RELEASE.minWinOS}`,
+    url: ORIGIN + routePath(lang,'home'),
+    description: COPY[lang].home.description,
+    image: ORIGIN + assetUrl('/icons/icon-512.png'),
+    inLanguage: COPY[lang].lang,
+    operatingSystem: `${RELEASE.minMacOS}, ${RELEASE.minWinOS}${RELEASE.linuxSha ? ', Linux x64' : ''}`,
     softwareVersion: RELEASE.version,
-    downloadUrl: RELEASE.dmgVersionedUrl,
-    fileSize: RELEASE.dmgSize,
+    downloadUrl: [RELEASE.dmgVersionedUrl,RELEASE.intelUrl,RELEASE.winSha && RELEASE.winUrl,
+      RELEASE.linuxSha && RELEASE.linuxUrl,RELEASE.appImageUrl].filter(Boolean),
     datePublished: RELEASE.date,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Person', name: 'Joe (向阳乔木)', url: LINKS.blog },
@@ -205,7 +213,8 @@ function renderModals(c) {
 </dialog>`;
 }
 
-function renderLayout({ lang, page, title, description, body, jsonLd }) {
+function renderLayout({ lang, page, title, description, body, jsonLd, missing=false }) {
+  const share = assetUrl(lang==='zh'?'/og.png':'/og-en.png');
   const c = COPY[lang];
   const otherLang = lang === 'zh' ? 'en' : 'zh';
   const otherTagline = COPY[otherLang].footer.tagline;
@@ -250,23 +259,23 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#f5f4f0">
-  <link rel="canonical" href="${esc(currentUrl)}">
+  <meta name="theme-color" content="#fffcf7">
+  ${missing ? '<meta name="robots" content="noindex,follow">' : `<link rel="canonical" href="${esc(currentUrl)}">
   <link rel="alternate" hreflang="zh-Hans" href="${esc(zhUrl)}">
   <link rel="alternate" hreflang="en" href="${esc(enUrl)}">
   <link rel="alternate" hreflang="x-default" href="${esc(zhUrl)}">
-  <link rel="alternate" type="text/markdown" href="${esc(`${currentUrl}index.md`)}">
+  <link rel="alternate" type="text/markdown" href="${esc(`${currentUrl}index.md`)}">`}
   <link rel="describedby" type="text/plain" href="${ORIGIN}/llms.txt">
   <link rel="api-catalog" type="application/linkset+json" href="${ORIGIN}/.well-known/api-catalog">
   <link rel="icon" type="image/png" sizes="32x32" href="${assetUrl('/icons/icon-32.png')}">
   <link rel="apple-touch-icon" sizes="180x180" href="${assetUrl('/icons/apple-touch-icon.png')}">
-  <link rel="manifest" href="/manifest.webmanifest?v=${hashBuf(buildManifest())}">
+  <link rel="manifest" href="${routePath(lang,'home')}manifest.webmanifest?v=${hashBuf(manifest(lang,assetUrl))}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sip (细品)">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(currentUrl)}">
-  <meta property="og:image" content="${ORIGIN}${assetUrl('/og.png')}">
+  <meta property="og:image" content="${ORIGIN}${share}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${esc(title)}">
@@ -276,10 +285,10 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   <meta name="twitter:creator" content="@vista8">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${ORIGIN}${assetUrl('/og.png')}">
+  <meta name="twitter:image" content="${ORIGIN}${share}">
   <link rel="stylesheet" href="/styles.css?v=${CSS_HASH}">${umamiTag}${ldTag}
 </head>
-<body class="${page}">
+<body id="top" class="${missing ? 'missing' : page}">
   <a class="skip-link" href="#main">${esc(c.actions.skip)}</a>
   <header class="site-header">
     <div class="wrap nav-bar">
@@ -317,12 +326,14 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
     </div>
   </header>
 
+  <div hidden class="offline-note" role="status">${lang==='zh'?'正在离线浏览。联网后可查看最新版本并下载安装包。':'Browsing offline. Reconnect to check for updates or download Sip.'}</div>
   <main id="main">
     ${body}
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
+      ${shelf(lang, icon)}
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand-link" href="${routePath(lang, 'home')}">
@@ -358,7 +369,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd }) {
   </footer>
   ${renderModals(c)}
   <script defer src="/site.js?v=${JS_HASH}"></script>
-${page==='home' ? `<script type="module" src="/book.js?v=${hashBuf(scene)}"></script>` : ''}
+${page==='home' && !missing ? `<script type="module" src="/book.js?v=${hashBuf(scene)}"></script>` : ''}
 </body>
 </html>`;
 }
@@ -369,7 +380,7 @@ function renderHome(lang) {
   const body = renderHomeBody(lang,{assetUrl,icon,routePath,esc});
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Sip (细品)', url: ORIGIN, inLanguage: c.lang },
-    softwareApplicationLd(),
+    softwareApplicationLd(lang),
   ];
 
   return renderLayout({ lang, page: 'home', title: h.title, description: h.description, body, jsonLd });
@@ -385,6 +396,7 @@ function renderFeatures(lang) {
 
   const body = `
   <section class="subhero wrap">
+    <a class="cat-guide" href="#tour">${companion('read')}<small>${lang==='zh'?'跟我来 ↓':'Follow me ↓'}</small></a>
     ${renderCrumb(lang, 'features')}
     <p class="kicker">${esc(f.eyebrow)}</p>
     <h1>${lines(f.h1)}</h1>
@@ -395,13 +407,15 @@ function renderFeatures(lang) {
     </div>
   </section>
 
-  <section class="feature-section wrap">
+  <section class="feature-section wrap" id="tour">
+    ${guide(lang,f.sections,icon)}
     <div class="feature-list">
       ${f.sections
         .map(
-          (s) => `
+          (s,i) => `
       <article class="feature" id="${esc(s.id)}">
         <div class="feature-meta">
+          ${companion(['save','listen','read','ask','love','save','read'][i])}
           <span class="idx">${esc(s.index)} / ${esc(s.id.toUpperCase())}</span>
           <p class="sub">${esc(s.subtitle)}</p>
         </div>
@@ -499,10 +513,10 @@ function renderDownload(lang) {
     {
       id: 'apple-silicon',
       key: 'macos-arm64',
-      recommended: true,
+      recommended: false,
       icon: PLATFORM_ICONS.apple,
       title: 'macOS · Apple Silicon',
-      subtitle: lang === 'zh' ? 'M1 / M2 / M3 / M4 芯片' : 'Apple M1 / M2 / M3 / M4',
+      subtitle: lang === 'zh' ? 'Apple M 系列芯片' : 'Apple M series',
       badges: ['macOS 14+', 'arm64', lang === 'zh' ? '已通过 Apple 公证' : 'Notarized by Apple', RELEASE.dmgSize],
       href: RELEASE.dmgVersionedUrl,
       track: 'download-dmg-page',
@@ -623,7 +637,7 @@ function renderDownload(lang) {
               <p class="dl-card-sub">${esc(p.subtitle)}</p>
             </div>
           </div>
-          <span class="dl-rec-badge">${esc(d.recommendedBadge)}</span>
+          <span class="dl-rec-badge">${companion('get')}${esc(d.recommendedBadge)}</span>
         </div>
         <div class="dl-badges">
           ${p.badges.map((b) => `<span class="dl-badge">${esc(b)}</span>`).join('')}
@@ -637,11 +651,23 @@ function renderDownload(lang) {
   <section class="subhero dl-subhero wrap">
     <div class="dl-subhero-grid">
       <div class="dl-subhero-copy">
+        <a class="cat-guide" href="#platforms" data-find-platform>${companion('save')}<small>${lang==='zh'?'选版本 ↓':'Pick a build ↓'}</small></a>
         ${renderCrumb(lang, 'download')}
         <p class="kicker">${esc(d.eyebrow)}</p>
         <h1>${esc(d.h1)}</h1>
         <p class="lead">${esc(d.lead)}</p>
+        <a class="archive-link" href="#homebrew">Homebrew ↓</a>
+        <a class="archive-link" href="#history">${lang==='zh'?'历史版本 ↓':'Earlier releases ↓'}</a>
       </div>
+      ${downloads(lang,'quick',icon)}
+    </div>
+  </section>
+
+  <section class="dl-matrix wrap" aria-label="${lang === 'zh' ? '全平台客户端下载' : 'Downloads for all platforms'}">
+    <div class="dl-grid" id="platforms">
+      ${platforms.map(renderPlatformCard).join('')}
+    </div>
+
       <aside class="dl-hero-brew copy-scope" id="homebrew" aria-label="Homebrew">
         <div class="dl-hero-brew-head">
           <span class="dl-hero-brew-title">${icon('terminal')}<span>${esc(d.homebrewTitle)}</span></span>
@@ -657,14 +683,7 @@ function renderDownload(lang) {
           <a class="editorial-link" href="${esc(RELEASE.releasesUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(d.allVersionsLink)}</span>${icon('arrow_up_right')}</a>
         </div>
       </aside>
-    </div>
-  </section>
-
-  <section class="dl-matrix wrap" aria-label="${lang === 'zh' ? '全平台客户端下载' : 'Downloads for all platforms'}">
-    <div class="dl-grid">
-      ${platforms.map(renderPlatformCard).join('')}
-    </div>
-
+    ${historyPicker(lang)}
     <p class="dl-chip-tip">${esc(d.chipTip)}</p>
 
     <p class="dl-clipper-banner">${lang === 'zh' ? '打开 Sip，安装或更新 ' : 'Open Sip and install or update '}<a class="editorial-link" href="https://chromewebstore.google.com/detail/jniolfihillilkoajpnonlbkhfkiicoo">${lang === 'zh' ? '乔木剪藏' : 'Qiaomu Clipper'}</a>${lang === 'zh' ? ' 至 1.20.0 或更高版本。在扩展设置中配对并开启 X 书签同步，即可收藏推文到 Sip。若商店仍显示旧版，请等新版上线。' : ' to 1.20.0 or later. Pair in extension settings and enable X bookmark sync. If the store shows an earlier version, wait for the update.'}</p>
@@ -737,7 +756,7 @@ function renderDownload(lang) {
     </div>
   </section>`;
 
-  const jsonLd = [breadcrumbLd(lang, 'download'), softwareApplicationLd()];
+  const jsonLd = [breadcrumbLd(lang, 'download'), softwareApplicationLd(lang)];
 
   return renderLayout({ lang, page: 'download', title: d.title, description: d.description, body, jsonLd });
 }
@@ -749,10 +768,12 @@ function renderFaq(lang) {
 
   const body = `
   <section class="subhero wrap">
+    <a class="cat-guide" href="#questions">${companion('ask')}<small>${lang==='zh'?'找答案 ↓':'Find answers ↓'}</small></a>
     ${renderCrumb(lang, 'faq')}
     <p class="kicker">${esc(q.eyebrow)}</p>
     <h1>${esc(q.h1)}</h1>
     <p class="lead">${esc(q.lead)}</p>
+    ${searchBox(lang,icon)}
     <div class="subhero-actions">
       <a class="btn btn-outline" href="${esc(LINKS.issues)}" target="_blank" rel="noopener noreferrer">${icon('github')}<span>${esc(q.askBtn)}</span></a>
       <a class="btn btn-ink" href="${routePath(lang, 'download')}">${icon('download')}<span>${esc(h.primaryCta)}</span></a>
@@ -772,7 +793,7 @@ function renderFaq(lang) {
     </nav>
 
     <div>
-      <div class="faq-list">
+      <div class="faq-list" id="answers">
         ${q.items
           .map(
             (item, idx) => `
@@ -812,6 +833,7 @@ function renderNotFound() {
   const nf = c.notFound;
   const body = `
   <section class="subhero wrap">
+    ${companion('ask')}
     <p class="kicker">HTTP 404</p>
     <h1>${esc(nf.h1)}</h1>
     <p class="lead">${esc(nf.text)}</p>
@@ -820,7 +842,7 @@ function renderNotFound() {
       <a class="btn btn-outline" href="/faq/">${esc(nf.faqLink)}</a>
     </div>
   </section>`;
-  return renderLayout({ lang: 'zh', page: 'home', title: nf.title, description: nf.text, body });
+  return renderLayout({ lang: 'zh', page: 'home', title: nf.title, description: nf.text, missing:true, body });
 }
 
 function buildSitemap() {
@@ -832,7 +854,6 @@ function buildSitemap() {
     for (const loc of [zh, en]) {
       urls.push(`  <url>
     <loc>${loc}</loc>
-    <lastmod>${RELEASE.date}</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="${zh}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${en}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${zh}"/>
@@ -846,29 +867,11 @@ ${urls.join('\n')}
 `;
 }
 
-function buildManifest() {
-  return JSON.stringify(
-    {
-      name: 'Sip (细品) — Native AI Learning Client',
-      short_name: 'Sip',
-      start_url: '/',
-      display: 'standalone',
-      background_color: '#f5f4f0',
-      theme_color: '#f5f4f0',
-      icons: [
-        { src: assetUrl('/icons/icon-192.png'), sizes: '192x192', type: 'image/png' },
-        { src: assetUrl('/icons/icon-512.png'), sizes: '512x512', type: 'image/png' },
-        { src: assetUrl('/icons/maskable-512.png'), sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-      ],
-    },
-    null,
-    2
-  );
-}
-
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
-if (existsSync(PUB)) cpSync(PUB, DIST, { recursive: true, filter: path => !path.endsWith('local-agents.webp') });
+if (existsSync(PUB)) cpSync(PUB, DIST, { recursive: true, filter: path => !path.endsWith('local-agents.webp') && !path.endsWith('AGENTS.md') });
+writeOut('extension-privacy.html',readFileSync(join(PUB,'extension-privacy.html'),'utf8')
+  .replace('/brand/mark.png',assetUrl('/brand/mark.png')).replace('/icons/icon-32.png',assetUrl('/icons/icon-32.png')));
 
 writeOut('styles.css', CSS_SRC);
 writeOut('site.js', JS_SRC);
@@ -876,6 +879,7 @@ writeOut('book.js',scene);
 
 for (const lang of ['zh', 'en']) {
   const pre = lang === 'en' ? 'en/' : '';
+  writeOut(`${pre}manifest.webmanifest`,manifest(lang,assetUrl));
   writeOut(`${pre}index.html`, renderHome(lang));
   writeOut(`${pre}features/index.html`, renderFeatures(lang));
   writeOut(`${pre}download/index.html`, renderDownload(lang));
@@ -893,10 +897,10 @@ writeOut('llms-full.txt', buildLlmsFullTxt());
 writeOut('release.json', buildPublicReleaseJson());
 writeOut('robots.txt', buildRobotsTxt());
 writeOut('sitemap.xml', buildSitemap());
-writeOut('manifest.webmanifest', buildManifest());
+emitWorker(DIST,writeOut,hashBuf);
 writeOut('skills/install-sip/SKILL.md', installSkillMd);
 writeOut('.well-known/agent-skills/index.json', buildAgentSkillsIndex(installSkillMd));
 writeOut('.well-known/api-catalog', buildApiCatalog());
 writeOut('.well-known/mcp/server-card.json', buildMcpServerCard());
 
-console.log(`Built sip.qiaomu.ai (Book · v${RELEASE.version}) -> dist/ | Umami: ${UMAMI_ID || 'NOT SET'}`);
+console.log(`Built sip.qiaomu.ai (Cat · v${RELEASE.version}) -> dist/ | Umami: ${UMAMI_ID || 'NOT SET'}`);

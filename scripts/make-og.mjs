@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * [INPUT]: 发布版本、应用图标与 Three.js 首帧。
- * [OUTPUT]: public/og.png（1200 × 630）。
- * [POS]: 本地生成分享卡片。构建时直接复制。
+ * [INPUT]: 发布版本、小猫标志与书桌静态图。
+ * [OUTPUT]: 1200 × 630 的中英文分享卡。
+ * [POS]: 本地生成。构建器按语言选图并加摘要。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {chromium} from 'playwright-core';
@@ -12,16 +12,19 @@ const data = path => 'data:image/'+path.split('.').pop()+';base64,'+readFileSync
 const browser=await chromium.launch({channel:'chrome'});
 try {
   const page=await browser.newPage({viewport:{width:1200,height:630}});
-  await page.setContent(`<!doctype html><html lang="zh"><meta charset="utf-8"><style>
-  body{background:linear-gradient(#fffdf8,#ffce95);height:630px;margin:0;color:#221e1a;font:600 32px -apple-system,"PingFang SC",sans-serif}
-  header{display:flex;align-items:center;gap:14px;padding:75px 0 0 72px}
-  small{font:500 20px system-ui;color:#9e410b}
-  h1{margin:55px 0 54px 70px;font-size:76px;line-height:1.22;letter-spacing:-5px}
-  span{color:#ed5703}
-  footer{font-size:20px;margin-left:74px;color:#664f3a}
-  aside{position:absolute;right:0;top:34px;filter:drop-shadow(0 25px 16px #b0612638)}
-  </style><header><img width="52" src="${data('brand/mark.png')}">Sip 细品 <small>${RELEASE.tag}</small></header>
-  <h1>全网信息，<br><span>一处细品。</span></h1><footer>全模态精读 · 本机 AI · MCP　/　macOS &amp; Win</footer>
-  <aside><img width="690" src="${data('img/book.webp')}"></aside></html>`);
-  await page.screenshot({path:'public/og.png'});
-}finally{await browser.close()}
+  for(const zh of [true,false]){
+    await page.setContent(`<!doctype html><html lang="${zh?'zh':'en'}"><meta charset="utf-8"><style>
+    body{background:linear-gradient(#fffcf7,#ffe4bf);height:630px;margin:0;color:#221e1a;font:600 36px -apple-system,"PingFang SC",sans-serif}
+    header{display:flex;align-items:center;gap:14px;padding:86px 0 0 68px}
+    small{font:500 20px system-ui;color:#9e410b}
+    h1{margin:55px 0 50px 64px;font-size:78px;line-height:1.17;letter-spacing:-4px}
+    span{color:#eb590e}
+    footer{font-size:24px;margin-left:70px;color:#664f3a}
+    aside{position:absolute;right:22px;top:67px}
+    </style><header><img width="57" src="${data('brand/mark.png')}">Sip 细品 <small>${zh?RELEASE.tag:''}</small></header>
+    <h1>${zh?'读点喜欢的，<br><span>慢慢细品。</span>':'Stay curious.<br><span>Take a sip.</span>'}</h1>
+    <footer>${zh?'双语阅读 · 播客精听 · AI 伴读':'Bilingual books · Podcasts · AI'}</footer>
+    <aside><img width="654" src="${data('img/book.webp')}"></aside></html>`);
+    await page.screenshot({path:zh?'public/og.png':'public/og-en.png'});
+  }
+} finally {await browser.close()}

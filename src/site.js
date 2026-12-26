@@ -1,7 +1,7 @@
 /**
- * [INPUT]: 首页截图、弹窗、复制及菜单控件。
- * [OUTPUT]: 同步选中状态与对应内容。
- * [POS]: 全站交互，不依赖三维场景。
+ * [INPUT]: 截图、弹窗、问题目录、网络和安装事件。
+ * [OUTPUT]: 同步选中状态、过滤问题、注册离线指南和安装入口。
+ * [POS]: 全站交互。首页书桌由 book.js 增强。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 (function () {
@@ -177,7 +177,7 @@
       card.classList.remove('is-target');
     });
     if (!location.hash) return;
-    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var el = document.getElementById(location.hash.slice(1));
     if (!el) return;
     if (el.tagName === 'DETAILS') {
       if (!el.open) el.open = true;
@@ -199,12 +199,12 @@
     track(el.getAttribute('data-track-click'));
   });
 
-  // 5b. Progressive desktop OS detection for hero CTA & download page matrix
+  // 5b. 只高亮推荐平台，其他客户端保留同级下载入口。
   function detectPlatform() {
     var ua = (navigator.userAgent || '').toLowerCase();
     var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
-    if (/android|iphone|ipad|ipod|mobile/.test(ua)) return null;
-    if (/win/.test(plat) || /windows/.test(ua)) return 'windows';
+    if (/android|iphone|ipad|ipod|mobile/.test(ua) || (plat.includes('mac') && navigator.maxTouchPoints>1)) return null;
+    if (/^win/.test(plat) || /windows/.test(ua)) return 'windows';
     if (/linux/.test(plat) || /linux/.test(ua)) return 'linux';
     if (/mac/.test(plat) || /macintosh|mac os x/.test(ua)) return 'macos-arm64';
     return null;
@@ -212,30 +212,15 @@
 
   function applyPlatform(plat) {
     if (!plat) return;
-    var heroDl = document.querySelector('[data-hero-dl]');
-    var pills = document.querySelectorAll('.platform-pill[data-platform]');
-    if (heroDl && pills.length) {
-      var match = document.querySelector('.platform-pill[data-platform="' + plat + '"]');
-      if (match) {
-        pills.forEach(function (pill) {
-          pill.classList.toggle('is-active', pill === match);
-        });
-        heroDl.setAttribute('href', match.getAttribute('href'));
-        var heroTrack = match.getAttribute('data-hero-track');
-        if (heroTrack) heroDl.setAttribute('data-track-click', heroTrack);
-        var labelEl = heroDl.querySelector('[data-hero-dl-label]');
-        var heroLabel = match.getAttribute('data-hero-label');
-        if (labelEl && heroLabel) labelEl.textContent = heroLabel;
-        var iconEl = heroDl.querySelector('[data-hero-dl-icon]');
-        var pillSvg = match.querySelector('svg');
-        if (iconEl && pillSvg) iconEl.innerHTML = pillSvg.outerHTML;
-      }
-    }
-
+    document.querySelectorAll('[data-package]').forEach(function (link) {
+      link.classList.toggle('match', link.dataset.package === plat);
+    });
     var cards = document.querySelectorAll('[data-platform-card]');
     if (cards.length) {
       var targetCard = document.querySelector('[data-platform-card="' + plat + '"]');
       if (targetCard) {
+        const jump = document.querySelector('[data-find-platform]');
+        if (jump) jump.href = '#' + targetCard.id;
         cards.forEach(function (card) {
           var isRec = card === targetCard;
           card.classList.toggle('is-recommended', isRec);
@@ -262,6 +247,15 @@
         if (values && values.architecture === 'x86') applyPlatform('macos-intel');
       })
       .catch(function () {});
+  }
+
+  const versions = document.querySelector('.versions-picker');
+  if (versions) {
+    const select = versions.querySelector('select');
+    const update = () => versions.querySelectorAll('.historical').forEach((row,i) => row.hidden = i !== select.selectedIndex);
+    select.addEventListener('change', update);
+    update();
+    versions.hidden = false;
   }
 
   // 6. WebMCP progressive enhancement (read-only agent tools when navigator.modelContext is available)
@@ -302,4 +296,69 @@
       // Ignore WebMCP registration errors on partial implementations
     }
   }
+})();
+
+// -- 搜索中英文问题和答案。原锚点仍可直接访问。 --
+(function () {
+  const search = document.querySelector('#questions');
+  const zh = document.documentElement.lang.startsWith('zh');
+  if (search) {
+    search.closest('.question-search').hidden=false;
+    const output = document.querySelector('.question-search output');
+    const rows = [...document.querySelectorAll('#answers details')];
+    const links = document.querySelectorAll('.faq-index li');
+    const normalize = text => text.normalize('NFKC').toLowerCase().trim();
+    const filter = () => {
+      const value=normalize(search.value);
+      let found=0;
+      rows.forEach((row,i)=>{
+        const match=normalize(row.textContent).includes(value);
+        row.hidden=links[i].hidden=!match;
+        if(match) found++;
+      });
+      output.textContent=!value?'':found?(zh?'找到 '+found+' 个问题':found+' matches'):
+        (zh?'没有找到，换个词试试吧。':'No matches. Try another word.');
+      document.querySelector('.faq-index').hidden=!found;
+      document.querySelector('.faq-page').classList.toggle('empty',!found);
+    };
+    search.addEventListener('input',filter);
+    search.addEventListener('keydown', event=>{
+      if(event.key==='Enter' && !event.isComposing){
+        const first=rows.find(row=>!row.hidden);
+        if(first){ event.preventDefault(); first.open=true; first.querySelector('summary').focus(); }
+      }
+    });
+    window.addEventListener('hashchange',()=>{
+      if(rows.some(row=>row.hidden && '#'+row.id===location.hash)){
+        search.value=''; filter(); document.getElementById(location.hash.slice(1)).scrollIntoView();
+      }
+    });
+  }
+
+  // -- 只在浏览器给出真实安装事件时显示按钮。 --
+  const options = document.querySelector('.install-options');
+  const button = document.querySelector('[data-install]');
+  const note = document.querySelector('.offline-note');
+  const status=()=>{note.hidden=navigator.onLine;};
+  status();
+  window.addEventListener('online', status);
+  window.addEventListener('offline', status);
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{options.hidden=true;});
+  }
+  if(matchMedia('(display-mode: standalone)').matches || navigator.standalone) options.hidden=true;
+  let pending;
+  window.addEventListener('beforeinstallprompt', event=>{
+    event.preventDefault();
+    pending=event;
+    button.hidden=false;
+  });
+  button.addEventListener('click', async()=>{
+    if(!pending) return;
+    const prompt=pending;
+    pending=null;
+    button.hidden=true;
+    try {await prompt.prompt();} catch {options.querySelector('details').open=true;}
+  });
+  window.addEventListener('appinstalled',()=>{options.hidden=true;});
 })();

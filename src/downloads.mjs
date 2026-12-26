@@ -1,0 +1,51 @@
+/**
+ * [INPUT]: content.mjs 当前安装包、历史发布的附件索引和平台图标。
+ * [OUTPUT]: 全平台直链与历史安装包选择器。永远不按访客系统隐藏版本。
+ * [POS]: 首页和下载页共用。安装包不进入网页应用缓存。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
+import {readFileSync} from 'node:fs';
+import {RELEASE} from './content.mjs';
+import {PLATFORM_ICONS} from './icons.mjs';
+
+const platforms=[
+  ['apple','macOS',[
+    ['macos-arm64','Apple Silicon',RELEASE.dmgVersionedUrl,'dmg'],
+    ['macos-intel','Intel',RELEASE.intelUrl,'intel']
+  ]],
+  ['windows','Windows',[
+    ['windows','x64 · ZIP',RELEASE.winSha && RELEASE.winUrl,'win']
+  ]],
+  ['linux','Linux',[
+    ['linux','AppImage',RELEASE.appImageUrl,'linux-appimage'],
+    ['linux-tar','tar.gz',RELEASE.linuxSha && RELEASE.linuxUrl,'linux']
+  ]]
+];
+
+export function downloads(lang,place,icon){
+  const label=lang==='zh'?'免费下载':'Free downloads';
+  const rows=platforms.map(([symbol,os,files])=>{
+    const links=files.filter(([, ,url])=>url).map(([key,name,url,event])=>`
+      <a href="${url}" data-package="${key}" data-track-click="download-${event}-${place}"
+        aria-label="${label} · ${os} ${name}">${name} ${icon('download')}</a>`).join('');
+    return links ? `<div class="os-row"><b>${PLATFORM_ICONS[symbol]} ${os}</b>${links}</div>`:'';
+  });
+  return `<div class="packages" role="group" aria-label="${label}">${rows.join('')}</div>`;
+}
+
+export function historyPicker(lang){
+  const zh=lang==='zh';
+  const releases=JSON.parse(readFileSync(new URL('./history.json',import.meta.url),'utf8'))
+    .filter(([tag])=>tag!==RELEASE.tag);
+  const filenames=Object.fromEntries(platforms.flatMap(([,os,files])=>files.map(([key,name])=>[key,os+' '+name])));
+  return `<section id="history" class="versions">
+    <div><h2>${zh?'历史版本':'Earlier releases'}</h2>
+    <a href="${RELEASE.releasesUrl}">${zh?'查看 GitHub 全部发布记录 ↗':'All releases on GitHub ↗'}</a></div>
+    <div class="versions-picker" hidden>
+      <select aria-label="${zh?'选择历史版本':'Choose a release'}">${releases.map(([tag])=>`<option>${tag}</option>`).join('')}</select>
+      <div aria-live="polite">${releases.map(([tag,files],i)=>`<div class="historical" ${i?'hidden':''}>
+        ${Object.entries(files).map(([key,name])=>`<a href="${RELEASE.releasesUrl}/download/${tag}/${name}" data-track-click="download-archive">${filenames[key]} ↓</a>`).join('')}
+      </div>`).join('')}</div>
+    </div>
+  </section>`;
+}
