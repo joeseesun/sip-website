@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 客户端发布信息、书桌插画、平台下载和双语功能目录。
- * [OUTPUT]: renderHomeBody 生成首页、互动书桌、四步阅读、截图切换与功能索引。
+ * [OUTPUT]: renderHomeBody 生成首页、互动书桌、四步阅读、截图切换、原图入口与功能索引。
  * [POS]: 构建期生成首屏、价值主张展示、截图切换和功能索引。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -60,7 +60,9 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
         </div>
         <div aria-live="polite">${screens.map(([id,,label,desc],i)=>`
           <figure id="${id}" class="screen" ${i?'hidden':''}>
-            <div><img src="${assetUrl('/img/'+id+'.webp')}" width="2400" height="1543" alt="${label}" ${i?'loading="lazy"':''}></div>
+            <div><a class="shot-link" href="${assetUrl('/img/'+id+'.webp')}" target="_blank" rel="noopener" aria-label="${t('新标签页查看大图','Open full screenshot in a new tab')} · ${label}">
+              <img src="${assetUrl('/img/'+id+'.webp')}" width="2400" height="1543" alt="${label}" ${i?'loading="lazy"':''}>
+            </a></div>
             <figcaption>${desc}</figcaption>
           </figure>`).join('')}</div>
       </div>

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-[INPUT]: assets/icon.png 与 assets/shots 中的截图。
+[INPUT]: assets/icon.png 与 assets/shots 中的七张无阴影原生窗口截图。
 [OUTPUT]: public 下的图标与 WebP。
 [POS]: 供官网构建和分享图复用。
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 
 assets/icon.png        1024px orange cat -> public/icons/*, public/brand/mark.png
-assets/shots/*.png     clean crops of real Sip macOS windows -> public/img/*.webp
+assets/shots/*.png     real Sip macOS windows -> public/img/*.webp
 """
 from pathlib import Path
 from PIL import Image
@@ -34,41 +34,16 @@ mask.alpha_composite(icon.resize((368, 368), Image.LANCZOS), (72, 72))
 mask.save(PUB / "icons/maskable-512.png", optimize=True)
 
 
-def save_webp(src: str, name: str, crop=None, max_width: int = 1600) -> None:
-    im = Image.open(ROOT / "assets/shots" / src).convert("RGB")
-    if crop:
-        im = im.crop(crop)
-    if im.width > max_width:
-        im = im.resize((max_width, round(im.height * max_width / im.width)), Image.LANCZOS)
-    out = PUB / "img" / name
-    out.parent.mkdir(parents=True, exist_ok=True)
-    im.save(out, "WEBP", quality=90, method=6)
-    print(f"{name:24s} {im.size}")
-
-
-def save_window_webp(src: str, name: str, max_width: int = 1600) -> None:
-    """Cleanly composites a transparent-shadow macOS Retina window capture onto crisp white and trims outer shadow."""
-    raw = Image.open(ROOT / "assets/shots" / src).convert("RGBA")
-    # Trim semi-transparent macOS window shadow (alpha >= 245 marks the crisp window body)
-    alpha = raw.getchannel("A")
-    mask_bin = alpha.point(lambda p: 255 if p >= 245 else 0)
-    bbox = mask_bin.getbbox()
-    if bbox:
-        raw = raw.crop(bbox)
-    canvas = Image.new("RGB", raw.size, (255, 255, 255))
-    canvas.paste(raw, (0, 0), raw)
-    if canvas.width > max_width:
-        canvas = canvas.resize((max_width, round(canvas.height * max_width / canvas.width)), Image.LANCZOS)
-    out = PUB / "img" / name
-    out.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(out, "WEBP", quality=92, method=6)
-    print(f"{name:24s} {canvas.size}")
-
-
-save_window_webp("live-current.png", "workspace.webp", max_width=1600)
-save_webp("ai-companion.png", "ai-companion.webp", crop=(24, 24, 980, 998))
-save_webp("cards-progress.png", "cards-progress.webp", crop=(108, 106, 790, 880))
-save_webp("card-themes.png", "card-themes.webp", crop=(46, 52, 922, 314))
-save_webp("local-agents.png", "local-agents.webp", crop=(42, 140, 982, 698))
-save_webp("for-you.png", "for-you.webp", crop=(36, 86, 988, 728))
-save_webp("card-lightbox.png", "card-sample.webp", crop=(348, 56, 676, 490))
+# ---- 客户端实拍。只等比缩小与转码，保留窗口四角。 ----
+SCREENS = (
+    "daily-briefing", "media-studio", "hero-workspace", "ai-cards",
+    "ebook-reader", "learning-stats", "discover",
+)
+for name in SCREENS:
+    with Image.open(ROOT / "assets/shots" / f"{name}.png") as shot:
+        if shot.width < 2400 or abs(shot.width / shot.height - 14 / 9) > 0.001:
+            raise ValueError(f"{name}: 需要 1400 × 900 点的 Retina 窗口，实际为 {shot.size}")
+        image = shot.convert("RGBA").resize((2400, 1543), Image.LANCZOS)
+        image.save(PUB / "img" / f"{name}.webp", quality=92, method=6,
+                   icc_profile=shot.info.get("icc_profile", b""))
+        print(f"{name:24s} {image.size}")

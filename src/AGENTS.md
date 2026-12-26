@@ -2,7 +2,7 @@
 > L2 | Parent: ../AGENTS.md
 
 content.mjs: 仅为元数据完整且版本一致的 AppImage 生成下载链接。提供双语文案和发布元数据。下载链接和安装指引共用版本、校验值与 Homebrew 命令。
-home.mjs: 组合书桌、下载、真实截图和阅读入口。
+home.mjs: 组合书桌、下载、可放大的原生截图和阅读入口。
 cat.mjs: 输出大幅书桌与不同姿态的小猫矢量图。
 companion.mjs: 输出章节导航、问答搜索和页脚安装入口。
 downloads.mjs: 输出可用平台直链与历史版本选择器。

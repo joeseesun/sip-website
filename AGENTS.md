@@ -1,7 +1,7 @@
 # Sip 官网
 Node.js 20+ 与 esbuild 0.25.12 静态构建。正式站为 https://sip.qiaomu.ai/。
 - src/ 提供中英文文案、样式与页面交互。首页嵌入歪头猫书桌。按语言生成可离线访问的官网指南。
-- assets/ 保存橙底歪头猫和示例窗口截图。
+- assets/ 保存橙底歪头猫和七个原生窗口的实拍截图。
 - public/ 存放发布用图标、截图与分享图。
 - public/extension-privacy.html 单独披露扩展的网页、配对与语音数据流。无统计脚本。
 - scripts/ 生成资源、验证统计并同步到站点。

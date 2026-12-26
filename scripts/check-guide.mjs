@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 本地 dist 静态站、playwright-core 和独立 Chrome 配置。
- * [OUTPUT]: 核对安装清单、八个页面、平台直链、站内导航和离线加载。
+ * [OUTPUT]: 核对安装清单、八个页面、七张原图、平台直链、站内导航和离线加载。
  * [POS]: 使用回环端口。不触发安装、下载、部署和外部统计。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -59,9 +59,31 @@ try{
       assert.ok(await page.locator('.cat-stage.listening .grin').isVisible());
       await page.locator('.pet-button').press('Enter');
       assert.equal(await page.locator('.cat-stage.listening').count(),0);
-      await page.locator('[data-shot=media-studio]').click();
-      assert.ok(await page.locator('#media-studio').isVisible());
+      const tabs=await page.locator('[data-shot]').all();
+      assert.equal(tabs.length,6);
+      for (const tab of tabs) {
+        await tab.click();
+        const id=await tab.getAttribute('data-shot');
+        assert.ok(await page.locator('#'+id+' .shot-link').isVisible());
+      }
     }
+    const shots=await page.locator('a.shot-link').all();
+    const count=path.endsWith('/features/')?7:path==='/'||path==='/en/'?6:0;
+    assert.equal(shots.length,count);
+    const sources=new Set();
+    for(const link of shots){
+      const url=await link.getAttribute('href');
+      assert.match(url,/^\/img\/[a-z-]+\.webp\?v=[a-f0-9]+$/);
+      assert.equal(await link.locator('img').getAttribute('src'),url);
+      sources.add(url);
+      const size=await link.locator('img').evaluate(async img=>{
+        img.loading='eager';
+        await img.decode();
+        return [img.naturalWidth,img.naturalHeight];
+      });
+      assert.deepEqual(size,[2400,1543]);
+    }
+    assert.equal(sources.size,count);
     for(const group of await page.locator('.packages').all()){
       assert.deepEqual(await group.locator('a:visible').evaluateAll(items=>items.map(a=>a.href).sort()),urls);
     }

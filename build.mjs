@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: src/content.mjs 与 public 品牌资源。
- * [OUTPUT]: 生成八个双语页面、404 与图标清单。Linux 单卡按已验版本提供两种格式。图标按内容更新缓存。
+ * [OUTPUT]: 生成八个双语页面、404 与图标清单。Linux 单卡按已验版本提供两种格式。截图链接与图标按内容更新缓存。
  * [POS]: 官网静态资源构建，嵌入小猫导览并生成离线清单。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -428,7 +428,9 @@ function renderFeatures(lang) {
             s.img
               ? `<figure class="feature-plate">
             <div class="mat${s.id === 'cards' ? ' mat-paper' : ''}">
-              <img src="${assetUrl(s.img)}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy">
+              <a class="shot-link" href="${assetUrl(s.img)}" target="_blank" rel="noopener" aria-label="${lang==='zh'?'新标签页查看大图':'Open full screenshot in a new tab'} · ${esc(s.alt)}">
+                <img src="${assetUrl(s.img)}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy">
+              </a>
             </div>
             ${renderFigcap(s.fig)}
           </figure>`
@@ -869,7 +871,7 @@ ${urls.join('\n')}
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
-if (existsSync(PUB)) cpSync(PUB, DIST, { recursive: true, filter: path => !path.endsWith('local-agents.webp') && !path.endsWith('AGENTS.md') });
+if (existsSync(PUB)) cpSync(PUB, DIST, { recursive: true, filter: path => !path.endsWith('AGENTS.md') });
 writeOut('extension-privacy.html',readFileSync(join(PUB,'extension-privacy.html'),'utf8')
   .replace('/brand/mark.png',assetUrl('/brand/mark.png')).replace('/icons/icon-32.png',assetUrl('/icons/icon-32.png')));
 
