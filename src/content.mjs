@@ -1,7 +1,7 @@
 /**
  * [INPUT]: release.json 发布元数据与官网双语文案。校验 AppImage 版本、文件名、大小和摘要。
  * [OUTPUT]: RELEASE、FACTS、COPY、LINKS 与 ORIGIN。
- * [POS]: 构建器和分享图共用发布信息与事实数字。
+ * [POS]: 构建器和分享图共用发布信息。下载页和功能页指向同一份 Safari 启用说明。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {readFileSync} from 'node:fs';
@@ -35,7 +35,7 @@ export const RELEASE = {
 export const FACTS = {
   sources: '1,342+',
   localAgents: '23',
-  mcpTools: '46',
+  mcpTools: '45',
   cardThemes: '8',
   posterStyles: '48',
   videoPalettes: '6',
@@ -137,7 +137,7 @@ export const COPY = {
           w: 2400,
           h: 1543,
           fig: { label: 'FIG. 01 — DISCOVER & WORKSPACE', caption: '书店式探索发现 / 精选栏目 / 主题订阅包' },
-          faqRefs: ['platform'],
+          faqRefs: ['platform', 'safari'],
         },
         {
           index: '02',
@@ -226,14 +226,14 @@ export const COPY = {
           points: [
             '按 ⌘K 唤醒跨模态中英混合检索引擎（SQLite FTS5 + 双语语义融合），一秒穿透全部历史文章、播客字幕、电子书、划线与 Obsidian 笔记。',
             '「主动记忆闪电（Active Recall）」：阅读时命中跨模态历史笔记，顶栏克制浮现记忆胶囊；支持一键跳回播客原声或原出处，以及带着旧摘录与当时想法向 AI 发起「对照追问」。',
-            `内置本机 MCP Server（Streamable HTTP，127.0.0.1:41937），开放 ${FACTS.mcpTools} 项全渠道工具；随附独立原生 \`sip\` CLI（支持 \`sip do\` 自然语言极速路由与管道编排），让 Claude Code、Codex、Cursor 或 Antigravity 零延迟检索与管理你的整个知识库。`,
+            `内置本机 MCP Server（Streamable HTTP，127.0.0.1:41937），提供 ${FACTS.mcpTools} 项工具，按读写权限开放。随附原生 \`sip\` CLI（支持 \`sip do\` 自然语言极速路由与管道编排），让 Claude Code、Codex、Cursor 或 Antigravity 从本机检索和整理阅读资料。`,
             '附带跨模态学习统计（「知识食谱」配比与 24 小时学习生物钟）、词光 512px 插画词典与 FSRS 闪卡复习，记录你的阅读深度与兴趣演化。',
           ],
           img: '/img/learning-stats.webp',
           alt: 'Sip 跨模态学习统计：沉浸时长、知识食谱多模态配比与 24 小时学习生物钟',
           w: 2400,
           h: 1543,
-          fig: { label: 'FIG. 06 — LOCAL BRAIN, CLI & MCP', caption: '46 项 MCP 工具 · 原生 sip CLI · 知识食谱与生物钟' },
+          fig: { label: 'FIG. 06 — LOCAL BRAIN, CLI & MCP', caption: `${FACTS.mcpTools} 项 MCP 工具 · 原生 sip CLI · 知识食谱与生物钟` },
           faqRefs: ['mcp-server', 'privacy'],
         },
         {
@@ -337,10 +337,11 @@ export const COPY = {
           '从「应用程序」打开 Sip；如果 macOS 询问是否打开，请确认应用名称与来源。',
           '保持 Gatekeeper 开启，不要执行 xattr -cr，也不要关闭系统安全机制。',
           '若系统提示无法验证开发者：停止安装，核对 SHA-256 后重新下载。官网版本已签名并公证，正常不应出现该提示。',
+          '使用 Safari 时，可在 Sip 的「设置 → 外部连接 → Sip · Safari 扩展」中点「打开 Safari 设置」。',
         ],
       },
       faqRefsTitle: '相关问答',
-      faqRefs: ['gatekeeper', 'update', 'platform'],
+      faqRefs: ['safari', 'gatekeeper', 'update', 'platform'],
       otaTitle: '在应用内更新',
       otaLead: `BUILD ${RELEASE.build} · ${RELEASE.date}。原生 macOS 应用，支持应用内双轨增量热更新。`,
       otaNote: '差分包只包含变化部分；当前版本不匹配时，应用会自动下载完整包。',
@@ -375,6 +376,12 @@ export const COPY = {
           short: '验证官方版本',
           q: '如何确认下载的是官方版本？',
           a: '从官网下载后，可在下载页核对 SHA-256。应用已用 Developer ID 签名并通过 Apple 公证。如果签名校验失败，请停止安装并重新下载。',
+        },
+        {
+          id: 'safari',
+          short: '启用 Safari 扩展',
+          q: '如何在 Safari 里用 Sip 翻译和伴读？',
+          a: '从 Mac 版 Sip 0.5.7 起，扩展随应用安装。在 Sip 的「设置 → 外部连接 → Sip · Safari 扩展」中点「打开 Safari 设置」。勾选「Sip · 细品」，给想阅读的网站授权，再刷新已打开的网页。点工具栏里的小猫就能翻译、收藏或打开 AI 伴读。拖动弹窗标题栏可以换位置，点图钉可以让译图或划词结果留在网页上。',
         },
         {
           id: 'ai-setup',
@@ -434,7 +441,7 @@ export const COPY = {
           id: 'mcp-server',
           short: '本机 MCP 与 CLI',
           q: '如何把 Sip 的阅读库接入 Claude Code、Codex 或 Cursor？',
-          a: `Sip 内置本机 MCP Server（127.0.0.1:41937，读写 Bearer Token 分离），开放 ${FACTS.mcpTools} 项全渠道工具；同时随附独立原生 sip CLI（支持 sip do 自然语言极速路由与管道编排）。按 ⌘, 进入「设置 → 知识大脑与 MCP」复制配置片段，即可让你的 AI 助手零延迟检索文章、播客字幕、电子书、划线、生词与 Obsidian 笔记。`,
+          a: `Sip 内置本机 MCP Server（127.0.0.1:41937，读写 Bearer Token 分离），提供 ${FACTS.mcpTools} 项工具。Mac 版的 sip CLI 复用应用内核，无需打开主窗口即可使用 sip do 和命令行管道。按 ⌘, 进入「设置 → 知识大脑与 MCP」复制配置片段，即可让你的 AI 助手从本机检索文章、播客字幕、电子书、划线、生词与 Obsidian 笔记。`,
         },
         {
           id: 'install-warning',
@@ -563,7 +570,7 @@ export const COPY = {
           w: 2400,
           h: 1543,
           fig: { label: 'FIG. 01 — DISCOVER & WORKSPACE', caption: 'Bookstore Discover / curated channels / Starter packs' },
-          faqRefs: ['platform'],
+          faqRefs: ['platform', 'safari'],
         },
         {
           index: '02',
@@ -652,14 +659,14 @@ export const COPY = {
           points: [
             'Press ⌘K for instant cross-modal bilingual hybrid search (SQLite FTS5 + semantic fusion) across articles, podcast transcripts, books, highlights and Obsidian notes.',
             'Active Recall quietly lights up in the toolbar when your current read connects to past podcast, book or note highlights — jump straight back to the original audio/passage or compare viewpoints with AI in one click.',
-            `Embedded local MCP Server (Streamable HTTP on 127.0.0.1:41937) exposing ${FACTS.mcpTools} omnichannel tools, paired with the native standalone \`sip\` CLI (\`sip do\` natural-language routing & piping) so Claude Code, Codex, Cursor or Antigravity can query and organize your library locally.`,
+            `Embedded local MCP Server (Streamable HTTP on 127.0.0.1:41937) exposing ${FACTS.mcpTools} tools subject to read and write permissions, paired with the native \`sip\` CLI (\`sip do\` natural-language routing & piping) so Claude Code, Codex, Cursor or Antigravity can query and organize your library locally.`,
             'Cross-modal learning analytics (Knowledge Diet breakdown & 24-hour study clock), Word Atlas 512px illustrated dictionary, and FSRS flashcards.',
           ],
           img: '/img/learning-stats.webp',
           alt: 'Sip cross-modal learning statistics with Knowledge Diet and 24-hour study clock',
           w: 2400,
           h: 1543,
-          fig: { label: 'FIG. 06 — LOCAL BRAIN, CLI & MCP', caption: '46 MCP tools · native sip CLI · Knowledge Diet & clock' },
+          fig: { label: 'FIG. 06 — LOCAL BRAIN, CLI & MCP', caption: `${FACTS.mcpTools} MCP tools · native sip CLI · Knowledge Diet & clock` },
           faqRefs: ['mcp-server', 'privacy'],
         },
         {
@@ -763,10 +770,11 @@ export const COPY = {
           'Open Sip from Applications; if macOS asks whether to open it, confirm the app name and source.',
           'Keep Gatekeeper enabled. Do not run xattr -cr and do not disable macOS security.',
           'If macOS says it cannot verify the developer: stop, re-check the SHA-256, and download again. Official builds are signed and notarized, so this should not appear.',
+          'For Safari, go to Settings → Integrations → Sip for Safari in Sip and click “Open Safari Settings”.',
         ],
       },
       faqRefsTitle: 'Related questions',
-      faqRefs: ['gatekeeper', 'update', 'platform'],
+      faqRefs: ['safari', 'gatekeeper', 'update', 'platform'],
       otaTitle: 'In-app updates',
       otaLead: `BUILD ${RELEASE.build} · ${RELEASE.date}. Native macOS app with signed dual-track incremental updates.`,
       otaNote: 'A patch contains only what changed; when the installed version does not match, the app downloads the full archive instead.',
@@ -801,6 +809,12 @@ export const COPY = {
           short: 'Verify',
           q: 'How can I verify my download?',
           a: 'Compare the SHA-256 checksum with the download page. Sip is Developer ID signed and notarized by Apple. Stop and download again if signature verification fails.',
+        },
+        {
+          id: 'safari',
+          short: 'Safari extension',
+          q: 'How do I translate pages and read with Sip in Safari?',
+          a: 'Sip for Mac 0.5.7 and later includes the extension. In Sip, go to Settings → Integrations → Sip for Safari and click “Open Safari Settings”. Enable “Sip · 细品”, grant access to the sites you choose, and reload open pages. Click the cat in the toolbar to translate a page, save it, or open the AI companion. Drag a card by its header or pin an image translation or word lookup to keep it visible.',
         },
         {
           id: 'ai-setup',
@@ -860,7 +874,7 @@ export const COPY = {
           id: 'mcp-server',
           short: 'Local MCP & CLI',
           q: 'How do I connect Sip’s library to Claude Code, Codex, or Cursor?',
-          a: `Sip embeds a local MCP Server (127.0.0.1:41937 with separated read/write Bearer tokens) exposing ${FACTS.mcpTools} omnichannel tools, alongside the native standalone sip CLI (sip do natural-language routing & piping). Press ⌘, › Brain & MCP to copy the config snippet and query articles, transcripts, books, highlights, vocab, and Obsidian notes locally.`,
+          a: `Sip embeds a local MCP Server (127.0.0.1:41937 with separated read/write Bearer tokens) exposing ${FACTS.mcpTools} tools. On Mac, the bundled sip CLI shares the app’s engine and runs without opening a window. Press ⌘, › Brain & MCP to copy the config snippet and query articles, transcripts, books, highlights, vocab, and Obsidian notes locally.`,
         },
         {
           id: 'install-warning',

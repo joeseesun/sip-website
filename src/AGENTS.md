@@ -1,7 +1,7 @@
 # src/
 > L2 | Parent: ../AGENTS.md
 
-content.mjs: 仅为元数据完整且版本一致的 AppImage 生成下载链接。提供双语文案和发布元数据。下载链接和安装指引共用版本、校验值与 Homebrew 命令。
+content.mjs: 仅为元数据完整且版本一致的 AppImage 生成下载链接。提供双语文案和发布元数据。下载页和功能页链接到 Safari 启用问答。下载链接和安装指引共用版本、校验值与 Homebrew 命令。
 home.mjs: 组合书桌、滚动导览和全平台下载。提供 Mac 安装提示词。
 language.mjs: 构建时嵌入语言判断和菜单。手选优先。保留查询和锚点。
 journey.mjs: 读取功能目录的七张实拍。生成六章导览和功能全景墙。
@@ -14,7 +14,7 @@ history.json: 记录公开发布的安装包文件名。由 npm run history 刷�
 offline.mjs: 生成双语清单与本地资源白名单。
 worker.js: 优先联网获取页面。断网时读取完整指南。
 guide.css: 定义语言菜单、下载矩阵、章节、问题列表和安装提示。
-llms.mjs: 区分两种 Linux 安装包。用发布元数据生成安装助手说明。
+llms.mjs: 区分两种 Linux 安装包。用发布元数据生成安装助手说明。说明 Safari 由用户按站授权。
 agent-ready.mjs: 在机器可读清单中单列 Linux AppImage。生成 AgentReady 全套协议产物（`/llms-full.txt`、8 路由独立 Markdown、`/release.json`、`/skills/install-sip/SKILL.md`、`/.well-known/agent-skills/index.json`、`/.well-known/api-catalog`、`/.well-known/mcp/server-card.json` 与含 `Content-Signal` 的 `/robots.txt`）。
 book.js: 加载首页导览交互。追踪视线并切换听读姿态。离屏时暂停。
 book.css: 定义书本场景、实拍放大入口与全站响应式主题。

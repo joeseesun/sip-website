@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 本地 dist 静态站、playwright-core 和独立 Chrome 配置。
- * [OUTPUT]: 核对安装清单、八个页面、语言偏好、六章导览及动效、七张原图、平台直链、站内导航和离线加载。
+ * [OUTPUT]: 核对 Safari 启用路径、安装清单、八个页面、语言偏好、六章导览及动效、七张原图、平台直链、站内导航和离线加载。
  * [POS]: 使用回环端口。不触发安装、下载、部署和外部统计。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -107,6 +107,11 @@ try{
     for(const group of await page.locator('.packages').all()){
       assert.deepEqual(await group.locator('a:visible').evaluateAll(items=>items.map(a=>a.href).sort()),urls);
     }
+    const english=path.startsWith('/en/');
+    const safariPath=(english?'/en/':'/')+'faq/#safari';
+    if(path.endsWith('/features/') || path.endsWith('/download/')){
+      assert.equal(await page.locator('a[href="'+safariPath+'"]:visible').count(),1);
+    }
     if(path.endsWith('/faq/')){
       const box=page.locator('#questions');
       await box.fill('zzzzzzz');
@@ -118,9 +123,16 @@ try{
     if(path.endsWith('/download/')){
       await page.locator('#history select').selectOption({label:'v0.1.0'});
       assert.equal(await page.locator('.historical:visible a').count(),1);
+      const settings=english?'Open Safari Settings':'打开 Safari 设置';
+      assert.ok((await page.locator('.notice').allTextContents()).some(text=>text.includes(settings)));
       const checksum=page.locator('#apple-silicon .dl-checksum summary');
       await checksum.click();
       assert.ok((await page.locator('#apple-silicon .dl-checksum').innerText()).includes(RELEASE.dmgSha256));
+      await page.locator('a[href="'+safariPath+'"]').click();
+      await page.waitForURL(origin+safariPath);
+      const answer=await page.locator('#answers #safari[open] .faq-a').innerText();
+      assert.ok(answer.includes(settings) && answer.includes('Sip · 细品'));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
   }
   // ---- 全新浏览器语言、明确偏好和手动恢复。使用同源新标签页验证持久性。 ----
@@ -154,7 +166,7 @@ try{
     await page.waitForFunction(()=>document.styleSheets.length && Array.from(document.images).every(img=>img.naturalWidth>0));
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS · 8 routes · 4 widths · Chrome installability · language detection & persistence · offline assets · six chapters · seven screenshots · cat rewards · motion preferences · downloads · FAQ');
+  console.log('PASS · 8 routes · Safari setup links · 4 widths · Chrome installability · language detection & persistence · offline assets · six chapters · seven screenshots · cat rewards · motion preferences · downloads · FAQ');
 } finally {
   await browser?.close();
   server.close();
