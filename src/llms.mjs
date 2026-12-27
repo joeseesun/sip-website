@@ -1,7 +1,7 @@
 /**
  * [INPUT]: content.mjs 的版本、链接和功能数据。
  * [OUTPUT]: buildLlmsTxt 生成 /llms.txt。
- * [POS]: 供安装助手读取各平台校验值和安装步骤。Linux 区分压缩包和 AppImage。
+ * [POS]: 供安装助手读取各平台校验值和安装步骤。Safari 网站权限由用户选择。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {FACTS, LINKS, ORIGIN, RELEASE} from './content.mjs';
@@ -46,6 +46,7 @@ ${RELEASE.appImageUrl ? `- Ubuntu 24.04 x64 AppImage preview: ${RELEASE.appImage
    hdiutil detach "$MOUNT_POINT" -quiet
 4. Human step — first launch & AI setup:
    - Open Sip from Applications. Stop if macOS cannot verify the signature.
+   - Optional Safari extension (Sip for Mac 0.5.7+). Use Settings → Integrations → Sip for Safari → Open Safari Settings. The user enables the extension and chooses sites. See ${ORIGIN}/en/faq/#safari.
    - Press Cmd+, inside Sip to select an already-authenticated local AI CLI agent (Claude Code, Codex, Antigravity CLI, Gemini CLI, Qwen Code, Kimi Code, or OpenCode — no API key needed) or configure DeepSeek / OpenRouter / OpenAI-compatible API keys.
 
 ## Core Capabilities
@@ -54,7 +55,7 @@ ${RELEASE.appImageUrl ? `- Ubuntu 24.04 x64 AppImage preview: ${RELEASE.appImage
 - Offline Books, Bilingual PDF & Cloud Sync: EPUB/PDF/Markdown/TXT/AZW3 offline reader (Foliate.js + PDF.js with 4-view bilingual PDF engine, object-level dark mode & lossless annotation export), 6 bundled offline classics, WeRead shelf/highlight sync, 7-domain full-app cloud sync (local iCloud/OneDrive folders + WebDAV), Calibre/Kindle support, inline lookup popover, Word Atlas 512px illustrated dictionary, FSRS flashcards, and AnkiConnect.
 - Zero-Key Local AI & Routing: Auto-detects ${FACTS.localAgents} local AI CLI agents (tools disabled, text-only) plus DeepSeek, OpenRouter, Magpie, and OpenAI-compatible endpoints across 9 routes; traceable [S1] source citations, inline zoomable mind-map/SVG/HTML artifacts, editable AI reading memory (MEMORY.md), and SQLite chat persistence.
 - Daily Briefing & Output Studio: Daily 3+10 magazine briefing with natural podcast-style voice narration, persistent cross-view mini player, and one-click Daily Briefing video; pure-client 1080p AI explainer videos (${FACTS.videoStyles} animation styles, ${FACTS.videoPalettes} master palettes, restyle keeping narration & facts, 4 ducked BGM tracks, VideoToolbox MP4), ${FACTS.cardThemes} 5-ratio visual card templates, ${FACTS.posterStyles} Joka quote poster styles, and A4 PDF export.
-- Local Knowledge Brain, CLI & MCP: Native standalone \`sip\` CLI (\`sip do\` natural-language routing & piping), Cmd+K cross-modal bilingual hybrid search (SQLite FTS5 + semantic fusion), Active Recall ("记忆闪电"), Knowledge Diet & 24-hour study clock, Random Walk, and an embedded local MCP Server (127.0.0.1:41937, ${FACTS.mcpTools} omnichannel tools).
+- Local Knowledge Brain, CLI & MCP: Bundled native \`sip\` CLI (\`sip do\` natural-language routing & piping), Cmd+K cross-modal bilingual hybrid search (SQLite FTS5 + semantic fusion), Active Recall ("记忆闪电"), Knowledge Diet & 24-hour study clock, Random Walk, and an embedded local MCP Server (127.0.0.1:41937, ${FACTS.mcpTools} tools with separate read and write permissions).
 
 ## Author & Links
 - Creator: Joe (向阳乔木 / joeseesun)
