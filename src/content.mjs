@@ -441,7 +441,7 @@ export const COPY = {
           id: 'mcp-server',
           short: '本机 MCP 与 CLI',
           q: '如何把 Sip 的阅读库接入 Claude Code、Codex 或 Cursor？',
-          a: `Sip 内置本机 MCP Server（127.0.0.1:41937，读写 Bearer Token 分离），提供 ${FACTS.mcpTools} 项工具。Mac 版的 sip CLI 复用应用内核，无需打开主窗口即可使用 sip do 和命令行管道。按 ⌘, 进入「设置 → 知识大脑与 MCP」复制配置片段，即可让你的 AI 助手从本机检索文章、播客字幕、电子书、划线、生词与 Obsidian 笔记。`,
+          a: '打开 Sip 的「设置 → 外部连接」，找到「将 Sip 连接到 AI 助手」，点「复制给 Agent 安装」。按需选择只读或读写权限。通过 HTTP 连接时请保持 Sip 运行。Mac 上也可以使用随附的 sip mcp 命令，它默认只读，无需打开主窗口。',
         },
         {
           id: 'install-warning',
@@ -874,7 +874,7 @@ export const COPY = {
           id: 'mcp-server',
           short: 'Local MCP & CLI',
           q: 'How do I connect Sip’s library to Claude Code, Codex, or Cursor?',
-          a: `Sip embeds a local MCP Server (127.0.0.1:41937 with separated read/write Bearer tokens) exposing ${FACTS.mcpTools} tools. On Mac, the bundled sip CLI shares the app’s engine and runs without opening a window. Press ⌘, › Brain & MCP to copy the config snippet and query articles, transcripts, books, highlights, vocab, and Obsidian notes locally.`,
+          a: 'In Sip, open Settings → Integrations. In the MCP section, copy the setup instructions for your local AI assistant. Choose read-only or read-write access and keep Sip running for HTTP connections. On Mac, the bundled sip mcp command also works without opening a window and starts in read-only mode.',
         },
         {
           id: 'install-warning',

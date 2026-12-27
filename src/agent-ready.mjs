@@ -1,12 +1,16 @@
 /**
  * [INPUT]: src/content.mjs 的双语文案、事实数字与发布元数据，以及 src/llms.mjs。
- * [OUTPUT]: 包含已验的 Linux AppImage。生成 AgentReady 全套静态资产（/llms-full.txt、8 路由独立 Markdown、/release.json、/skills/install-sip/SKILL.md、/.well-known/agent-skills/index.json、/.well-known/api-catalog、/.well-known/mcp/server-card.json 与含 Content-Signal 的 /robots.txt）。
+ * [OUTPUT]: 包含已验的 Linux AppImage。MCP 示例使用只读注册名。生成 AgentReady 全套静态资产（/llms-full.txt、8 路由独立 Markdown、/release.json、/skills/install-sip/SKILL.md、/.well-known/agent-skills/index.json、/.well-known/api-catalog、/.well-known/mcp/server-card.json 与含 Content-Signal 的 /robots.txt）。
  * [POS]: 官网 AgentReady 协议与机器可读发现层生成器，由 build.mjs 调用。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import { createHash } from 'node:crypto';
 import { COPY, FACTS, LINKS, ORIGIN, RELEASE } from './content.mjs';
 import { buildLlmsTxt } from './llms.mjs';
+
+// 安装指南与服务卡片共用本机连接说明。实际地址以当前客户端为准。
+const mcpEndpoint = 'http://127.0.0.1:41937/mcp';
+const mcpSetup = 'In Sip, use Settings → Integrations to copy the local MCP setup instructions. Check the actual address under Advanced Settings. Use read-only access unless the user explicitly requests writes. Keep credentials on the device.';
 
 function sha256Hex(text) {
   return createHash('sha256').update(text, 'utf8').digest('hex');
@@ -259,10 +263,12 @@ Current version: \`${RELEASE.tag}\` (build ${RELEASE.build}, ${RELEASE.date})
 3. Verify SHA-256 with \`shasum -a 256\` before mounting. Abort immediately if mismatched.
 4. Mount read-only with \`hdiutil attach -nobrowse -readonly\`, copy \`Sip.app\` to \`/Applications/Sip.app\`, and detach. Never use \`sudo\`, \`xattr -cr\`, or disable Gatekeeper.
 
+The bundled Safari extension is optional. The user enables it and chooses which sites to allow. See ${ORIGIN}/en/faq/#safari.
+
 ## 3. Connect Local Sip MCP Server
-Once Sip is running on the user's machine, it exposes a local Streamable HTTP MCP server at:
-- Endpoint: \`http://127.0.0.1:41937/mcp\`
-- Auth: Bearer token copied from **Settings → Integrations → Local MCP** inside Sip (read-only and read-write tokens are separated).
+Keep Sip running for Streamable HTTP. ${mcpSetup}
+- Default endpoint: \`${mcpEndpoint}\`
+- Verify the connection with \`tools/list\` without reading personal notes.
 - Discovery card: ${ORIGIN}/.well-known/mcp/server-card.json
 `;
 }
@@ -362,17 +368,16 @@ export function buildMcpServerCard() {
         title: 'Sip (细品) Local Knowledge Brain MCP',
         version: RELEASE.version,
         description:
-          'Embedded local-first MCP server running inside the Sip desktop application on 127.0.0.1:41937, giving external AI agents zero-latency access to RSS articles, podcast/video transcripts, ebooks, highlights, and Obsidian notes.',
+          'Local MCP server for RSS articles, transcripts, ebooks and highlights. The tools below are read-only examples. Use tools/list for the current connection.',
         homepage: ORIGIN,
       },
       transport: {
         type: 'streamable-http',
-        endpoint: 'http://127.0.0.1:41937/mcp',
+        endpoint: mcpEndpoint,
         scope: 'localhost',
         authentication: {
           type: 'bearer',
-          notes:
-            'Copy the persistent read-only or read-write Bearer token from Sip → Settings → Integrations → Local MCP.',
+          notes: mcpSetup,
         },
       },
       capabilities: {
@@ -381,11 +386,11 @@ export function buildMcpServerCard() {
         prompts: false,
       },
       tools: [
-        'sip_search_library',
+        'sip_search_knowledge',
         'sip_get_ambient_connections',
         'sip_list_highlights',
-        'sip_get_article',
-        'sip_get_episode_transcript',
+        'sip_get_document',
+        'sip_fetch_content',
       ],
       facts: {
         curatedSources: FACTS.sources,

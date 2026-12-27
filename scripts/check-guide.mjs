@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 本地 dist 静态站、playwright-core 和独立 Chrome 配置。
- * [OUTPUT]: 核对 Safari 启用路径、安装清单、八个页面、语言偏好、六章导览及动效、七张原图、平台直链、站内导航和离线加载。
+ * [OUTPUT]: 核对 Safari 启用路径、MCP 服务卡与安装说明、安装清单、八个页面、语言偏好、六章导览及动效、七张原图、平台直链、站内导航和离线加载。
  * [POS]: 使用回环端口。不触发安装、下载、部署和外部统计。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -10,7 +10,7 @@ import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {createServer} from 'node:http';
 import {extname,join,resolve,sep} from 'node:path';
-import {RELEASE} from '../src/content.mjs';
+import {FACTS,RELEASE} from '../src/content.mjs';
 
 const root=resolve('dist');
 const types={'.css':'text/css','.html':'text/html','.js':'text/javascript','.webmanifest':'application/manifest+json',
@@ -32,6 +32,13 @@ const urls=[RELEASE.dmgVersionedUrl,RELEASE.intelUrl,RELEASE.winSha&&RELEASE.win
 const paths=['/','/en/'].flatMap(lang=>['','download/','features/','faq/'].map(r=>lang+r));
 let browser;
 try{
+  const card=JSON.parse(await readFile(join(root,'.well-known/mcp/server-card.json'),'utf8'));
+  const guide=await readFile(join(root,'skills/install-sip/SKILL.md'),'utf8');
+  assert.equal(card.serverInfo.version,RELEASE.version);
+  assert.equal(card.facts.mcpTools,Number(FACTS.mcpTools));
+  assert.ok(card.tools.length>0 && new Set(card.tools).size===card.tools.length);
+  assert.ok(guide.includes(card.transport.endpoint) && guide.includes(card.transport.authentication.notes));
+  assert.ok(guide.includes('/en/faq/#safari') && guide.includes('tools/list'));
   browser=await chromium.launchPersistentContext(tmp,{channel:'chrome',headless:true,locale:'zh-CN'});
   const page=browser.pages()[0],errors=[];
   page.setDefaultTimeout(9000);
@@ -166,7 +173,7 @@ try{
     await page.waitForFunction(()=>document.styleSheets.length && Array.from(document.images).every(img=>img.naturalWidth>0));
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS · 8 routes · Safari setup links · 4 widths · Chrome installability · language detection & persistence · offline assets · six chapters · seven screenshots · cat rewards · motion preferences · downloads · FAQ');
+  console.log('PASS · 8 routes · Safari setup links · MCP discovery · 4 widths · Chrome installability · language detection & persistence · offline assets · six chapters · seven screenshots · cat rewards · motion preferences · downloads · FAQ');
 } finally {
   await browser?.close();
   server.close();

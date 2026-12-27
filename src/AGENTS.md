@@ -15,7 +15,7 @@ offline.mjs: 生成双语清单与本地资源白名单。
 worker.js: 优先联网获取页面。断网时读取完整指南。
 guide.css: 定义语言菜单、下载矩阵、章节、问题列表和安装提示。
 llms.mjs: 区分两种 Linux 安装包。用发布元数据生成安装助手说明。说明 Safari 由用户按站授权。
-agent-ready.mjs: 在机器可读清单中单列 Linux AppImage。生成 AgentReady 全套协议产物（`/llms-full.txt`、8 路由独立 Markdown、`/release.json`、`/skills/install-sip/SKILL.md`、`/.well-known/agent-skills/index.json`、`/.well-known/api-catalog`、`/.well-known/mcp/server-card.json` 与含 `Content-Signal` 的 `/robots.txt`）。
+agent-ready.mjs: 安装指南与服务卡共用本机 MCP 说明。服务卡只列举只读工具。机器清单单列 Linux AppImage。生成 AgentReady 全套协议产物（`/llms-full.txt`、8 路由独立 Markdown、`/release.json`、`/skills/install-sip/SKILL.md`、`/.well-known/agent-skills/index.json`、`/.well-known/api-catalog`、`/.well-known/mcp/server-card.json` 与含 `Content-Signal` 的 `/robots.txt`）。
 book.js: 加载首页导览交互。追踪视线并切换听读姿态。离屏时暂停。
 book.css: 定义书本场景、实拍放大入口与全站响应式主题。
 icons.mjs: 提供内联 SVG 操作图标与平台图标（Apple / Windows / Linux）。
