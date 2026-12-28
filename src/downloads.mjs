@@ -1,11 +1,11 @@
 /**
- * [INPUT]: content.mjs 当前安装包、历史发布的附件索引和平台图标。
- * [OUTPUT]: 全平台直链与历史安装包选择器。永远不按访客系统隐藏版本。
+ * [INPUT]: content.mjs 当前安装包、Chrome 商店地址、历史发布的附件索引和平台图标。
+ * [OUTPUT]: 全平台直链、Chrome 扩展入口与历史安装包选择器。永远不按访客系统隐藏版本。
  * [POS]: 首页和下载页共用。安装包不进入网页应用缓存。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {readFileSync} from 'node:fs';
-import {RELEASE} from './content.mjs';
+import {LINKS,RELEASE} from './content.mjs';
 import {PLATFORM_ICONS} from './icons.mjs';
 
 const platforms=[
@@ -30,6 +30,9 @@ export function downloads(lang,place,icon){
         aria-label="${label} · ${os} ${name}">${name} ${icon('download')}</a>`).join('');
     return links ? `<div class="os-row"><b>${PLATFORM_ICONS[symbol]} ${os}</b>${links}</div>`:'';
   });
+  rows.push(`<div class="os-row"><b>${PLATFORM_ICONS.chrome} Chrome</b>
+    <a href="${LINKS.chrome}" data-track-click="chrome-store-${place}">
+      ${lang==='zh'?'安装细品扩展':'Get Sip for Chrome'} ${icon('arrow_up_right')}</a></div>`);
   return `<div class="packages" role="group" aria-label="${label}">${rows.join('')}</div>`;
 }
 

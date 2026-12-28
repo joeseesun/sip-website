@@ -1,3 +1,9 @@
+/**
+ * [INPUT]: 平台标识和 Lucide 线稿。
+ * [OUTPUT]: ICONS 与 PLATFORM_ICONS 内联矢量图。
+ * [POS]: 构建器与下载列表共用图形。文字提供可访问名称。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
 // Restrained Lucide stroke icon primitives (ISC). Zero AI sparkles icons.
 export const ICONS = {
   rss: '<path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>',
@@ -34,6 +40,7 @@ export const ICONS = {
 };
 
 export const PLATFORM_ICONS = {
+  chrome: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 8h9.16M8.54 14 4 6.14M15.46 14l-4.57 7.94"/></svg>',
   apple: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.1 12.6c0-2.8 2.3-4.2 2.4-4.3a5.2 5.2 0 0 0-4.1-2.2c-1.8-.2-3.4 1-4.3 1S8.8 6 7.3 6.1C4.1 6.2 2 9 2 12.6c0 2.3.9 5 2.3 7 1 1.5 2 3.1 3.7 3 1.5 0 2-1 3.8-1s2.2 1 3.8 1c1.6 0 2.6-1.5 3.6-3a14 14 0 0 0 1.6-3.3 4.1 4.1 0 0 1-3.7-3.7ZM15.9 1a5.5 5.5 0 0 0-3.5 1.8A5 5 0 0 0 11.1 6a4.6 4.6 0 0 0 3.5-1.7A5 5 0 0 0 15.9 1Z"/></svg>',
   windows: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.8 4.4v7.1H3V5.5Zm8.9-1.2L21 3v8.5h-9.1V4.3ZM3 12.5h7.8v7.1L3 18.5v-6Zm8.9 0H21V21l-9.1-1.3v-7.2Z"/></svg>',
   linux: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><polyline points="7 15 10 12 7 9"/><line x1="12" x2="17" y1="15" y2="15"/></svg>',

@@ -1,7 +1,7 @@
 /**
  * [INPUT]: release.json 发布元数据与官网双语文案。校验 AppImage 版本、文件名、大小和摘要。
  * [OUTPUT]: RELEASE、FACTS、COPY、LINKS 与 ORIGIN。
- * [POS]: 构建器和分享图共用发布信息。下载页和功能页指向同一份 Safari 启用说明。
+ * [POS]: 统一 Chrome 商店地址与桌面发布信息。下载页和功能页指向同一份 Safari 启用说明。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {readFileSync} from 'node:fs';
@@ -43,6 +43,7 @@ export const FACTS = {
 };
 
 export const LINKS = {
+  chrome: 'https://chromewebstore.google.com/detail/cfaabjcpibgdbmpnceiffbaicpkdgljk',
   repo: 'https://github.com/joeseesun/sip',
   websiteRepo: 'https://github.com/joeseesun/sip-website',
   releases: RELEASE.releasesUrl,
@@ -284,7 +285,7 @@ export const COPY = {
     },
     download: {
       title: `下载 Sip 细品 — macOS、Windows${RELEASE.linuxSha ? "、Linux 预览版" : ""} v${RELEASE.version}`,
-      description: `下载 Sip（细品）v${RELEASE.version}，提供 Mac 双架构 DMG、Windows x64 ZIP${RELEASE.linuxSha ? "、Linux x64 预览版" : ""}，附 SHA-256 校验值、安装指引与历史版本。`,
+      description: `下载 Sip（细品）v${RELEASE.version}，提供 Mac 双架构 DMG、Windows x64 ZIP${RELEASE.linuxSha ? "、Linux x64 预览版" : ""}，附 SHA-256 校验值与历史版本。也可从 Chrome 应用商店安装细品扩展。`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: '下载 Sip 细品',
       lead: '支持 macOS 14+（Apple 芯片 / Intel）与 Windows 10/11（64 位）。Mac 也可用 Homebrew 安装。' + (RELEASE.linuxSha ? 'Linux x64 预览版已在 Ubuntu 24.04 验证启动。' : ''),
@@ -717,7 +718,7 @@ export const COPY = {
     },
     download: {
       title: `Download Sip — macOS, Windows${RELEASE.linuxSha ? ", Linux preview" : ""} v${RELEASE.version}`,
-      description: `Download Sip v${RELEASE.version} for macOS (Apple Silicon and Intel), Windows x64${RELEASE.linuxSha ? " and Linux x64" : ""}. Find earlier releases, SHA-256 checksums and installation help.`,
+      description: `Download Sip v${RELEASE.version} for macOS (Apple Silicon and Intel), Windows x64${RELEASE.linuxSha ? " and Linux x64" : ""}. Find earlier releases, SHA-256 checksums and Sip for Chrome.`,
       eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: 'Download Sip',
       lead: 'Available for Apple silicon & Intel Macs (macOS 14+) and 64-bit Windows 10 / 11. Homebrew is also available on macOS.' + (RELEASE.linuxSha ? ' The Linux x64 preview was launch-tested on Ubuntu 24.04.' : ''),

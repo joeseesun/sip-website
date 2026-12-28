@@ -1,7 +1,7 @@
 /**
  * [INPUT]: content.mjs 的版本、链接和功能数据。
  * [OUTPUT]: buildLlmsTxt 生成 /llms.txt。
- * [POS]: 供安装助手读取各平台校验值和安装步骤。Safari 网站权限由用户选择。
+ * [POS]: 供安装助手读取Chrome 商店地址、各平台校验值和安装步骤。Safari 网站权限由用户选择。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {FACTS, LINKS, ORIGIN, RELEASE} from './content.mjs';
@@ -14,6 +14,7 @@ export function buildLlmsTxt() {
 - Official Website: ${ORIGIN}/
 - English Website: ${ORIGIN}/en/
 - Download Page: ${ORIGIN}/download/
+- Sip for Chrome (desktop): ${LINKS.chrome}
 - Features Overview: ${ORIGIN}/features/
 - FAQ: ${ORIGIN}/faq/
 - GitHub Releases: ${LINKS.releases}

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 语言菜单、子页面、companion 插画和安装事件。
- * [OUTPUT]: 语言菜单、功能导览、下载推荐、搜索书架和安装入口。
+ * [OUTPUT]: 语言菜单、功能导览、下载推荐与扩展说明、搜索书架和安装入口。
  * [POS]: 使用 book.css 的配色与 styles.css 的导航、焦点规则。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -42,7 +42,7 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
 .dl-rec-badge{color:#a6430c;background:#fff;border:none;padding:0 10px 0 0;gap:6px}
 .dl-rec-badge .companion{width:43px;margin:-10px 0 0 -2px}
 .dl-chip-tip,.dl-clipper-banner{border:0;background:#f6ecdc}
-.dl-clipper-banner{background:#e8f2ec}
+.dl-clipper-banner .editorial-link svg{width:1em;height:1em}
 .dl-plat-ico {background:#fff4df;border:none}
 .dl-card .btn-plat{background:#f7f1e8;border:none}
 .dl-card .btn-plat:hover{color:#fff;background:var(--ink)}

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 本地 dist 静态站、playwright-core 和独立 Chrome 配置。
- * [OUTPUT]: 核对 Safari 启用路径、MCP 服务卡与安装说明、安装清单、八个页面、语言偏好、六章导览及动效、七张原图、平台直链、站内导航和离线加载。
+ * [OUTPUT]: 核对 Chrome 商店入口、Safari 启用路径、MCP 服务卡与安装说明、安装清单、八个页面、语言偏好、六章导览及动效、七张原图、平台直链、站内导航和离线加载。
  * [POS]: 使用回环端口。不触发安装、下载、部署和外部统计。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -10,7 +10,7 @@ import {mkdtemp,rm,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {createServer} from 'node:http';
 import {extname,join,resolve,sep} from 'node:path';
-import {FACTS,RELEASE} from '../src/content.mjs';
+import {FACTS,LINKS,RELEASE} from '../src/content.mjs';
 
 const root=resolve('dist');
 const types={'.css':'text/css','.html':'text/html','.js':'text/javascript','.webmanifest':'application/manifest+json',
@@ -27,7 +27,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const tmp=await mkdtemp(join(tmpdir(),'sip-site-'));
-const urls=[RELEASE.dmgVersionedUrl,RELEASE.intelUrl,RELEASE.winSha&&RELEASE.winUrl,
+const urls=[LINKS.chrome,RELEASE.dmgVersionedUrl,RELEASE.intelUrl,RELEASE.winSha&&RELEASE.winUrl,
   RELEASE.linuxSha&&RELEASE.linuxUrl,RELEASE.appImageUrl].filter(Boolean).sort();
 const paths=['/','/en/'].flatMap(lang=>['','download/','features/','faq/'].map(r=>lang+r));
 let browser;
@@ -131,6 +131,7 @@ try{
       assert.ok(await page.locator('#answers details:visible[open]').count());
     }
     if(path.endsWith('/download/')){
+      assert.equal(await page.locator('.dl-clipper-banner a[href="'+LINKS.chrome+'"]:visible').count(),1);
       await page.locator('#history select').selectOption({label:'v0.1.0'});
       assert.equal(await page.locator('.historical:visible a').count(),1);
       const settings=english?'Open Safari Settings':'打开 Safari 设置';
