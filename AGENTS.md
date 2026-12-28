@@ -5,9 +5,9 @@ Node.js 20+ 与 esbuild 0.25.12 静态构建。正式站为 https://sip.qiaomu.a
 - public/ 存放发布用图标、截图与分享图。
 - public/extension-privacy.html 单独披露扩展的网页、配对与语音数据流。无统计脚本。
 - src/images.mjs 为截图和海报提供多尺寸地址。离线指南只预存最小图。
-- scripts/ 生成资源、验证统计并同步到站点。
+- scripts/ 生成资源、验证统计并触发主干部署。
 - deploy/ 记录 Nginx 站点与证书部署。
-- .github/workflows/ 提供推送 main 自动构建、备份、同步 myvps 与线上验收工作流。
+- .github/workflows/ 提供推送 main 自动构建、备份、原子切换静态目录与线上逐文件验收。
 - build.mjs 按公开元数据为下载页生成 Linux 双格式入口。用资源摘要生成带版本的链接。绘制页面前应用浏览器语言或手选偏好。分别生成中英文安装清单。
 - package.json 定义构建、验证和部署命令。
 - umami-id.txt 标识本站的独立统计项目。

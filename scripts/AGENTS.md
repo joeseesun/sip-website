@@ -7,6 +7,6 @@ history.mjs: 从 GitHub 公开发行附件提取各平台的历史安装包。
 check-guide.mjs: 比对 MCP 服务卡与安装说明。隔离浏览器核验双语 Safari 问答跳转、安装、离线、语言固定、原图尺寸、章节导航、彩蛋、动效和下载。
 make-og.mjs: 读取当前版本、小猫图标与书桌生成双语分享图。
 check-analytics.mjs: 对本地或线上八个页面验证统计脚本。
-deploy.sh: 构建并检查统计后同步正式站点。
+deploy.sh: 本机触发主干工作流。CI 发布后核对线上字节和统计，失败则回退。
 
 [PROTOCOL]: Update this header on change, then check AGENTS.md

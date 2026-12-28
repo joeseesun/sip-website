@@ -24,7 +24,7 @@ npm run check:analytics
 ```
 
 ## Deployment
-Pushing or merging to `main` automatically triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds `dist/`, checks local Umami injection, creates a rolling backup on `myvps` (retaining the latest 5), syncs via `rsync` (preserving `.well-known/`), verifies all 8 live routes and assets, and rolls back automatically on failure. Manual local deployment remains available via `npm run deploy` (`scripts/deploy.sh`) with ECDSA TLS certificates from Let's Encrypt (`deploy/`).
+A push to `main` publishes the static site through [GitHub Actions](.github/workflows/deploy.yml). Run `npm run deploy` to dispatch the same workflow for the current main branch. A restricted SSH account switches the site to the new build. The workflow checks all eight pages, Umami and core assets against that build and rolls back on failure. See [deployment notes](deploy/README.md).
 
 ## License
 MIT © 2026 Joe (向阳乔木 / joeseesun)
