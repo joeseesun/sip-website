@@ -1,7 +1,7 @@
 /**
  * [INPUT]: offline.mjs 注入缓存名、页面和资源白名单。
  * [OUTPUT]: 在上线新版本后清理旧指南。断网时返回已验证的公开页面。
- * [POS]: 页面优先联网。仅带内容摘要的同源资源优先读缓存。
+ * [POS]: 页面优先联网。仅带内容摘要的同源资源优先读缓存。截图优先联网，断网时换成小图。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 self.addEventListener('install', event => {
@@ -25,6 +25,10 @@ self.addEventListener('fetch', event=>{
     request.headers.get('accept')?.includes('text/markdown')) return;
   if(files.includes(url.pathname+url.search)){
     event.respondWith(caches.match(request,{cacheName:current}).then(hit=>hit||fetch(request)));
+  }else if(swaps[url.pathname+url.search] && request.mode!=='navigate'){
+    // 有网时按屏幕加载合适的尺寸。断网时用预存的小图代替。
+    event.respondWith(fetch(request).catch(async()=>
+      await caches.match(swaps[url.pathname+url.search],{cacheName:current}) || Response.error()));
   }else if(request.mode==='navigate' && pages.includes(url.pathname)){
     event.respondWith((async()=>{
       try {

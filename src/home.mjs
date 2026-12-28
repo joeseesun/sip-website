@@ -8,6 +8,7 @@ import {journey} from './journey.mjs';
 import {readingRoom} from './cat.mjs';
 import {RELEASE,LINKS,COPY} from './content.mjs';
 import {downloads} from './downloads.mjs';
+import {responsive} from './images.mjs';
 
 export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
   const zh=lang==='zh', t=(cn,en)=>zh?cn:en;
@@ -62,7 +63,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
         ['poster-verse','山水竖笺 · 竖排金句海报','Vertical ink landscape quote poster'],
         ['poster-ticket','文艺票根 · 播客双语金句海报','Bilingual podcast ticket quote poster'],
         ['poster-vermilion','朱砂漆红 · 读书摘录金句海报','Vermilion reading quote poster']
-      ].map(([id,altZh,altEn])=>`<img width="900" height="1200" decoding="async" loading="lazy" alt="${t(altZh,altEn)}" src="${assetUrl('/img/'+id+'.webp')}">`).join('')}</div>
+      ].map(([id,altZh,altEn])=>`<img width="900" height="1200" decoding="async" loading="lazy" alt="${t(altZh,altEn)}" ${responsive('/img/'+id+'.webp',900,'poster','(max-width: 850px) 23vw, 196px',assetUrl)}>`).join('')}</div>
       <h2>${t('下一页，一起读。','Let’s read one more page.')}</h2>
       <p class="finale-sub">${t('免费下载桌面客户端，内置 6 本离线经典，不配 AI 也能立刻开始细品。','Free desktop app with 6 bundled offline classics — start reading immediately, with or without AI.')}</p>
       ${downloads(lang,'finale',icon)}

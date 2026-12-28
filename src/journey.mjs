@@ -6,6 +6,7 @@
  */
 import {COPY} from './content.mjs';
 import {companion} from './cat.mjs';
+import {responsive} from './images.mjs';
 
 function chapters(t){
   return [
@@ -67,7 +68,7 @@ function transcript(t,icon){
 
 function posters(t,assetUrl,icon){
   return `<div class="paper-demo">
-    <div aria-hidden="true">${['forest','vermilion','verse'].map(id=>`<img width="90" height="120" src="${assetUrl('/img/poster-'+id+'.webp')}" alt="" loading="lazy">`).join('')}</div>
+    <div aria-hidden="true">${['forest','vermilion','verse'].map(id=>`<img width="90" height="120" ${responsive('/img/poster-'+id+'.webp',900,'poster','90px',assetUrl)} alt="" loading="lazy">`).join('')}</div>
     <button class="demo-replay" type="button" hidden>${icon('refresh_cw')}${t('再展开一次','Fan out again')}</button>
   </div>`;
 }
@@ -93,7 +94,7 @@ export function journey(lang,{assetUrl,icon,link,esc}){
     const {img,alt,w,h}=features.get(key);
     const url=assetUrl(img);
     return `<a class="shot-link" href="${url}" target="_blank" rel="noopener" aria-label="${t('新标签页查看大图','Open full screenshot in a new tab')} · ${esc(alt)}">
-      <img loading="lazy" src="${url}" width="${w}" height="${h}" alt="${esc(alt)}">
+      <img loading="lazy" ${responsive(img,w,'shot','(max-width: 900px) calc(100vw - 48px), 1100px',assetUrl)} width="${w}" height="${h}" alt="${esc(alt)}">
     </a>`;
   };
   return `<div class="journey" id="evidence" data-bonus="${t('六只都找到了！给你盖个爪印。','Six cats found! Here’s a paw print.')}">

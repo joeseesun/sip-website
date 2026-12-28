@@ -1,11 +1,12 @@
 /**
  * [INPUT]: 八个静态页面、清单图标和版本化的本地资源地址。
- * [OUTPUT]: manifest 生成双语清单。emitWorker 生成带内容摘要的 sw.js。
+ * [OUTPUT]: manifest 生成双语清单。每张图只预存最小尺寸。emitWorker 生成带内容摘要的 sw.js。
  * [POS]: 仅预存公开指南。排除安装包、统计、隐私说明与跨域请求。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {smallest} from './images.mjs';
 
 export function manifest(lang,url){
   const zh=lang==='zh', start=zh?'/':'/en/';
@@ -31,8 +32,17 @@ export function emitWorker(dist,write,hash) {
   const routes=['/','/en/'].flatMap(prefix=>['','features/','download/','faq/'].map(r=>prefix+r));
   const html=routes.map(r=>readFileSync(join(dist,r,'index.html'),'utf8')).join('\n');
   const assets=new Set([...html.matchAll(/(?:src|href)="(\/[^"]+\?v=[\da-f]+)"/g)].map(match=>match[1]));
+  // 离线指南每张图只预存最小尺寸，其他尺寸和大图链接都映射到它。
+  const swaps={};
+  for(const [,set] of html.matchAll(/srcset="([^"]+)"/g)){
+    for(const part of set.split(', ')) swaps[part.split(' ')[0]]=smallest(set);
+  }
+  for(const [url,small] of Object.entries(swaps)){
+    assets.delete(url);
+    assets.add(small);
+  }
   for(const icon of JSON.parse(readFileSync(join(dist,'manifest.webmanifest'),'utf8')).icons) assets.add(icon.src);
   const code=readFileSync(new URL('./worker.js',import.meta.url),'utf8');
   const name='sip-guide-'+hash(html+code);
-  write('sw.js',`const current='${name}',pages=${JSON.stringify(routes)},files=${JSON.stringify([...assets])};\n`+code);
+  write('sw.js',`const current='${name}',pages=${JSON.stringify(routes)},files=${JSON.stringify([...assets])},swaps=${JSON.stringify(swaps)};\n`+code);
 }
