@@ -1,5 +1,5 @@
 /**
- * [INPUT]: 客户端发布信息、书桌插画、平台下载和双语功能目录。
+ * [INPUT]: 桌面与移动版发布信息、书桌插画、平台下载和双语功能目录。
  * [OUTPUT]: renderHomeBody 生成首页、站内更新入口、互动书桌、六章导览、功能全景和安装入口。
  * [POS]: 构建期生成首屏、价值主张展示、导览和下载区。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
@@ -19,14 +19,14 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
     ['Rust + Native Shell',t('原生桌面体验','Native desktop app'),t('用键盘切换文章，接着上次的位置读下去。','Move between articles with the keyboard and resume where you left off.')],
     ['SQLite WAL + FTS5',t('本地优先，断网可用','Local-First & Offline'),t('笔记、划线、词库与偏好保存在本机','Notes, highlights, vocab and tastes stay on your device')],
     [RELEASE.linuxSha ? 'Mac · Windows · Linux' : 'macOS & Windows',t('桌面客户端','Desktop apps'),t('macOS（Apple Silicon / Intel）已通过 Apple 公证并支持增量热更，同步提供 Windows x64 与 Linux x64 安装包','Notarized macOS (Apple Silicon & Intel) with delta OTA, plus Windows x64 and Linux x64 builds')],
-    [t('AGPL-3.0 · 免费使用','AGPL-3.0 · Free'),t('开源透明，社区共建','Open Source & Free'),t('客户端免费下载，不绑订阅，AI 额度完全由你掌控','Free to download, no lock-in, full control over AI spend')]
+    [t('免费使用','Free to use'),t('桌面版开源，移动版免费','Open desktop, free mobile app'),t('桌面版按 AGPL-3.0 开源，移动版闭源。两者均可免费使用。','The desktop app is open source under AGPL-3.0. The mobile app is closed source. Both are free.')]
   ];
 
   return `
     <section class="sky">
       <div class="wrap opening">
         <div class="intro">
-          <a class="edition" href="${download}#changelog"><i></i>Sip ${RELEASE.tag}<span>${t('更新记录','What’s new')}</span> →</a>
+          <a class="edition" href="${download}#changelog"><i></i>${t('桌面版','Desktop')} ${RELEASE.tag}<span>${t('更新记录','What’s new')}</span> →</a>
           <h1>${t('读点喜欢的，<br><em>慢慢细品。</em>','Stay curious.<br><em>Take a sip.</em>')}</h1>
           <p>${t('文章、播客、视频和电子书，在 Sip 相遇。<br>读双语、听原声，和 AI 聊聊这一段。','Bring articles, podcasts, videos and ebooks together. Read in two languages, replay a sentence or ask AI about a passage.')}</p>
           ${downloads(lang,'hero',icon)}
@@ -65,10 +65,10 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
         ['poster-vermilion','朱砂漆红 · 读书摘录金句海报','Vermilion reading quote poster']
       ].map(([id,altZh,altEn])=>`<img width="900" height="1200" decoding="async" loading="lazy" alt="${t(altZh,altEn)}" ${responsive('/img/'+id+'.webp',900,'poster','(max-width: 850px) 23vw, 196px',assetUrl)}>`).join('')}</div>
       <h2>${t('下一页，一起读。','Let’s read one more page.')}</h2>
-      <p class="finale-sub">${t('免费下载桌面客户端，内置 6 本离线经典，不配 AI 也能立刻开始细品。','Free desktop app with 6 bundled offline classics — start reading immediately, with or without AI.')}</p>
+      <p class="finale-sub">${t('桌面版和 Android 版都内置 6 本离线经典，无需配置 AI 即可阅读。','Read six offline classics on desktop and Android, even without AI.')}</p>
       ${downloads(lang,'finale',icon)}
       <div class="finale-actions">
-        <a class="btn btn-ink" href="${download}">${icon('download')}<span>${t('下载 Sip','Get Sip')} v${RELEASE.version}</span></a>
+        <a class="btn btn-ink" href="${download}">${icon('download')}<span>${t('全部下载与安装指南','Downloads & setup')}</span></a>
         <a class="btn btn-outline" href="${link}">${t('查看完整功能','See all features')}</a>
         <a class="source" href="${LINKS.repo}">${icon('github')} GitHub</a>
       </div>

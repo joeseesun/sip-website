@@ -1,9 +1,10 @@
 /**
  * [INPUT]: src/content.mjs 的双语文案、事实数字与发布元数据，以及 src/llms.mjs。
- * [OUTPUT]: 首页与下载页列出 Chrome 商店地址。MCP 示例使用只读注册名。生成 AgentReady 全套静态资产（/llms-full.txt、8 路由独立 Markdown、/release.json、/skills/install-sip/SKILL.md、/.well-known/agent-skills/index.json、/.well-known/api-catalog、/.well-known/mcp/server-card.json 与含 Content-Signal 的 /robots.txt）。
+ * [OUTPUT]: 移动版元数据独立于桌面版。首页与下载页列出 Android 与 Chrome 地址。MCP 示例使用只读注册名。生成 AgentReady 全套静态资产（/llms-full.txt、8 路由独立 Markdown、/release.json、/skills/install-sip/SKILL.md、/.well-known/agent-skills/index.json、/.well-known/api-catalog、/.well-known/mcp/server-card.json 与含 Content-Signal 的 /robots.txt）。
  * [POS]: 官网 AgentReady 协议与机器可读发现层生成器，由 build.mjs 调用。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
+import {ANDROID} from './android.mjs';
 import { createHash } from 'node:crypto';
 import { COPY, FACTS, LINKS, ORIGIN, RELEASE } from './content.mjs';
 import { buildLlmsTxt } from './llms.mjs';
@@ -71,6 +72,7 @@ export function buildPublicReleaseJson() {
       website: ORIGIN,
       repository: LINKS.repo,
       releaseUrl: RELEASE.releaseUrl,
+      android: ANDROID,
       downloads: {
         macosArm64: {
           url: RELEASE.dmgVersionedUrl,
@@ -146,11 +148,12 @@ export function buildPageMarkdown(lang, page) {
       `- **macOS Apple Silicon DMG**: ${RELEASE.dmgVersionedUrl} (${RELEASE.dmgSize}, SHA-256: \`${RELEASE.dmgSha256}\`)\n` +
       `- **macOS Intel DMG**: ${RELEASE.intelUrl} (${RELEASE.intelSize}, SHA-256: \`${RELEASE.intelSha}\`)\n` +
       `- **Sip for Chrome**: ${LINKS.chrome}\n` +
+      `- **Android v${ANDROID.version}** (free, closed source): ${ANDROID.url}\n` +
       `- **Homebrew**: ${RELEASE.brew}\n` +
       (RELEASE.linuxSha ? `- **Linux x64 preview**: ${RELEASE.linuxUrl} (SHA-256: ${RELEASE.linuxSha})\n` : '') +
       (RELEASE.appImageUrl ? `- **Linux x64 AppImage preview**: ${RELEASE.appImageUrl} (SHA-256: ${RELEASE.appImageSha})\n` : '') +
       `- **Windows x64 ZIP**: ${RELEASE.winUrl}\n` +
-      `- **Release Notes**: ${RELEASE.releaseUrl}\n` +
+      `- **Release Notes**: ${ORIGIN}${routePath(lang, 'download')}#changelog\n` +
       `- **Machine-Readable Metadata**: ${ORIGIN}/release.json\n` +
       `- **Agent Guide**: ${ORIGIN}/llms.txt\n\n` +
       `## Core Modules\n\n` +
@@ -196,6 +199,7 @@ export function buildPageMarkdown(lang, page) {
       `## Downloads\n\n` +
       `| Platform | File | Size | SHA-256 | URL |\n` +
       `| --- | --- | --- | --- | --- |\n` +
+      `| Android v${ANDROID.version} ARM64 | ${ANDROID.filename} | ${ANDROID.size} | ${ANDROID.sha256} | ${ANDROID.url} |\n` +
       `| macOS Apple Silicon | \`${RELEASE.dmgFilename}\` | ${RELEASE.dmgSize} | \`${RELEASE.dmgSha256}\` | ${RELEASE.dmgVersionedUrl} |\n` +
       `| macOS Intel | \`${RELEASE.intelFilename}\` | ${RELEASE.intelSize} | \`${RELEASE.intelSha}\` | ${RELEASE.intelUrl} |\n` +
       (RELEASE.linuxSha ? `| Ubuntu 24.04 x64 preview | ${RELEASE.linuxFilename} | ${RELEASE.linuxSize} | ${RELEASE.linuxSha} | ${RELEASE.linuxUrl} |\n` : '') +

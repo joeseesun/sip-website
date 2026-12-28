@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 语言菜单、子页面、companion 插画和安装事件。
- * [OUTPUT]: 语言菜单、功能导览、更新记录、下载推荐与扩展说明、搜索书架和安装入口。
+ * [OUTPUT]: 语言菜单、功能导览、更新记录、Android 推荐、扩展说明、搜索书架和安装入口。
  * [POS]: 使用 book.css 的配色与 styles.css 的导航、焦点规则。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -38,6 +38,8 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
 .dl-matrix .dl-grid {gap:20px}
 .dl-card,.dl-hero-brew {border-radius:24px;border-color:#ede0cf;padding:22px}
 .dl-card{position:relative}
+#android.is-recommended,.os-row:has([data-package="android"].match){order:-1}
+#android .verify-cmd code{white-space:normal;overflow-wrap:anywhere}
 .dl-card.is-recommended{border-color:#f29649;box-shadow:0 8px 24px #8143100f;background:linear-gradient(150deg,#ffefd5,#fff 74%)}
 .dl-rec-badge{color:#a6430c;background:#fff;border:none;padding:0 10px 0 0;gap:6px}
 .dl-rec-badge .companion{width:43px;margin:-10px 0 0 -2px}

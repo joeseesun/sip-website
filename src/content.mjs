@@ -1,7 +1,7 @@
 /**
  * [INPUT]: release.json 发布元数据与官网双语文案。校验 AppImage 版本、文件名、大小和摘要。
  * [OUTPUT]: RELEASE、FACTS、COPY、LINKS 与 ORIGIN。
- * [POS]: 统一 Chrome 商店地址与桌面发布信息。下载页和功能页指向同一份 Safari 启用说明。
+ * [POS]: 区分桌面开源、移动免费与 Chrome 商店入口。下载页和功能页指向同一份 Safari 启用说明。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {readFileSync} from 'node:fs';
@@ -97,7 +97,7 @@ export const COPY = {
     },
     home: {
       title: 'Sip 细品｜双语阅读、播客转写与 AI 伴读',
-      description: 'Sip 是免费的开源桌面阅读器。订阅 RSS，剪藏文章，双语读 EPUB 和 PDF，转写播客与视频，边读边问 AI。支持 Mac、Windows 和 Linux。',
+      description: 'Sip 桌面版开源，移动版免费。订阅 RSS，剪藏文章，双语读 EPUB 和 PDF，转写播客与视频，边读边问 AI。支持 Mac、Windows、Linux 和 Android 手机与平板。',
       primaryCta: `下载 Sip v${RELEASE.version}`,
       agentEyebrow: 'AGENT / 自动安装',
       agentTitle: '让 AI 助手安装 Sip',
@@ -285,10 +285,10 @@ export const COPY = {
     },
     download: {
       title: `下载 Sip 细品 — macOS、Windows${RELEASE.linuxSha ? "、Linux 预览版" : ""} v${RELEASE.version}`,
-      description: `下载 Sip（细品）v${RELEASE.version}，提供 Mac 双架构 DMG、Windows x64 ZIP${RELEASE.linuxSha ? "、Linux x64 预览版" : ""}，附 SHA-256 校验值与历史版本。也可从 Chrome 应用商店安装细品扩展。`,
-      eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
+      description: `下载 Sip（细品）v${RELEASE.version}，提供 Mac 双架构 DMG、Windows x64 ZIP${RELEASE.linuxSha ? "、Linux x64 预览版" : ""}，另有 Android 手机和平板 APK，附 SHA-256 校验值与历史版本。也可从 Chrome 应用商店安装细品扩展。`,
+      eyebrow: `DESKTOP · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: '下载 Sip 细品',
-      lead: '支持 macOS 14+（Apple 芯片 / Intel）与 Windows 10/11（64 位）。Mac 也可用 Homebrew 安装。' + (RELEASE.linuxSha ? 'Linux x64 预览版已在 Ubuntu 24.04 验证启动。' : ''),
+      lead: 'Android 手机和平板共用一个 APK。桌面版支持 macOS 14+ 和 Windows 10/11（64 位）。' + (RELEASE.linuxSha ? 'Linux x64 预览版已在 Ubuntu 24.04 验证启动。' : ''),
       cardTitle: 'macOS Apple Silicon 正式镜像 (.dmg)',
       cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', '已通过 Apple 公证', RELEASE.dmgSize],
       primaryAction: `下载 ${RELEASE.dmgFilename}`,
@@ -364,13 +364,13 @@ export const COPY = {
           id: 'free',
           short: '收费吗',
           q: 'Sip（细品）收费吗？',
-          a: '客户端本身完全免费下载与使用，官网源代码以 MIT 协议在 GitHub 开源。AI 伴读、精读与卡片生成功能支持直接复用你本机已登录的 AI CLI 订阅（免额外 Key），或填入你自己的 DeepSeek / OpenRouter / OpenAI 兼容 API Key，费用仅按你所选服务商结算。即使完全不配 AI，RSS 阅读、电子书架、视频播客与本地推荐也能完整使用。',
+          a: '桌面版按 AGPL-3.0 开源，移动版闭源，两者均可免费下载和使用。官网按 MIT 开源。桌面版的 AI 伴读、精读与卡片生成功能支持直接复用你本机已登录的 AI CLI 订阅（免额外 Key），或填入你自己的 DeepSeek / OpenRouter / OpenAI 兼容 API Key，费用仅按你所选服务商结算。即使完全不配 AI，RSS 阅读、电子书架、视频播客与本地推荐也能完整使用。',
         },
         {
           id: 'platform',
           short: '支持哪些系统',
           q: '目前支持哪些操作系统与芯片？',
-          a: '支持 macOS 14 或更高版本（Apple 芯片与 Intel 双架构，均已 Developer ID 签名并通过 Apple 公证），以及 Windows 10 / 11（64 位 x86_64 绿色压缩包，解压后直接运行）。' + (RELEASE.linuxSha ? '另提供 Ubuntu 24.04 x64 预览版。' : ''),
+          a: '支持 macOS 14 或更高版本（Apple 芯片与 Intel 双架构，均已 Developer ID 签名并通过 Apple 公证），以及 Windows 10 / 11（64 位 x86_64 绿色压缩包，解压后直接运行）。' + (RELEASE.linuxSha ? '另提供 Ubuntu 24.04 x64 预览版。' : '') + 'Android 8.0 及以上的 ARM64 手机和平板共用一个 APK。',
         },
         {
           id: 'gatekeeper',
@@ -530,7 +530,7 @@ export const COPY = {
     },
     home: {
       title: 'Sip | Bilingual reader, podcast transcription and AI companion',
-      description: 'Read RSS, web articles, EPUBs and PDFs side by side in two languages. Transcribe podcasts, replay videos and ask AI about a passage. Free on Mac, Windows and Linux.',
+      description: 'Read RSS, web articles, EPUBs and PDFs side by side in two languages. Transcribe podcasts, replay videos and ask AI about a passage. Free on Mac, Windows, Linux and Android phones and tablets.',
       primaryCta: `Download Sip v${RELEASE.version}`,
       agentEyebrow: 'AGENT / HANDOFF',
       agentTitle: 'Let your AI coding agent install Sip for you.',
@@ -718,10 +718,10 @@ export const COPY = {
     },
     download: {
       title: `Download Sip — macOS, Windows${RELEASE.linuxSha ? ", Linux preview" : ""} v${RELEASE.version}`,
-      description: `Download Sip v${RELEASE.version} for macOS (Apple Silicon and Intel), Windows x64${RELEASE.linuxSha ? " and Linux x64" : ""}. Find earlier releases, SHA-256 checksums and Sip for Chrome.`,
-      eyebrow: `DOWNLOAD · V${RELEASE.version} (BUILD ${RELEASE.build})`,
+      description: `Download Sip v${RELEASE.version} for macOS (Apple Silicon and Intel), Windows x64${RELEASE.linuxSha ? " and Linux x64" : ""}. Get the Android APK for phones and tablets. Find earlier releases, SHA-256 checksums and Sip for Chrome.`,
+      eyebrow: `DESKTOP · V${RELEASE.version} (BUILD ${RELEASE.build})`,
       h1: 'Download Sip',
-      lead: 'Available for Apple silicon & Intel Macs (macOS 14+) and 64-bit Windows 10 / 11. Homebrew is also available on macOS.' + (RELEASE.linuxSha ? ' The Linux x64 preview was launch-tested on Ubuntu 24.04.' : ''),
+      lead: 'One APK for Android phones and tablets. Desktop builds for macOS 14+ and 64-bit Windows 10 / 11.' + (RELEASE.linuxSha ? ' The Linux x64 preview was launch-tested on Ubuntu 24.04.' : ''),
       cardTitle: 'macOS Apple Silicon Disk Image (.dmg)',
       cardBadges: ['macOS 14+', 'Apple Silicon (arm64)', 'Notarized by Apple', RELEASE.dmgSize],
       primaryAction: `Download ${RELEASE.dmgFilename}`,
@@ -797,13 +797,13 @@ export const COPY = {
           id: 'free',
           short: 'Pricing',
           q: 'Is Sip free?',
-          a: 'Yes. The Sip desktop app is free to download and use, and this website is open-sourced under the MIT license. AI features either reuse your existing local AI CLI subscriptions or call your own DeepSeek / OpenRouter / OpenAI-compatible API key. RSS, ebooks, podcasts, and local recommendations work completely without any AI configuration.',
+          a: 'Yes. Desktop Sip is open source under AGPL-3.0. Mobile Sip is closed source. Both are free. This website uses the MIT license. Desktop AI features either reuse your existing local AI CLI subscriptions or call your own DeepSeek / OpenRouter / OpenAI-compatible API key. RSS, ebooks, podcasts, and local recommendations work completely without any AI configuration.',
         },
         {
           id: 'platform',
           short: 'Platforms',
           q: 'Which systems are supported?',
-          a: 'Sip supports macOS 14 or later (Apple silicon and Intel, Developer ID signed and Apple notarized) as well as Windows 10 / 11 (64-bit x86_64 portable zip).' + (RELEASE.linuxSha ? ' An Ubuntu 24.04 x64 preview is available.' : ''),
+          a: 'Sip supports macOS 14 or later (Apple silicon and Intel, Developer ID signed and Apple notarized) as well as Windows 10 / 11 (64-bit x86_64 portable zip).' + (RELEASE.linuxSha ? ' An Ubuntu 24.04 x64 preview is available.' : '') + ' ARM64 phones and tablets running Android 8.0 or later share one APK.',
         },
         {
           id: 'gatekeeper',

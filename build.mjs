@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: src/content.mjs、语言选择、首页导览样式与 public 品牌资源。
- * [OUTPUT]: 生成八个双语页面、404 与图标清单。下载页内嵌桌面更新记录并区分两款扩展。截图链接与图标按内容更新缓存。
+ * [OUTPUT]: 生成八个双语页面、404 与图标清单。下载页分列 Android 与桌面版本并内嵌桌面更新记录。截图链接与图标按内容更新缓存。
  * [POS]: 官网静态资源构建，嵌入小猫导览并生成离线清单。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 // Sip · 双语静态站
+import {ANDROID} from './src/android.mjs';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -611,6 +612,19 @@ function renderDownload(lang) {
           extraLink: { href: `${RELEASE.linuxUrl}.sha256`, label: lang === 'zh' ? '下载 .sha256 校验文件' : 'Download .sha256 file' },
         }]
       : []),
+    {
+      id: 'android', key: 'android', icon: PLATFORM_ICONS.android, recommended: false,
+      title: 'Android', subtitle: lang==='zh'?'手机和平板通用':'Phones and tablets',
+      badges: [`v${ANDROID.version} (${ANDROID.build})`, ANDROID.minOs+'+', 'ARM64', ANDROID.size],
+      href: ANDROID.url, track: 'download-android-page',
+      cta: lang==='zh'?'下载 Android 版 (.apk)':'Download for Android (.apk)',
+      note: lang==='zh'
+        ? '下载后打开 APK，按系统提示安装。请核对来源和签名。装过调试版的用户请先导出资料，避免卸载时丢失。'
+        : 'Open the APK and follow the installation prompts. Verify its source and signature. Export your data before removing a debug build.',
+      shaId: 'android-sha', sha: ANDROID.sha256, shaTrack: 'copy-android-sha',
+      cmds: [`shasum -a 256 ${ANDROID.filename}`, `Certificate SHA-256 · ${ANDROID.certSha256}`],
+      extraLink: {href: ANDROID.notes, label: lang==='zh'?'Android 版更新说明':'Android release notes'},
+    },
   ];
 
   const renderPackage = (p, format) => `

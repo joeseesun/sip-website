@@ -1,9 +1,10 @@
 /**
  * [INPUT]: content.mjs 的版本、链接和功能数据。
  * [OUTPUT]: buildLlmsTxt 生成 /llms.txt。
- * [POS]: 供安装助手读取Chrome 商店地址、各平台校验值和安装步骤。Safari 网站权限由用户选择。
+ * [POS]: 供安装助手读取独立 Android 版本、Chrome 商店地址、各平台校验值和安装步骤。Safari 网站权限由用户选择。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
+import {ANDROID} from './android.mjs';
 import {FACTS, LINKS, ORIGIN, RELEASE} from './content.mjs';
 
 export function buildLlmsTxt() {
@@ -20,6 +21,11 @@ export function buildLlmsTxt() {
 - GitHub Releases: ${LINKS.releases}
 - Website Source (MIT): ${LINKS.websiteRepo}
 
+## Android phones and tablets
+- Free, closed source. ${ANDROID.minOs}+ · ${ANDROID.abi} · v${ANDROID.version} (${ANDROID.build})
+- APK: ${ANDROID.url} (SHA-256: ${ANDROID.sha256})
+- Certificate SHA-256: ${ANDROID.certSha256}
+
 ## Latest Release
 - Version: ${RELEASE.tag} (build ${RELEASE.build}, released ${RELEASE.date})
 - Supported OS: ${RELEASE.minMacOS} / ${RELEASE.minWinOS}
@@ -29,7 +35,7 @@ export function buildLlmsTxt() {
 ${RELEASE.linuxSha ? `- Ubuntu 24.04 x64 preview: ${RELEASE.linuxUrl} (SHA-256: ${RELEASE.linuxSha})` : ''}
 ${RELEASE.appImageUrl ? `- Ubuntu 24.04 x64 AppImage preview: ${RELEASE.appImageUrl} (SHA-256: ${RELEASE.appImageSha})` : ''}
 - Windows x64 ZIP: ${RELEASE.winUrl}${RELEASE.winSha ? ` (SHA-256: ${RELEASE.winSha})` : ''}
-- Release notes: ${RELEASE.releaseUrl}
+- Release notes: ${ORIGIN}/en/download/#changelog
 - Installer build: ${RELEASE.installerBuild}
 - Versioned DMG: ${RELEASE.dmgVersionedUrl}
 - File Size: ${RELEASE.dmgSize}
