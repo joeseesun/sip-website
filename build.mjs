@@ -27,6 +27,7 @@ import {historyPicker,downloads} from './src/downloads.mjs';
 import {companion} from './src/cat.mjs';
 import {guide,searchBox,shelf} from './src/companion.mjs';
 import {manifest,emitWorker} from './src/offline.mjs';
+import {responsive} from './src/images.mjs';
 import {languageHead,languagePicker} from './src/language.mjs';
 import { renderHomeBody } from './src/home.mjs';
 import { ICONS, PLATFORM_ICONS } from './src/icons.mjs';
@@ -430,7 +431,7 @@ function renderFeatures(lang) {
               ? `<figure class="feature-plate">
             <div class="mat${s.id === 'cards' ? ' mat-paper' : ''}">
               <a class="shot-link" href="${assetUrl(s.img)}" target="_blank" rel="noopener" aria-label="${lang==='zh'?'新标签页查看大图':'Open full screenshot in a new tab'} · ${esc(s.alt)}">
-                <img src="${assetUrl(s.img)}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy">
+                <img ${responsive(s.img,s.w,'shot','(max-width: 900px) calc(100vw - 48px), 1100px',assetUrl)} alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy">
               </a>
             </div>
             ${renderFigcap(s.fig)}

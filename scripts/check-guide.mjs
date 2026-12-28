@@ -106,9 +106,12 @@ try{
       const size=await link.locator('img').evaluate(async img=>{
         img.loading='eager';
         await img.decode();
-        return [img.naturalWidth,img.naturalHeight];
+        const full=new Image();
+        full.src=img.src;
+        await full.decode();
+        return [full.naturalWidth,full.naturalHeight,img.srcset.split(', ').length];
       });
-      assert.deepEqual(size,[2400,1543]);
+      assert.deepEqual(size,[2400,1543,3]);
     }
     assert.equal(sources.size,count);
     for(const group of await page.locator('.packages').all()){
@@ -160,6 +163,22 @@ try{
   await page.waitForURL(origin+'/download/?from=guide#history');
   await locale.reload();
   assert.equal(await locale.locator('[data-locale=zh]').getAttribute('aria-pressed'),'true');
+  // ---- 首次访问只预存小图，避免在后台下载全部原图。 ----
+  const cached=await page.evaluate(async()=>{
+    let bytes=0,urls=[];
+    for(const key of await caches.keys()){
+      const cache=await caches.open(key);
+      for(const request of await cache.keys()){
+        urls.push(new URL(request.url).pathname);
+        bytes+=(await (await cache.match(request)).blob()).size;
+      }
+    }
+    return {bytes,urls};
+  });
+  assert.ok(cached.urls.includes('/img/hero-workspace-800.webp'));
+  assert.ok(!cached.urls.includes('/img/hero-workspace.webp'));
+  assert.ok(cached.bytes<1.6*1024*1024,'offline cache '+cached.bytes);
+  console.log('offline cache',Math.round(cached.bytes/1024)+' KB');
   await browser.setOffline(true);
   await openPicker(locale,'auto');
   await locale.waitForURL(origin+'/en/'+deepLink);

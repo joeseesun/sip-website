@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 [INPUT]: assets/icon.png 与 assets/shots 中的七张无阴影原生窗口截图。
-[OUTPUT]: public 下的图标与 WebP。
+[OUTPUT]: public 下的图标与 WebP。截图和海报另出小尺寸，供手机、缩略图和离线指南使用。
 [POS]: 供官网构建和分享图复用。
 [PROTOCOL]: Update this header on change, then check AGENTS.md
 
@@ -47,3 +47,14 @@ for name in SCREENS:
         image.save(PUB / "img" / f"{name}.webp", quality=92, method=6,
                    icc_profile=shot.info.get("icc_profile", b""))
         print(f"{name:24s} {image.size}")
+        # 与 src/images.mjs 的 WIDTHS 保持一致。
+        for width in (800, 1400):
+            small = shot.convert("RGBA").resize((width, round(width * 1543 / 2400)), Image.LANCZOS)
+            small.save(PUB / "img" / f"{name}-{width}.webp", quality=84, method=6,
+                       icc_profile=shot.info.get("icc_profile", b""))
+
+# ---- 海报缩略图。原图保留给大屏。 ----
+for name in ("forest", "vermilion", "verse", "ticket"):
+    with Image.open(PUB / "img" / f"poster-{name}.webp") as poster:
+        poster.resize((400, round(400 * poster.height / poster.width)), Image.LANCZOS).save(
+            PUB / "img" / f"poster-{name}-400.webp", quality=86, method=6)
