@@ -32,7 +32,7 @@ export function downloads(lang,place,icon){
   });
   rows.push(`<div class="os-row"><b>${PLATFORM_ICONS.chrome} Chrome</b>
     <a href="${LINKS.chrome}" data-track-click="chrome-store-${place}">
-      ${lang==='zh'?'安装细品扩展':'Get Sip for Chrome'} ${icon('arrow_up_right')}</a></div>`);
+      ${lang==='zh'?'安装 Sip 剪藏插件':'Install Sip Clipper'} ${icon('arrow_up_right')}</a></div>`);
   return `<div class="packages" role="group" aria-label="${label}">${rows.join('')}</div>`;
 }
 

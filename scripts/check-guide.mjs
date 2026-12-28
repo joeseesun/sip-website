@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 本地 dist 静态站、playwright-core 和独立 Chrome 配置。
- * [OUTPUT]: 核对 Chrome 商店入口、Safari 启用路径、MCP 服务卡与安装说明、安装清单、八个页面、语言偏好、六章导览及动效、七张原图、平台直链、站内导航和离线加载。
+ * [OUTPUT]: 核对站内更新记录、Chrome 商店入口、Safari 启用路径、MCP 服务卡与安装说明、安装清单、八个页面、语言偏好、六章导览及动效、七张原图、平台直链、站内导航和离线加载。
  * [POS]: 使用回环端口。不触发安装、下载、部署和外部统计。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -118,6 +118,9 @@ try{
       assert.deepEqual(await group.locator('a:visible').evaluateAll(items=>items.map(a=>a.href).sort()),urls);
     }
     const english=path.startsWith('/en/');
+    if(path==='/' || path==='/en/'){
+      assert.equal(await page.locator('.edition').getAttribute('href'),(english?'/en/':'/')+'download/#changelog');
+    }
     const safariPath=(english?'/en/':'/')+'faq/#safari';
     if(path.endsWith('/features/') || path.endsWith('/download/')){
       assert.equal(await page.locator('a[href="'+safariPath+'"]:visible').count(),1);
@@ -132,6 +135,8 @@ try{
     }
     if(path.endsWith('/download/')){
       assert.equal(await page.locator('.dl-clipper-banner a[href="'+LINKS.chrome+'"]:visible').count(),1);
+      assert.ok((await page.locator('#changelog details[open] summary').first().innerText()).includes(RELEASE.tag));
+      assert.ok(await page.locator('#changelog li:visible').count());
       await page.locator('#history select').selectOption({label:'v0.1.0'});
       assert.equal(await page.locator('.historical:visible a').count(),1);
       const settings=english?'Open Safari Settings':'打开 Safari 设置';

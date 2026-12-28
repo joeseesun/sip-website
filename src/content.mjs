@@ -467,7 +467,7 @@ export const COPY = {
       col2Title: '开源与发布',
       col2Links: [
         ['Sip 版本发布', LINKS.releases],
-        [`${RELEASE.tag} 更新说明`, RELEASE.releaseUrl],
+        [`${RELEASE.tag} 更新说明`, '/download/#changelog'],
         ['官网源码 (MIT)', LINKS.websiteRepo],
         ['反馈与建议', LINKS.issues],
       ],
@@ -900,7 +900,7 @@ export const COPY = {
       col2Title: 'Open & Releases',
       col2Links: [
         ['Sip Releases', LINKS.releases],
-        [`Release notes ${RELEASE.tag}`, RELEASE.releaseUrl],
+        [`Release notes ${RELEASE.tag}`, '/en/download/#changelog'],
         ['Website Source (MIT)', LINKS.websiteRepo],
         ['Issues & Feedback', LINKS.issues],
       ],

@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 语言菜单、子页面、companion 插画和安装事件。
- * [OUTPUT]: 语言菜单、功能导览、下载推荐与扩展说明、搜索书架和安装入口。
+ * [OUTPUT]: 语言菜单、功能导览、更新记录、下载推荐与扩展说明、搜索书架和安装入口。
  * [POS]: 使用 book.css 的配色与 styles.css 的导航、焦点规则。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -143,7 +143,19 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
 .versions-picker{align-items:center}
 .versions select,.historical a{border:1px solid #e6cfaf;background:#fffaf3;border-radius:18px;min-height:39px;padding:8px 12px;font:550 13px var(--font-sans);color:var(--ink)}
 .historical a{display:flex;align-items:center}
-#history,#platforms,.dl-card,#tour,#questions{scroll-margin-top:100px}
+.release-log{margin:38px auto 20px;padding:clamp(18px,3vw,34px);border:1px solid #edddc9;background:#fffaf3;border-radius:22px}
+.release-log h2{font-size:clamp(21px,3vw,28px);margin:0 0 16px}
+.release-log details{border-top:1px solid #edddc9}
+.release-log summary{cursor:pointer;padding:16px 0;font-weight:650;color:#963807}
+.release-log summary::before{content:'+';display:inline-block;width:1.4em}
+.release-log details[open] summary::before{content:'−'}
+.release-log summary::marker{content:''}
+.release-log summary::-webkit-details-marker{display:none}
+.release-log time{float:right;font-size:13px;font-weight:450;color:#745749}
+.release-log ul{list-style:disc;padding:0 0 18px 1.4em;line-height:1.8;color:var(--ink-soft);overflow-wrap:anywhere}
+.release-log li+li{margin-top:7px}
+.release-log li::marker{color:#c74b11}
+#changelog,#history,#platforms,.dl-card,#tour,#questions{scroll-margin-top:100px}
 .cat-guide{display:flex;float:right;flex-direction:column;align-items:center;gap:7px;margin:0 3% 12px 18px}
 .cat-guide small{font-size:13px;color:#91420f;font-weight:550}
 .cat-guide .companion{margin:0}

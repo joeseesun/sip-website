@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 客户端发布信息、书桌插画、平台下载和双语功能目录。
- * [OUTPUT]: renderHomeBody 生成首页、互动书桌、六章导览、功能全景和安装入口。
+ * [OUTPUT]: renderHomeBody 生成首页、站内更新入口、互动书桌、六章导览、功能全景和安装入口。
  * [POS]: 构建期生成首屏、价值主张展示、导览和下载区。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -26,7 +26,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
     <section class="sky">
       <div class="wrap opening">
         <div class="intro">
-          <a class="edition" href="${RELEASE.releaseUrl}"><i></i>Sip ${RELEASE.tag}<span>${t('更新记录','What’s new')}</span> ↗</a>
+          <a class="edition" href="${download}#changelog"><i></i>Sip ${RELEASE.tag}<span>${t('更新记录','What’s new')}</span> →</a>
           <h1>${t('读点喜欢的，<br><em>慢慢细品。</em>','Stay curious.<br><em>Take a sip.</em>')}</h1>
           <p>${t('文章、播客、视频和电子书，在 Sip 相遇。<br>读双语、听原声，和 AI 聊聊这一段。','Bring articles, podcasts, videos and ebooks together. Read in two languages, replay a sentence or ask AI about a passage.')}</p>
           ${downloads(lang,'hero',icon)}

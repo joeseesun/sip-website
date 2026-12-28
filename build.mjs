@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: src/content.mjs、语言选择、首页导览样式与 public 品牌资源。
- * [OUTPUT]: 生成八个双语页面、404 与图标清单。下载页区分细品与乔木剪藏。截图链接与图标按内容更新缓存。
+ * [OUTPUT]: 生成八个双语页面、404 与图标清单。下载页内嵌桌面更新记录并区分两款扩展。截图链接与图标按内容更新缓存。
  * [POS]: 官网静态资源构建，嵌入小猫导览并生成离线清单。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -23,6 +23,7 @@ import {
   buildRobotsTxt,
 } from './src/agent-ready.mjs';
 import { buildSync } from 'esbuild';
+import {renderChangelog} from './src/changelog.mjs';
 import {historyPicker,downloads} from './src/downloads.mjs';
 import {companion} from './src/cat.mjs';
 import {guide,searchBox,shelf} from './src/companion.mjs';
@@ -241,7 +242,7 @@ function renderLayout({ lang, page, title, description, body, jsonLd, missing=fa
 
   const footerLink = ([label, target]) => {
     const isExt = target.startsWith('http');
-    const href = isExt ? target : routePath(lang, target);
+    const href = isExt || target.startsWith('/') ? target : routePath(lang, target);
     const attrs = isExt ? ' target="_blank" rel="noopener noreferrer"' : '';
     return `<li><a href="${esc(href)}"${attrs}>${esc(label)}</a></li>`;
   };
@@ -683,14 +684,15 @@ function renderDownload(lang) {
         </div>
         <p class="notice" data-copy-status role="status" aria-live="polite" hidden></p>
         <div class="dl-hero-brew-links">
-          <a class="editorial-link" href="${esc(RELEASE.releaseUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(d.changelogLabel)}</span>${icon('arrow_up_right')}</a>
+          <a class="editorial-link" href="#changelog"><span>${esc(d.changelogLabel)}</span>${icon('arrow_up_right')}</a>
           <a class="editorial-link" href="${esc(RELEASE.releasesUrl)}" target="_blank" rel="noopener noreferrer"><span>${esc(d.allVersionsLink)}</span>${icon('arrow_up_right')}</a>
         </div>
       </aside>
+    ${renderChangelog(lang,esc)}
     ${historyPicker(lang)}
     <p class="dl-chip-tip">${esc(d.chipTip)}</p>
 
-    <p class="dl-clipper-banner"><a class="editorial-link" href="${LINKS.chrome}" data-track-click="chrome-store-guide">${lang === 'zh' ? '细品 Chrome 扩展' : 'Sip for Chrome'} ${icon('arrow_up_right')}</a> ${lang === 'zh' ? '在电脑上打开 Chrome 应用商店，点击「添加至 Chrome」。打开网页，点工具栏里的小猫，就能双语对照、划词查义或向 AI 提问。' : 'In the Chrome Web Store on your computer, choose “Add to Chrome”. Open a page and click the cat in your toolbar to read side by side, look up words or ask AI.'}</p>
+    <p class="dl-clipper-banner"><a class="editorial-link" href="${LINKS.chrome}" data-track-click="chrome-store-guide">${lang === 'zh' ? '安装 Sip 剪藏插件' : 'Install Sip Clipper'} ${icon('arrow_up_right')}</a> ${lang === 'zh' ? '在电脑上打开 Chrome 应用商店，点击「添加至 Chrome」。打开网页，点工具栏里的小猫，就能双语对照、划词查义或向 AI 提问。' : 'In the Chrome Web Store on your computer, choose “Add to Chrome”. Open a page and click the cat in your toolbar to read side by side, look up words or ask AI.'}</p>
     <p class="dl-clipper-banner">${lang === 'zh' ? '打开 Sip，安装或更新 ' : 'Open Sip and install or update '}<a class="editorial-link" href="https://chromewebstore.google.com/detail/jniolfihillilkoajpnonlbkhfkiicoo">${lang === 'zh' ? '乔木剪藏' : 'Qiaomu Clipper'}</a>${lang === 'zh' ? ' 至 1.20.0 或更高版本。在扩展设置中配对并开启 X 书签同步，即可收藏推文到 Sip。若商店仍显示旧版，请等新版上线。' : ' to 1.20.0 or later. Pair in extension settings and enable X bookmark sync. If the store shows an earlier version, wait for the update.'}</p>
   </section>
 
