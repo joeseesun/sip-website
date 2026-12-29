@@ -619,8 +619,8 @@ function renderDownload(lang) {
       href: ANDROID.url, track: 'download-android-page',
       cta: lang==='zh'?'下载手机 / 平板版 (.apk)':'Download Phone / Tablet (.apk)',
       note: lang==='zh'
-        ? '标准版手机与平板通用；墨水屏专版默认开启纯黑白 6 寸极简阅读模式（文石、掌阅、墨案、海信、汉王、Bigme 等），无动画整页翻页、支持音量键翻页与 PDF 自动切白边。两版同包名，同步与升级完全互通。'
-        : 'Standard build for phones and tablets; E-Ink build defaults to a crisp B&W 6-inch reading-first mode (BOOX, iReader, Moaan, Hisense, Hanvon, Bigme) with zero animations, volume-key page turns and PDF auto-crop. Same package ID and sync.',
+        ? '标准版手机与平板通用；墨水屏专版默认开启纯黑白 6 寸极简阅读模式（文石、掌阅、墨案、海信、汉王、Bigme 等），无动画整页翻页，支持黑白闪刷清残影、音量键短按翻页/长按调音量、PDF 自动切白边与横屏半页阅读、蓝牙翻页器自定义按键学习。两版同包名，同步与升级完全互通。'
+        : 'Standard build for phones and tablets; E-Ink build defaults to a crisp B&W 6-inch reading-first mode (BOOX, iReader, Moaan, Hisense, Hanvon, Bigme) with zero animations, flash refresh, volume-key turns (long-press for volume), PDF auto-crop and half-page split, plus Bluetooth key learning. Same package ID and sync.',
       alternate: ANDROID.eink ? {
         href: ANDROID.eink.url,
         track: 'download-android-eink-page',
