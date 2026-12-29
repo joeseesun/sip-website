@@ -6,7 +6,7 @@ Node.js 20+ 与 esbuild 0.25.12 静态构建。正式站为 https://sip.qiaomu.a
 - public/extension-privacy.html 单独披露扩展的网页、配对与语音数据流。无统计脚本。
 - src/images.mjs 为截图和海报提供多尺寸地址。离线指南只预存最小图。
 - scripts/ 生成资源、验证统计并触发主干部署。
-- deploy/ 记录 Nginx 站点与证书部署。
+- deploy/ 提供东京和洛杉矶的安装包镜像。按公开清单验证 SHA-256。脚本复查两站续传。
 - .github/workflows/ 提供推送 main 自动构建、备份、原子切换静态目录与线上逐文件验收。
 - build.mjs 独立发布 Android 手机和平板通用 APK。下载页内嵌桌面更新记录。首页和下载页直达细品 Chrome 商店。按公开元数据为下载页生成 Linux 双格式入口。用资源摘要生成带版本的链接。绘制页面前应用浏览器语言或手选偏好。分别生成中英文安装清单。
 - package.json 定义构建、验证和部署命令。

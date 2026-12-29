@@ -12,17 +12,17 @@ cat.mjs: 输出大幅书桌与章节小猫及道具的矢量图。
 companion.mjs: 输出章节导航、问答搜索和页脚安装入口。
 android.mjs: 校验独立签名包元数据并生成公开 APK 直链。
 android.json: 记录 Android 版本、字节数、文件与证书摘要。
-downloads.mjs: 输出 Chrome 商店入口、可用平台直链与历史版本选择器。
+downloads.mjs: 生成同版东京、洛杉矶和 GitHub 地址。区分商店与历史安装包。
 history.json: 记录公开发布的安装包文件名。由 npm run history 刷新。
 offline.mjs: 生成双语清单与本地资源白名单。
 worker.js: 优先联网获取页面。断网时读取完整指南。
-guide.css: 定义语言菜单、下载矩阵、更新记录、章节、问题列表和安装提示。
+guide.css: 定义语言菜单、下载线路与备用入口、下载矩阵、更新记录、章节、问题列表和安装提示。
 llms.mjs: 分列 Android 和 Chrome 下载地址。区分两种 Linux 安装包。用发布元数据生成安装助手说明。说明 Safari 由用户按站授权。
 agent-ready.mjs: 首页与下载页的 Markdown 附 Chrome 商店地址。安装指南与服务卡共用本机 MCP 说明。服务卡只列举只读工具。机器清单分列 Android 与桌面安装包。生成 AgentReady 全套协议产物（`/llms-full.txt`、8 路由独立 Markdown、`/release.json`、`/skills/install-sip/SKILL.md`、`/.well-known/agent-skills/index.json`、`/.well-known/api-catalog`、`/.well-known/mcp/server-card.json` 与含 `Content-Signal` 的 `/robots.txt`）。
 book.js: 加载首页导览交互。追踪视线并切换听读姿态。离屏时暂停。
 book.css: 定义书本场景、实拍放大入口与全站响应式主题。
 icons.mjs: 提供内联 SVG 操作图标与平台图标（Apple / Windows / Linux / Android / Chrome）。
-site.js: 控制弹窗、复制和菜单。筛选问答与旧版本。识别 Android 并高亮推荐平台并注册离线指南。
+site.js: 比较两个镜像的首个 64 KiB。手选线路优先。控制弹窗、复制和菜单。筛选问答与旧版本。识别 Android 并高亮推荐平台并注册离线指南。
 styles.css: 定义页面排版、色板和响应式布局。
 
 release.json: 记录正式标签、构建号与各平台安装包摘要。由客户端发版脚本生成。

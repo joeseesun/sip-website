@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 语言菜单、子页面、companion 插画和安装事件。
- * [OUTPUT]: 语言菜单、功能导览、更新记录、Android 推荐、扩展说明、搜索书架和安装入口。
+ * [OUTPUT]: 语言菜单、功能导览、更新记录、线路选择、Android 推荐、扩展说明、搜索书架和安装入口。
  * [POS]: 使用 book.css 的配色与 styles.css 的导航、焦点规则。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -122,6 +122,14 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
 
 /* -- 同一行显示操作系统和所有可选格式。 -- */
 .packages{width:min(100%,428px);margin:26px 0 14px;display:grid;gap:10px;text-align:left}
+.mirror-picker:not([hidden]),.mirror-alternates{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:13px;color:#74503a}
+.mirror-picker span{margin-right:auto}
+.mirror-picker button,.mirror-alternates a{padding:6px 9px;min-height:34px;border-radius:9px;font:inherit;color:inherit;background:transparent;border:none;cursor:pointer}
+.mirror-picker button[aria-pressed=true]{background:#f9e2c7;color:#803509;font-weight:650}
+.mirror-picker button:hover,.mirror-alternates a:hover{text-decoration:underline}
+.mirror-alternates{justify-content:center;margin-top:4px}
+.mirror-alternates a{text-decoration:underline;text-underline-offset:3px}
+.mirror-alternates a[hidden],.mirror-picker[hidden]{display:none}
 .os-row{display:grid;grid-template-columns:106px minmax(0,1.2fr) minmax(0,.83fr);align-items:center;gap:8px}
 .os-row b,.os-row a{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:620}
 .os-row b svg{width:19px;height:19px;flex:none}

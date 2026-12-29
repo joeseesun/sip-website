@@ -1,13 +1,38 @@
 /**
  * [INPUT]: content.mjs 桌面包、android.mjs 手机和平板共用包、Chrome 商店地址、历史发布的附件索引和平台图标。
- * [OUTPUT]: 全平台直链、Chrome 扩展入口与历史安装包选择器。永远不按访客系统隐藏版本。
+ * [OUTPUT]: 东京、洛杉矶与 GitHub 的同版直链、Chrome 扩展入口与历史安装包选择器。永远不按访客系统隐藏版本。
  * [POS]: 首页和下载页共用。安装包不进入网页应用缓存。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {ANDROID} from './android.mjs';
 import {readFileSync} from 'node:fs';
-import {LINKS,RELEASE} from './content.mjs';
+import {LINKS,RELEASE,ORIGIN} from './content.mjs';
 import {PLATFORM_ICONS} from './icons.mjs';
+
+export function mirrors(url) {
+  const name=new URL(url).pathname.split('/').pop();
+  const path='/installers/'+name;
+  return {jp:'https://sip-jp.qiaomu.ai'+path,la:ORIGIN+path,github:url};
+}
+
+export function installerAttrs(url) {
+  if (!url.includes('/releases/download/')) return `href="${url}"`;
+  const {jp,la,github}=mirrors(url);
+  return `href="${jp}" data-jp="${jp}" data-la="${la}" data-github="${github}"`;
+}
+
+export function routeNames(lang) {
+  return {jp:lang==='zh'?'东京':'Tokyo',la:lang==='zh'?'洛杉矶':'Los Angeles',github:'GitHub'};
+}
+
+function picker(lang) {
+  const zh=lang==='zh';
+  const routes=routeNames(lang);
+  return `<div class="mirror-picker" hidden role="group" aria-label="${zh?'下载线路':'Download server'}">
+    <span>${zh?'下载线路':'Server'}</span>
+    ${Object.entries(routes).map(([key,name])=>`<button type="button" data-route="${key}" aria-pressed="${key==='jp'}">${name}</button>`).join('')}
+  </div>`;
+}
 
 const platforms=[
   ['apple','macOS',[
@@ -27,17 +52,17 @@ export function downloads(lang,place,icon){
   const label=lang==='zh'?'免费下载':'Free downloads';
   const rows=platforms.map(([symbol,os,files])=>{
     const links=files.filter(([, ,url])=>url).map(([key,name,url,event])=>`
-      <a href="${url}" data-package="${key}" data-track-click="download-${event}-${place}"
+      <a ${installerAttrs(url)} data-package="${key}" data-track-click="download-${event}-${place}"
         aria-label="${label} · ${os} ${name}">${name} ${icon('download')}</a>`).join('');
     return links ? `<div class="os-row"><b>${PLATFORM_ICONS[symbol]} ${os}</b>${links}</div>`:'';
   });
   rows.push(`<div class="os-row"><b>${PLATFORM_ICONS.android} Android</b>
-    <a href="${ANDROID.url}" data-package="android" data-track-click="download-android-${place}">
+    <a ${installerAttrs(ANDROID.url)} data-package="android" data-track-click="download-android-${place}">
       ${lang==='zh'?'手机 / 平板 · APK':'Phone / tablet · APK'} ${icon('download')}</a></div>`);
   rows.push(`<div class="os-row"><b>${PLATFORM_ICONS.chrome} Chrome</b>
     <a href="${LINKS.chrome}" data-track-click="chrome-store-${place}">
       ${lang==='zh'?'安装 Sip 剪藏插件':'Install Sip Clipper'} ${icon('arrow_up_right')}</a></div>`);
-  return `<div class="packages" role="group" aria-label="${label}">${rows.join('')}</div>`;
+  return `<div class="packages" role="group" aria-label="${label}">${rows.join('')}${picker(lang)}</div>`;
 }
 
 export function historyPicker(lang){

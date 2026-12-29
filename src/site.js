@@ -1,6 +1,6 @@
 /**
  * [INPUT]: 弹窗、问题目录、网络和安装事件。
- * [OUTPUT]: 复制与弹窗、过滤问题、注册离线指南和安装入口。
+ * [OUTPUT]: 复制与弹窗、测选安装包线路、过滤问题、注册离线指南和安装入口。
  * [POS]: 识别 Android 手机和平板，避免误选 Linux。首页书桌由 book.js 增强。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -190,6 +190,52 @@
     track(el.getAttribute('data-track-click'));
   });
 
+  // --- 同页的下载入口共用线路。手选后忽略迟到的探测。 ---
+  function initMirrors() {
+    const links = document.querySelectorAll('a[data-jp]');
+    if (!links.length) return;
+    const buttons = document.querySelectorAll('button[data-route]');
+    const controller = new AbortController();
+    function select(route) {
+      links.forEach(link => { link.href = link.dataset[route]; });
+      buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.route === route)));
+      document.querySelectorAll('[data-alt]').forEach(link => { link.hidden = link.dataset.alt === route; });
+    }
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      controller.abort();
+      select(btn.dataset.route);
+      track('mirror-' + btn.dataset.route);
+    }));
+    document.querySelectorAll('.mirror-picker').forEach(el => { el.hidden = false; });
+
+    // 仅在线上测两个自有站。禁止跟随缺包跳转或读取完整安装包。
+    if (location.hostname !== 'sip.qiaomu.ai' || navigator.connection?.saveData || !navigator.onLine) return;
+    const sample = document.querySelector('a[data-jp].match') || links[0];
+    function fallback() {
+      if (!controller.signal.aborted) select('github');
+      controller.abort();
+    }
+    const timer = setTimeout(fallback, 4000);
+    async function probe(route) {
+      const response = await fetch(sample.dataset[route], {
+        headers: {Range: 'bytes=0-65535'}, redirect: 'error', credentials: 'omit',
+        cache: 'no-store', signal: controller.signal
+      });
+      if (response.status !== 206 || response.headers.get('content-length') !== '65536') {
+        await response.body?.cancel();
+        throw Error('range');
+      }
+      if ((await response.arrayBuffer()).byteLength !== 65536) throw Error('partial');
+      return route;
+    }
+    Promise.any(['jp','la'].map(probe)).then(route => {
+      if (!controller.signal.aborted) select(route);
+    }).catch(fallback).finally(() => {
+      clearTimeout(timer);
+      controller.abort();
+    });
+  }
+
   // 5b. 只高亮推荐平台，其他客户端保留同级下载入口。
   function detectPlatform() {
     var ua = (navigator.userAgent || '').toLowerCase();
@@ -228,6 +274,7 @@
 
   var initialPlatform = detectPlatform();
   applyPlatform(initialPlatform);
+  initMirrors();
   if (
     initialPlatform === 'macos-arm64' &&
     navigator.userAgentData &&

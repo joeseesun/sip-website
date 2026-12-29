@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: src/content.mjs、语言选择、首页导览样式与 public 品牌资源。
- * [OUTPUT]: 生成八个双语页面、404 与图标清单。下载页分列 Android 与桌面版本并内嵌桌面更新记录。截图链接与图标按内容更新缓存。
+ * [OUTPUT]: 生成八个双语页面、404 与图标清单。下载页提供备用线路。分列 Android 与桌面版本并内嵌桌面更新记录。截图链接与图标按内容更新缓存。
  * [POS]: 官网静态资源构建，嵌入小猫导览并生成离线清单。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
@@ -25,7 +25,7 @@ import {
 } from './src/agent-ready.mjs';
 import { buildSync } from 'esbuild';
 import {renderChangelog} from './src/changelog.mjs';
-import {historyPicker,downloads} from './src/downloads.mjs';
+import {historyPicker,downloads,installerAttrs,mirrors,routeNames} from './src/downloads.mjs';
 import {companion} from './src/cat.mjs';
 import {guide,searchBox,shelf} from './src/companion.mjs';
 import {manifest,emitWorker} from './src/offline.mjs';
@@ -629,9 +629,14 @@ function renderDownload(lang) {
 
   const renderPackage = (p, format) => `
         <div class="dl-card-cta">
-          <a class="btn ${p.recommended ? 'btn-ink' : 'btn-plat'} btn-block" href="${esc(p.href)}" data-track-click="${esc(p.track)}">
+          <a class="btn ${p.recommended ? 'btn-ink' : 'btn-plat'} btn-block" ${installerAttrs(p.href)} data-track-click="${esc(p.track)}">
             ${icon('download')}<span>${esc(p.cta)}</span>
           </a>
+          ${p.sha ? `<div class="mirror-alternates">
+            <span>${lang==='zh'?'备用下载':'Other servers'}</span>
+            ${Object.entries(mirrors(p.href)).map(([key,url])=>
+              `<a href="${esc(url)}" data-alt="${key}" data-track-click="${p.track}-${key}" ${key==='jp'?'hidden':''}>${routeNames(lang)[key]}</a>`).join('')}
+          </div>` : ''}
         </div>
         ${p.sha ? `<details class="dl-checksum copy-scope">
           <summary><span>${esc(format ? format + (lang === 'zh' ? ' · 校验与运行' : ' · Verify and run') : d.checksumToggle)}</span>${icon('chevron_down')}</summary>

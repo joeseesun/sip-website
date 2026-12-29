@@ -1,0 +1,14 @@
+# [INPUT]: 单调时钟。
+# [OUTPUT]: 每次同步退出一分钟后再次检查。
+# [POS]: 两个站点独立重试。同步失败时保留可用文件。
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
+[Unit]
+Description=Refresh Sip installer mirrors
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

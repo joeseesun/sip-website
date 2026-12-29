@@ -1,5 +1,5 @@
 # [INPUT]: main 分支和锁定的 npm 依赖。
-# [OUTPUT]: 发布静态站并验证线上路由。
+# [OUTPUT]: 测试安装包镜像，发布静态站并验证线上路由。
 # [POS]: 官网部署入口。验证失败后还原备份。
 # [PROTOCOL]: Update this header on change, then check AGENTS.md
 name: Deploy sip.qiaomu.ai
@@ -42,7 +42,7 @@ jobs:
         run: npm run check:analytics
 
       - name: Test release switching in a temporary site
-        run: python3 -B deploy/test_receive.py
+        run: python3 -B -m unittest discover -s deploy
 
       - name: Publish and verify the exact build
         env:
@@ -54,3 +54,6 @@ jobs:
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           bash scripts/deploy.sh --ci
+
+      - name: Verify both installer mirrors and byte ranges
+        run: node scripts/check-mirrors.mjs --wait

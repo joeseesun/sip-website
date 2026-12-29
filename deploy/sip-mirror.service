@@ -1,0 +1,18 @@
+# [INPUT]: 官网公开清单和版本化安装包目录。
+# [OUTPUT]: 校验两版安装包并保留磁盘余量。
+# [POS]: 两台主机使用同一只写镜像目录的服务。
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
+[Unit]
+Description=Verify and mirror Sip installers
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=sipmirror
+ExecStart=/usr/bin/python3 -I /usr/local/lib/sip-website/mirror.py /var/www/sip-downloads/installers
+TimeoutStartSec=12min
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/www/sip-downloads/installers
