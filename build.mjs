@@ -614,13 +614,24 @@ function renderDownload(lang) {
       : []),
     {
       id: 'android', key: 'android', icon: PLATFORM_ICONS.android, recommended: false,
-      title: 'Android', subtitle: lang==='zh'?'手机和平板通用':'Phones and tablets',
+      title: 'Android', subtitle: lang==='zh'?'手机、平板与墨水屏':'Phones, tablets & E-Ink',
       badges: [`v${ANDROID.version} (${ANDROID.build})`, ANDROID.minOs+'+', 'ARM64', ANDROID.size],
       href: ANDROID.url, track: 'download-android-page',
-      cta: lang==='zh'?'下载 Android 版 (.apk)':'Download for Android (.apk)',
+      cta: lang==='zh'?'下载手机 / 平板版 (.apk)':'Download Phone / Tablet (.apk)',
       note: lang==='zh'
-        ? '下载后打开 APK，按系统提示安装。请核对来源和签名。装过调试版的用户请先导出资料，避免卸载时丢失。'
-        : 'Open the APK and follow the installation prompts. Verify its source and signature. Export your data before removing a debug build.',
+        ? '标准版手机与平板通用；墨水屏专版默认开启纯黑白 6 寸极简阅读模式（文石、掌阅、墨案、海信、汉王、Bigme 等），无动画整页翻页、支持音量键翻页与 PDF 自动切白边。两版同包名，同步与升级完全互通。'
+        : 'Standard build for phones and tablets; E-Ink build defaults to a crisp B&W 6-inch reading-first mode (BOOX, iReader, Moaan, Hisense, Hanvon, Bigme) with zero animations, volume-key page turns and PDF auto-crop. Same package ID and sync.',
+      alternate: ANDROID.eink ? {
+        href: ANDROID.eink.url,
+        track: 'download-android-eink-page',
+        cta: lang==='zh'?`下载墨水屏专版 · ${ANDROID.eink.size} (.apk)`:`Download E-Ink Edition · ${ANDROID.eink.size} (.apk)`,
+        noMirrors: true,
+        shaId: 'android-eink-sha',
+        sha: ANDROID.eink.sha256,
+        shaTrack: 'copy-android-eink-sha',
+        cmds: [`shasum -a 256 ${ANDROID.eink.filename}`, `Certificate SHA-256 · ${ANDROID.certSha256}`],
+        extraLink: {href: ANDROID.notes, label: lang==='zh'?'墨水屏专版更新说明':'E-Ink release notes'},
+      } : null,
       shaId: 'android-sha', sha: ANDROID.sha256, shaTrack: 'copy-android-sha',
       cmds: [`shasum -a 256 ${ANDROID.filename}`, `Certificate SHA-256 · ${ANDROID.certSha256}`],
       extraLink: {href: ANDROID.notes, label: lang==='zh'?'Android 版更新说明':'Android release notes'},
@@ -629,10 +640,10 @@ function renderDownload(lang) {
 
   const renderPackage = (p, format) => `
         <div class="dl-card-cta">
-          <a class="btn ${p.recommended ? 'btn-ink' : 'btn-plat'} btn-block" ${installerAttrs(p.href)} data-track-click="${esc(p.track)}">
+          <a class="btn ${p.recommended ? 'btn-ink' : 'btn-plat'} btn-block" ${p.noMirrors ? `href="${esc(p.href)}"` : installerAttrs(p.href)} data-track-click="${esc(p.track)}">
             ${icon('download')}<span>${esc(p.cta)}</span>
           </a>
-          ${p.sha ? `<div class="mirror-alternates">
+          ${p.sha && !p.noMirrors ? `<div class="mirror-alternates">
             <span>${lang==='zh'?'备用下载':'Other servers'}</span>
             ${Object.entries(mirrors(p.href)).map(([key,url])=>
               `<a href="${esc(url)}" data-alt="${key}" data-track-click="${p.track}-${key}" ${key==='jp'?'hidden':''}>${routeNames(lang)[key]}</a>`).join('')}
@@ -667,8 +678,8 @@ function renderDownload(lang) {
           ${p.badges.map((b) => `<span class="dl-badge">${esc(b)}</span>`).join('')}
         </div>
         <p class="dl-card-note">${esc(p.note)}</p>
-        ${renderPackage(p, p.alternate ? 'tar.gz' : '')}
-        ${p.alternate ? renderPackage(p.alternate, 'AppImage') : ''}
+        ${renderPackage(p, p.alternate ? (p.id === 'android' ? (lang === 'zh' ? '标准版' : 'Standard') : 'tar.gz') : '')}
+        ${p.alternate ? renderPackage(p.alternate, p.id === 'android' ? (lang === 'zh' ? '墨水屏专版' : 'E-Ink') : 'AppImage') : ''}
       </article>`;
 
   const body = `

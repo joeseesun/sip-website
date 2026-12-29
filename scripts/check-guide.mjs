@@ -29,7 +29,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const tmp=await mkdtemp(join(tmpdir(),'sip-site-'));
-const urls=[ANDROID.url,LINKS.chrome,RELEASE.dmgVersionedUrl,RELEASE.intelUrl,RELEASE.winSha&&RELEASE.winUrl,
+const urls=[ANDROID.url,ANDROID.eink?.url,LINKS.chrome,RELEASE.dmgVersionedUrl,RELEASE.intelUrl,RELEASE.winSha&&RELEASE.winUrl,
   RELEASE.linuxSha&&RELEASE.linuxUrl,RELEASE.appImageUrl].filter(Boolean).sort();
 const paths=['/','/en/'].flatMap(lang=>['','download/','features/','faq/'].map(r=>lang+r));
 let browser;
@@ -119,7 +119,7 @@ try{
     for(const group of await page.locator('.packages').all()){
       for (const key of ['jp','la','github','jp']) {
         await group.locator('[data-route="'+key+'"]').click();
-        const expected=urls.map(url=>url===LINKS.chrome ? url : mirrors(url)[key]).sort();
+        const expected=urls.map(url=>(url===LINKS.chrome || url===ANDROID.eink?.url) ? url : mirrors(url)[key]).sort();
         assert.deepEqual(await group.locator('a:visible').evaluateAll(items=>items.map(a=>a.href).sort()),expected);
       }
     }
@@ -144,7 +144,11 @@ try{
       assert.ok((await page.locator('#changelog details[open] summary').first().innerText()).includes(RELEASE.tag));
       assert.ok(await page.locator('#changelog li:visible').count());
       assert.equal(await page.locator('#android-sha').textContent(),ANDROID.sha256);
-      assert.equal(await page.locator('#android .dl-card-cta .btn').getAttribute('href'),mirrors(ANDROID.url).jp);
+      assert.equal(await page.locator('#android .dl-card-cta .btn').first().getAttribute('href'),mirrors(ANDROID.url).jp);
+      if (ANDROID.eink) {
+        assert.equal(await page.locator('#android-eink-sha').textContent(),ANDROID.eink.sha256);
+        assert.equal(await page.locator('#android .dl-card-cta .btn').nth(1).getAttribute('href'),ANDROID.eink.url);
+      }
       await page.locator('#history select').selectOption({label:'v0.1.0'});
       assert.equal(await page.locator('.historical:visible a').count(),1);
       const settings=english?'Open Safari Settings':'打开 Safari 设置';

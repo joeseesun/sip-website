@@ -57,8 +57,12 @@ export function downloads(lang,place,icon){
     return links ? `<div class="os-row"><b>${PLATFORM_ICONS[symbol]} ${os}</b>${links}</div>`:'';
   });
   rows.push(`<div class="os-row"><b>${PLATFORM_ICONS.android} Android</b>
-    <a ${installerAttrs(ANDROID.url)} data-package="android" data-track-click="download-android-${place}">
-      ${lang==='zh'?'手机 / 平板 · APK':'Phone / tablet · APK'} ${icon('download')}</a></div>`);
+    <a ${installerAttrs(ANDROID.url)} data-package="android" data-track-click="download-android-${place}"
+      aria-label="${lang==='zh'?'下载 Android 手机与平板标准版 APK':'Download Android Phone / Tablet APK'}">
+      ${lang==='zh'?'标准版':'Standard'} ${icon('download')}</a>${ANDROID.eink ? `
+    <a href="${ANDROID.eink.url}" data-package="android-eink" data-track-click="download-android-eink-${place}"
+      aria-label="${lang==='zh'?'下载 Android 墨水屏专版 APK':'Download Android E-Ink APK'}">
+      ${lang==='zh'?'墨水屏版':'E-Ink'} ${icon('download')}</a>` : ''}</div>`);
   rows.push(`<div class="os-row"><b>${PLATFORM_ICONS.chrome} Chrome</b>
     <a href="${LINKS.chrome}" data-track-click="chrome-store-${place}">
       ${lang==='zh'?'安装 Sip 剪藏插件':'Install Sip Clipper'} ${icon('arrow_up_right')}</a></div>`);

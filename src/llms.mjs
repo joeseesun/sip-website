@@ -21,9 +21,10 @@ export function buildLlmsTxt() {
 - GitHub Releases: ${LINKS.releases}
 - Website Source (MIT): ${LINKS.websiteRepo}
 
-## Android phones and tablets
+## Android phones, tablets, and E-Ink readers
 - Free, closed source. ${ANDROID.minOs}+ · ${ANDROID.abi} · v${ANDROID.version} (${ANDROID.build})
-- APK: ${ANDROID.url} (SHA-256: ${ANDROID.sha256})
+- Standard APK: ${ANDROID.url} (SHA-256: ${ANDROID.sha256})${ANDROID.eink ? `
+- E-Ink Edition APK (6-inch reading-first B&W mode enabled by default, same package ID): ${ANDROID.eink.url} (SHA-256: ${ANDROID.eink.sha256})` : ''}
 - Certificate SHA-256: ${ANDROID.certSha256}
 
 ## Latest Release

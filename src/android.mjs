@@ -14,10 +14,26 @@ if (!/^\d+\.\d+\.\d+$/.test(version) || ![bytes,build].every(v=>Number.isSafeInt
 }
 const base = 'https://github.com/joeseesun/sip-android-releases/releases';
 const filename = `Sip-${version}-android-arm64.apk`;
+const einkMeta = release.eink;
+if (einkMeta && (
+  typeof einkMeta.filename !== 'string'
+  || !/^Sip-EInk-\d+\.\d+\.\d+-android-arm64\.apk$/.test(einkMeta.filename)
+  || !Number.isSafeInteger(einkMeta.bytes) || einkMeta.bytes <= 0
+  || !/^[a-f0-9]{64}$/.test(einkMeta.sha256)
+)) {
+  throw Error('Android 墨水屏专版元数据不完整');
+}
 export const ANDROID = Object.freeze({
   ...release, filename, size: (bytes/1e6).toFixed(1)+' MB',
   url: `${base}/download/v${version}/${filename}`,
   notes: `${base}/tag/v${version}`,
   appId: 'ai.qiaomu.sip.mobile', minOs: 'Android 8.0', abi: 'arm64-v8a',
-  license: 'Proprietary', free: true
+  license: 'Proprietary', free: true,
+  ...(einkMeta ? {
+    eink: Object.freeze({
+      ...einkMeta,
+      size: (einkMeta.bytes / 1e6).toFixed(1) + ' MB',
+      url: `${base}/download/v${version}/${einkMeta.filename}`,
+    }),
+  } : {}),
 });
