@@ -1,10 +1,11 @@
 /**
- * [INPUT]: content.mjs 桌面包、android.mjs 手机和平板共用包、Chrome 商店地址、历史发布的附件索引和平台图标。
+ * [INPUT]: content.mjs 桌面包、ios.mjs TestFlight 公测入口、android.mjs 手机和平板共用包、Chrome 商店地址、历史发布的附件索引和平台图标。
  * [OUTPUT]: 东京、洛杉矶与 GitHub 的同版直链、Chrome 扩展入口与历史安装包选择器。永远不按访客系统隐藏版本。
  * [POS]: 首页和下载页共用。安装包不进入网页应用缓存。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {ANDROID} from './android.mjs';
+import {IOS} from './ios.mjs';
 import {readFileSync} from 'node:fs';
 import {LINKS,RELEASE,ORIGIN} from './content.mjs';
 import {PLATFORM_ICONS} from './icons.mjs';
@@ -56,6 +57,13 @@ export function downloads(lang,place,icon){
         aria-label="${label} · ${os} ${name}">${name} ${icon('download')}</a>`).join('');
     return links ? `<div class="os-row"><b>${PLATFORM_ICONS[symbol]} ${os}</b>${links}</div>`:'';
   });
+  rows.push(`<div class="os-row"><b>${PLATFORM_ICONS.apple} iOS</b>
+    <a href="${IOS.url}" target="_blank" rel="noopener noreferrer" data-package="ios" data-track-click="download-ios-testflight-${place}"
+      aria-label="${lang==='zh'?'加入 iOS TestFlight 公测（iPhone 与 iPad）':'Join iOS TestFlight public beta (iPhone & iPad)'}">
+      TestFlight ${icon('arrow_up_right')}</a>
+    <button type="button" data-modal-open="modal-ios-qr" data-track-click="open-ios-qr-${place}"
+      aria-label="${lang==='zh'?'显示 iOS TestFlight 扫码安装二维码':'Show iOS TestFlight QR code'}">
+      ${icon('qr_code')} ${lang==='zh'?'扫码':'QR'}</button></div>`);
   rows.push(`<div class="os-row"><b>${PLATFORM_ICONS.android} Android</b>
     <a ${installerAttrs(ANDROID.url)} data-package="android" data-track-click="download-android-${place}"
       aria-label="${lang==='zh'?'下载 Android 手机与平板标准版 APK':'Download Android Phone / Tablet APK'}">

@@ -65,7 +65,7 @@ export function renderHomeBody(lang,{assetUrl,icon,routePath,esc}) {
         ['poster-vermilion','朱砂漆红 · 读书摘录金句海报','Vermilion reading quote poster']
       ].map(([id,altZh,altEn])=>`<img width="900" height="1200" decoding="async" loading="lazy" alt="${t(altZh,altEn)}" ${responsive('/img/'+id+'.webp',900,'poster','(max-width: 850px) 23vw, 196px',assetUrl)}>`).join('')}</div>
       <h2>${t('下一页，一起读。','Let’s read one more page.')}</h2>
-      <p class="finale-sub">${t('桌面版和 Android 版都内置 6 本离线经典，无需配置 AI 即可阅读。','Read six offline classics on desktop and Android, even without AI.')}</p>
+      <p class="finale-sub">${t('桌面版、iOS 与 Android 都内置 6 本离线经典，无需配置 AI 即可阅读。','Read six offline classics on desktop, iOS and Android, even without AI.')}</p>
       ${downloads(lang,'finale',icon)}
       <div class="finale-actions">
         <a class="btn btn-ink" href="${download}">${icon('download')}<span>${t('全部下载与安装指南','Downloads & setup')}</span></a>

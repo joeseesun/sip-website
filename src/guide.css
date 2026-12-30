@@ -38,6 +38,7 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
 .dl-matrix .dl-grid {gap:20px}
 .dl-card,.dl-hero-brew {border-radius:24px;border-color:#ede0cf;padding:22px}
 .dl-card{position:relative}
+#ios.is-recommended,.os-row:has([data-package="ios"].match),
 #android.is-recommended,.os-row:has([data-package="android"].match){order:-1}
 #android .verify-cmd code{white-space:normal;overflow-wrap:anywhere}
 .dl-card.is-recommended{border-color:#f29649;box-shadow:0 8px 24px #8143100f;background:linear-gradient(150deg,#ffefd5,#fff 74%)}
@@ -131,13 +132,14 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
 .mirror-alternates a{text-decoration:underline;text-underline-offset:3px}
 .mirror-alternates a[hidden],.mirror-picker[hidden]{display:none}
 .os-row{display:grid;grid-template-columns:106px minmax(0,1.2fr) minmax(0,.83fr);align-items:center;gap:8px}
-.os-row b,.os-row a{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:620}
+.os-row b,.os-row a,.os-row button{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:620}
 .os-row b svg{width:19px;height:19px;flex:none}
-.os-row a{border:1px solid #e7d1b6;border-radius:32px;background:#fffcf7;min-height:44px;padding:5px 9px;font-size:14px;justify-content:center;white-space:nowrap;transition:transform .17s,background .17s}
-.os-row a:only-of-type{grid-column:2/-1}
-.os-row a svg{width:15px;height:15px;flex:none}
+.os-row a,.os-row button{border:1px solid #e7d1b6;border-radius:32px;background:#fffcf7;min-height:44px;padding:5px 9px;font-size:14px;justify-content:center;white-space:nowrap;transition:transform .17s,background .17s}
+.os-row > :is(a,button):nth-child(2):last-child{grid-column:2/-1}
+.os-row a svg,.os-row button svg{width:15px;height:15px;flex:none}
 .os-row a.match{background:#251f24;color:white;border-color:#251f24;box-shadow:0 5px 12px #3e191019}
-.os-row a:hover,.historical a:hover{color:white;background:#ac4009;border-color:#ac4009}
+.os-row a:hover,.os-row button:hover,.historical a:hover{color:white;background:#ac4009;border-color:#ac4009}
+.os-row a:active,.os-row button:active{opacity:.82}
 .quick-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:13px;margin-top:20px;color:#755640}
 .quick-links a:hover,.archive-link:hover{text-decoration:underline}
 .quick-links a:last-child,.archive-link{color:#a6430c;font-weight:600}
@@ -176,12 +178,12 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
 @media(max-width:960px){
  .versions{grid-template-columns:1fr;gap:15px}
  .os-row{grid-template-columns:91px minmax(0,1.25fr) minmax(0,.88fr)}
- .os-row a,.os-row b{font-size:13px;gap:5px}
+ .os-row a,.os-row button,.os-row b{font-size:13px;gap:5px}
 }
 @media(max-width:760px){
  .packages{margin:20px auto 0}
  .os-row{grid-template-columns:92px minmax(0,1.27fr) minmax(0,.9fr)}
- .os-row a{font-size:13px}
+ .os-row a,.os-row button{font-size:13px}
  .quick-links{justify-content:center;gap:13px;margin-top:16px}
  .cat-stage{margin:14px 0 12px}
  .cat-guide{margin-right:0}
@@ -191,10 +193,10 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
 }
 @media(max-width:380px){
  .os-row{gap:5px;grid-template-columns:80px minmax(0,1.33fr) minmax(0,.87fr)}
- .os-row b svg,.os-row a svg{width:14px;height:14px}
- .os-row a,.os-row b{font-size:12px;gap:4px}
+ .os-row b svg,.os-row a svg,.os-row button svg{width:14px;height:14px}
+ .os-row a,.os-row button,.os-row b{font-size:12px;gap:4px}
  .quick-links{font-size:12px;gap:10px}
- .os-row a{padding-inline:4px}
+ .os-row a,.os-row button{padding-inline:4px}
  .intro p br{display:none}
  .hero-brew-bar>svg{display:none}
  .hero-brew-bar code{white-space:normal;word-break:break-all}
@@ -211,7 +213,29 @@ body:not(.home) main { background:linear-gradient(#fffcf7,#fff0d9 230px,#fffcf7 
  .cat-stage .pet-text{left:14%}
 }
 @media(prefers-reduced-motion:reduce){
- .os-row a,.pupil,.companion{transition:none}
+ .os-row a,.os-row button,.pupil,.companion{transition:none}
+}
+
+/* ---- iOS TestFlight 卡片内扫码安装区与辅助链接 ---- */
+.dl-qr-panel{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #eadcc9;border-radius:16px;background:#faf6f0}
+.dl-qr-thumb{flex:0 0 auto;display:block;padding:6px;border:1px solid #e5d8c8;border-radius:12px;background:#fff;transition:border-color .16s}
+.dl-qr-thumb:hover{border-color:var(--accent)}
+.dl-qr-thumb:active{opacity:.82}
+.dl-qr-thumb img{width:104px;height:104px;display:block;image-rendering:pixelated}
+.dl-qr-copy{min-width:0;display:flex;flex-direction:column;gap:6px}
+.dl-qr-steps{margin:0;padding-left:1.25em;font-size:12.5px;line-height:1.65;color:var(--ink-soft)}
+.dl-qr-steps li+li{margin-top:2px}
+.dl-qr-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px;margin-top:8px;font-size:12.5px;color:var(--ink-muted)}
+.dl-qr-meta button{border:0;background:none;padding:4px 2px;font:inherit;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.dl-qr-meta button:hover,.dl-qr-meta a:hover{color:var(--accent)}
+.dl-qr-meta a{padding:4px 2px;text-decoration:underline;text-underline-offset:3px}
+.qr-card .qr-steps{margin:12px auto 0;padding-left:1.3em;max-width:290px;text-align:left;font-size:13px;line-height:1.65;color:var(--ink-soft)}
+.qr-card .qr-steps li+li{margin-top:4px}
+.qr-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.qr-actions .btn{flex:1 1 160px;min-height:44px;justify-content:center}
+@media(max-width:480px){
+ .dl-qr-panel{flex-direction:column;align-items:flex-start}
+ .dl-qr-thumb img{width:128px;height:128px}
 }
 
 /* ---- 同一语言菜单供键盘、鼠标和触屏操作。 ---- */

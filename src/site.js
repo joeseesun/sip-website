@@ -1,7 +1,7 @@
 /**
  * [INPUT]: 弹窗、问题目录、网络和安装事件。
  * [OUTPUT]: 复制与弹窗、测选安装包线路、过滤问题、注册离线指南和安装入口。
- * [POS]: 识别 Android 手机和平板，避免误选 Linux。首页书桌由 book.js 增强。
+ * [POS]: 识别 iPhone、iPad、Android 手机和平板，避免误选 Linux。首页书桌由 book.js 增强。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 (function () {
@@ -241,7 +241,8 @@
     var ua = (navigator.userAgent || '').toLowerCase();
     var plat = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
     if (plat === 'android' || /android/.test(ua)) return 'android';
-    if (/iphone|ipad|ipod|mobile/.test(ua) || (plat.includes('mac') && navigator.maxTouchPoints>1)) return null;
+    if (/iphone|ipad|ipod/.test(ua) || (plat.includes('mac') && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/mobile/.test(ua)) return null;
     if (/^win/.test(plat) || /windows/.test(ua)) return 'windows';
     if (/linux/.test(plat) || /linux/.test(ua)) return 'linux';
     if (/mac/.test(plat) || /macintosh|mac os x/.test(ua)) return 'macos-arm64';

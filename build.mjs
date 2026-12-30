@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * [INPUT]: src/content.mjs、语言选择、首页导览样式与 public 品牌资源。
- * [OUTPUT]: 生成八个双语页面、404 与图标清单。下载页提供备用线路。分列 Android 与桌面版本并内嵌桌面更新记录。截图链接与图标按内容更新缓存。
+ * [OUTPUT]: 生成八个双语页面、404 与图标清单。下载页提供备用线路。分列 iOS TestFlight（附二维码）、Android 与桌面版本并内嵌桌面更新记录。截图链接与图标按内容更新缓存。
  * [POS]: 官网静态资源构建，嵌入小猫导览并生成离线清单。
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 // Sip · 双语静态站
 import {ANDROID} from './src/android.mjs';
+import {IOS} from './src/ios.mjs';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, cpSync, existsSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -212,6 +213,31 @@ function renderModals(c) {
       ${m.followLinks
         .map(([label, href]) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"><span>${esc(label)}</span>${icon('arrow_up_right')}</a>`)
         .join('')}
+    </div>
+  </div>
+</dialog>
+
+<dialog id="modal-ios-qr" class="sip-modal" aria-labelledby="modal-ios-qr-title">
+  <div class="modal-head">
+    <h3 id="modal-ios-qr-title">${esc(m.iosQrTitle)}</h3>
+    <button type="button" class="modal-close" data-modal-close aria-label="${esc(c.actions.close)}">${icon('x')}</button>
+  </div>
+  <div class="modal-body">
+    <p>${esc(m.iosQrText)}</p>
+    <div class="qr-card">
+      <img src="${assetUrl('/img/ios-testflight-qr.png')}" alt="${esc(m.iosQrAlt)}" width="220" height="220" loading="lazy">
+      <div class="qr-name">${esc(m.iosQrCaption)}</div>
+      <ol class="qr-steps">
+        ${m.iosQrSteps.map((step) => `<li>${esc(step)}</li>`).join('')}
+      </ol>
+    </div>
+    <div class="qr-actions">
+      <a class="btn btn-ink" href="${esc(IOS.url)}" target="_blank" rel="noopener noreferrer" data-track-click="download-ios-testflight-modal">
+        <span>${esc(m.iosJoinCta)}</span>${icon('arrow_up_right')}
+      </a>
+      <a class="btn btn-outline" href="${esc(IOS.testFlightAppUrl)}" target="_blank" rel="noopener noreferrer" data-track-click="open-testflight-appstore-modal">
+        <span>${esc(m.iosTestFlightApp)}</span>${icon('arrow_up_right')}
+      </a>
     </div>
   </div>
 </dialog>`;
@@ -511,6 +537,7 @@ function renderDownload(lang) {
     ['Windows x64', RELEASE.winFilename + (RELEASE.winSize ? ' · ' + RELEASE.winSize : '')],
     ...(RELEASE.linuxSha ? [['Linux x64', RELEASE.linuxFilename + ' · ' + RELEASE.linuxSize]] : []),
     ...(RELEASE.appImageUrl ? [['Linux AppImage', RELEASE.appImageAsset + ' · ' + RELEASE.appImageSize]] : []),
+    ['iOS (TestFlight)', `${IOS.minOs}+ · ${IOS.devices}`],
     [d.spec.labels.platform, `${RELEASE.minMacOS} / ${RELEASE.minWinOS}${RELEASE.linuxSha ? " / Ubuntu 24.04 x64" : ""}`],
     [d.spec.labels.signing, h.signingValue],
   ];
@@ -613,6 +640,37 @@ function renderDownload(lang) {
         }]
       : []),
     {
+      id: 'ios', key: 'ios', icon: PLATFORM_ICONS.apple, recommended: false,
+      title: 'iOS · iPhone & iPad', subtitle: lang==='zh'?'Apple TestFlight 公开测试':'Apple TestFlight public beta',
+      badges: [lang==='zh'?'TestFlight 公测':'TestFlight Beta', IOS.minOs+'+', IOS.devices, lang==='zh'?'免费':'Free'],
+      href: IOS.url, track: 'download-ios-page', external: true, noMirrors: true,
+      cta: lang==='zh'?'加入 iOS TestFlight 公测':'Join iOS TestFlight Beta',
+      note: lang==='zh'
+        ? '内置 6 本离线经典，支持 EPUB / PDF 双语阅读、RSS 订阅、播客视频双语字幕与查词、Safari 分享剪藏及 iCloud / WebDAV 跨端同步。新版本通过 TestFlight 自动推送更新。'
+        : 'Includes 6 offline classics, bilingual EPUB/PDF reading, RSS feeds, video/podcast bilingual subtitles with word lookup, Safari Share clipping, and iCloud/WebDAV sync. Updates arrive via TestFlight.',
+      qrBlock: `<div class="dl-qr-panel">
+        <button type="button" class="dl-qr-thumb" data-modal-open="modal-ios-qr" data-track-click="open-ios-qr-card"
+          aria-label="${lang==='zh'?'放大查看 iOS TestFlight 二维码':'Enlarge iOS TestFlight QR code'}">
+          <img src="${assetUrl('/img/ios-testflight-qr.png')}" width="104" height="104" loading="lazy" alt="${esc(c.modals.iosQrAlt)}">
+        </button>
+        <div class="dl-qr-copy">
+          <ol class="dl-qr-steps">
+            <li>${lang==='zh'
+              ? `先在 App Store 安装 <a class="editorial-link" href="${esc(IOS.testFlightAppUrl)}" target="_blank" rel="noopener noreferrer">TestFlight</a>`
+              : `Install <a class="editorial-link" href="${esc(IOS.testFlightAppUrl)}" target="_blank" rel="noopener noreferrer">TestFlight</a> from the App Store first`}</li>
+            <li>${lang==='zh'
+              ? '用 iPhone / iPad 相机扫码，或在手机上直接点下方按钮安装'
+              : 'Scan with iPhone / iPad camera, or tap the button below on mobile'}</li>
+          </ol>
+        </div>
+      </div>`,
+      extraFooter: `<div class="dl-qr-meta">
+        <button type="button" data-modal-open="modal-ios-qr" data-track-click="open-ios-qr-link">${lang==='zh'?'放大二维码':'Enlarge QR'}</button>
+        <a href="/support/">${lang==='zh'?'使用帮助':'Support'}</a>
+        <a href="/privacy/">${lang==='zh'?'隐私政策':'Privacy'}</a>
+      </div>`,
+    },
+    {
       id: 'android', key: 'android', icon: PLATFORM_ICONS.android, recommended: false,
       title: 'Android', subtitle: lang==='zh'?'手机、平板与墨水屏':'Phones, tablets & E-Ink',
       badges: [`v${ANDROID.version} (${ANDROID.build})`, ANDROID.minOs+'+', 'ARM64', ANDROID.size],
@@ -640,9 +698,10 @@ function renderDownload(lang) {
 
   const renderPackage = (p, format) => `
         <div class="dl-card-cta">
-          <a class="btn ${p.recommended ? 'btn-ink' : 'btn-plat'} btn-block" ${p.noMirrors ? `href="${esc(p.href)}"` : installerAttrs(p.href)} data-track-click="${esc(p.track)}">
-            ${icon('download')}<span>${esc(p.cta)}</span>
+          <a class="btn ${p.recommended ? 'btn-ink' : 'btn-plat'} btn-block" ${p.noMirrors ? `href="${esc(p.href)}"` : installerAttrs(p.href)}${p.external ? ' target="_blank" rel="noopener noreferrer"' : ''} data-track-click="${esc(p.track)}">
+            ${p.external ? `<span>${esc(p.cta)}</span>${icon('arrow_up_right')}` : `${icon('download')}<span>${esc(p.cta)}</span>`}
           </a>
+          ${p.extraFooter || ''}
           ${p.sha && !p.noMirrors ? `<div class="mirror-alternates">
             <span>${lang==='zh'?'备用下载':'Other servers'}</span>
             ${Object.entries(mirrors(p.href)).map(([key,url])=>
@@ -678,6 +737,7 @@ function renderDownload(lang) {
           ${p.badges.map((b) => `<span class="dl-badge">${esc(b)}</span>`).join('')}
         </div>
         <p class="dl-card-note">${esc(p.note)}</p>
+        ${p.qrBlock || ''}
         ${renderPackage(p, p.alternate ? (p.id === 'android' ? (lang === 'zh' ? '标准版' : 'Standard') : 'tar.gz') : '')}
         ${p.alternate ? renderPackage(p.alternate, p.id === 'android' ? (lang === 'zh' ? '墨水屏专版' : 'E-Ink') : 'AppImage') : ''}
       </article>`;

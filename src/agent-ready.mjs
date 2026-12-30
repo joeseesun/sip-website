@@ -5,6 +5,7 @@
  * [PROTOCOL]: Update this header on change, then check AGENTS.md
  */
 import {ANDROID} from './android.mjs';
+import {IOS} from './ios.mjs';
 import { createHash } from 'node:crypto';
 import { COPY, FACTS, LINKS, ORIGIN, RELEASE } from './content.mjs';
 import { buildLlmsTxt } from './llms.mjs';
@@ -72,6 +73,7 @@ export function buildPublicReleaseJson() {
       website: ORIGIN,
       repository: LINKS.repo,
       releaseUrl: RELEASE.releaseUrl,
+      ios: IOS,
       android: ANDROID,
       downloads: {
         macosArm64: {
@@ -148,6 +150,7 @@ export function buildPageMarkdown(lang, page) {
       `- **macOS Apple Silicon DMG**: ${RELEASE.dmgVersionedUrl} (${RELEASE.dmgSize}, SHA-256: \`${RELEASE.dmgSha256}\`)\n` +
       `- **macOS Intel DMG**: ${RELEASE.intelUrl} (${RELEASE.intelSize}, SHA-256: \`${RELEASE.intelSha}\`)\n` +
       `- **Sip for Chrome**: ${LINKS.chrome}\n` +
+      `- **iOS (TestFlight beta, ${IOS.minOs}+)**: ${IOS.url}\n` +
       `- **Android v${ANDROID.version}** (free, closed source): ${ANDROID.url}\n` +
       `- **Homebrew**: ${RELEASE.brew}\n` +
       (RELEASE.linuxSha ? `- **Linux x64 preview**: ${RELEASE.linuxUrl} (SHA-256: ${RELEASE.linuxSha})\n` : '') +
@@ -199,6 +202,7 @@ export function buildPageMarkdown(lang, page) {
       `## Downloads\n\n` +
       `| Platform | File | Size | SHA-256 | URL |\n` +
       `| --- | --- | --- | --- | --- |\n` +
+      `| iOS (${IOS.devices}, ${IOS.minOs}+) | TestFlight public beta | Free | — | ${IOS.url} |\n` +
       `| Android v${ANDROID.version} ARM64 | ${ANDROID.filename} | ${ANDROID.size} | ${ANDROID.sha256} | ${ANDROID.url} |\n` +
       `| macOS Apple Silicon | \`${RELEASE.dmgFilename}\` | ${RELEASE.dmgSize} | \`${RELEASE.dmgSha256}\` | ${RELEASE.dmgVersionedUrl} |\n` +
       `| macOS Intel | \`${RELEASE.intelFilename}\` | ${RELEASE.intelSize} | \`${RELEASE.intelSha}\` | ${RELEASE.intelUrl} |\n` +

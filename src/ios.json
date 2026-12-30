@@ -1,0 +1,8 @@
+{
+  "channel": "testflight",
+  "url": "https://testflight.apple.com/join/33MzMYcD",
+  "testFlightAppUrl": "https://apps.apple.com/app/testflight/id899247664",
+  "minOs": "iOS 15.0",
+  "devices": "iPhone & iPad",
+  "appId": "ai.qiaomu.sip.mobile"
+}

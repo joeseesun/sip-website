@@ -6,6 +6,7 @@
  */
 import {mirrors} from '../src/downloads.mjs';
 import {ANDROID} from '../src/android.mjs';
+import {IOS} from '../src/ios.mjs';
 import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
 import {mkdtemp,rm,readFile} from 'node:fs/promises';
@@ -29,7 +30,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const tmp=await mkdtemp(join(tmpdir(),'sip-site-'));
-const urls=[ANDROID.url,ANDROID.eink?.url,LINKS.chrome,RELEASE.dmgVersionedUrl,RELEASE.intelUrl,RELEASE.winSha&&RELEASE.winUrl,
+const urls=[IOS.url,ANDROID.url,ANDROID.eink?.url,LINKS.chrome,RELEASE.dmgVersionedUrl,RELEASE.intelUrl,RELEASE.winSha&&RELEASE.winUrl,
   RELEASE.linuxSha&&RELEASE.linuxUrl,RELEASE.appImageUrl].filter(Boolean).sort();
 const paths=['/','/en/'].flatMap(lang=>['','download/','features/','faq/'].map(r=>lang+r));
 let browser;
@@ -119,7 +120,7 @@ try{
     for(const group of await page.locator('.packages').all()){
       for (const key of ['jp','la','github','jp']) {
         await group.locator('[data-route="'+key+'"]').click();
-        const expected=urls.map(url=>(url===LINKS.chrome || url===ANDROID.eink?.url) ? url : mirrors(url)[key]).sort();
+        const expected=urls.map(url=>(url===IOS.url || url===LINKS.chrome || url===ANDROID.eink?.url) ? url : mirrors(url)[key]).sort();
         assert.deepEqual(await group.locator('a:visible').evaluateAll(items=>items.map(a=>a.href).sort()),expected);
       }
     }
@@ -144,6 +145,13 @@ try{
       assert.ok((await page.locator('#changelog details[open] summary').first().innerText()).includes(RELEASE.tag));
       assert.ok(await page.locator('#changelog li:visible').count());
       assert.equal(await page.locator('#android-sha').textContent(),ANDROID.sha256);
+      assert.equal(await page.locator('#ios .dl-card-cta .btn').first().getAttribute('href'),IOS.url);
+      assert.ok(await page.locator('#ios .dl-qr-panel img').evaluate(async img=>{img.loading='eager';await img.decode();return img.naturalWidth>0;}));
+      await page.locator('#ios .dl-qr-thumb').click();
+      await page.locator('#modal-ios-qr[open]').waitFor();
+      assert.ok(await page.locator('#modal-ios-qr img').evaluate(async img=>{img.loading='eager';await img.decode();return img.naturalWidth>0;}));
+      await page.locator('#modal-ios-qr [data-modal-close]').click();
+      await page.locator('#modal-ios-qr[open]').waitFor({state:'hidden'});
       assert.equal(await page.locator('#android .dl-card-cta .btn').first().getAttribute('href'),mirrors(ANDROID.url).jp);
       if (ANDROID.eink) {
         assert.equal(await page.locator('#android-eink-sha').textContent(),ANDROID.eink.sha256);
@@ -203,6 +211,18 @@ try{
   await locale.locator('.offline-note').waitFor();
   assert.equal(await locale.locator('[data-locale=auto]').getAttribute('aria-pressed'),'true');
   await locale.close();
+  // ---- iPhone UA 自动高亮并前置 iOS TestFlight 卡片 ----
+  const iphone=await browser.newPage();
+  await iphone.addInitScript(()=>{
+    Object.defineProperty(navigator,'userAgent',{value:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'});
+    Object.defineProperty(navigator,'platform',{value:'iPhone'});
+    Object.defineProperty(navigator,'userAgentData',{value:undefined});
+  });
+  iphone.setDefaultTimeout(9000);
+  await iphone.goto(origin+'/download/');
+  assert.ok(await iphone.locator('#ios.is-recommended').count()===1);
+  assert.ok(await iphone.locator('[data-package="ios"].match').count()===1);
+  await iphone.close();
   for(const path of paths){
     await page.goto(origin+path+'?test=offline');
     await page.locator('.offline-note').waitFor();
