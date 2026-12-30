@@ -38,7 +38,13 @@ const entries = [
 
 // 后续发版只同步 release.json。只取对应标签的公开内容。
 async function latest(tag) {
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'sip-website',
+    ...(process.env.GITHUB_TOKEN ? { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN } : {}),
+  };
   const response = await fetch('https://api.github.com/repos/joeseesun/sip/releases/tags/'+encodeURIComponent(tag), {
+    headers,
     signal: AbortSignal.timeout(12000)
   });
   if (!response.ok) throw Error('读取公开更新记录失败 '+response.status);

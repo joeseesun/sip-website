@@ -36,6 +36,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
 
       - name: Build static site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run build
 
       - name: Verify local routes & Umami tracker
