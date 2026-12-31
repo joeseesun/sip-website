@@ -1,12 +1,12 @@
 {
-  "version": "0.2.9",
-  "build": 49,
-  "bytes": 71837524,
-  "sha256": "35579646df2b34314b6488ee83397dd091b1316e32249b24c5386fd4278f7d99",
+  "version": "0.2.10",
+  "build": 50,
+  "bytes": 71853908,
+  "sha256": "b4f6187a67e8ed58daecd164a408d20105261ceb91886b934c82201bcf5a290b",
   "certSha256": "550aaf3d47d09412d76468cddf46c159f34d901a4d7878359796808f1334b152",
   "eink": {
-    "filename": "Sip-EInk-0.2.9-android-arm64.apk",
-    "bytes": 71837524,
-    "sha256": "84c4f9e7b5855da247f37e33371753e77ab8a7df611a8989c98d403d8ce16510"
+    "filename": "Sip-EInk-0.2.10-android-arm64.apk",
+    "bytes": 71853908,
+    "sha256": "6312de9131734b7512f6d6a9e948b1ad9805d401d00b2690159a5b01cb892c34"
   }
 }
